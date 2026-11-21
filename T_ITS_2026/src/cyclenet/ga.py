@@ -69,19 +69,31 @@ class UpgradeProblem:
             p = np.clip(p + rng.normal(0, noise, self.n), 0, 1)
         return np.r_[p, np.where(high, 0.75, 0.25)]
 
+    def genes_from_levels(self, levels, rng):
+        """Individual whose decoding reproduces a given feasible design (e.g. the GW-transferred one):
+        the upgraded candidates get keys in [0.5, 1], the others random keys in [0, 0.5); level genes
+        follow the design (random for the non-upgraded candidates). No greedy information is used."""
+        lv = np.asarray(levels)[self.cand]
+        up = lv > self.w0[self.cand]
+        p = np.where(up, 0.5 + 0.5 * rng.random(self.n), 0.5 * rng.random(self.n))
+        g = np.where(up, np.where(lv >= 6, 0.75, 0.25), rng.random(self.n))
+        return np.r_[p, g]
+
 
 def run_ga(problem, pop=C.GA_POP, generations=C.GA_GENERATIONS, seed=C.SEED, on_improve=None, verbose=False,
-           seeds=None, init="greedy"):
+           seeds=None, init="greedy", base=None):
     """Returns dict(best_levels, best_fitness, history, times, evaluations, cost).
 
     init="greedy": population around the greedy individual (designs reported in the tables);
-    init="random": uniform random keys, as the paper's GA (used for the convergence figure only)."""
+    init="random": uniform random keys, as the paper's GA (used for the convergence figure only).
+    base: optional individual replacing the greedy one as the centre of the initial population (used to
+    initialise the GA with the GW-transferred design, step 8)."""
     rng = np.random.default_rng(seed)
     n2 = 2 * problem.n
     # initial population: the greedy individual and copies of it with increasing noise on the keys
     # (log-spaced from C.GA_INIT_SIGMA[0] to [1]) and 5 % flipped level genes; random individuals are
     # useless here (with a budget of < 1 % of B_max only the top few hundred keys matter)
-    base = problem.greedy_genes()
+    base = problem.greedy_genes() if base is None else np.asarray(base, float)
     P = np.tile(base, (pop, 1))
     sig = np.geomspace(*C.GA_INIT_SIGMA, max(pop - 1, 1))
     for j in range(1, pop):

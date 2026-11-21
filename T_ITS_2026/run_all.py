@@ -34,6 +34,12 @@ STEPS = [
      'GW transfer of the Grenoble strategy (Problem 3)', '~30 s'),
     ('7', ['python', '07_figures.py'],
      'all figures and summary table', '~2 min'),
+    ('8', ['python', '08_gw_seeded_ga.py'],
+     'GA initialised with the GW-transferred design (Fig. 11)', '~30 min on 7 cores'),
+    ('9', ['python', '09_ranking_fidelity.py'],
+     'ranking fidelity of the clustered model, CC vs k-means (Fig. 10)', '~10 min'),
+    ('10', ['python', '10_extra_figures.py'],
+     'Figs. 10-11', '~30 s'),
     ('tests', ['python', 'tests/run_tests.py'],
      'unit tests', '~3 min'),
 ]

@@ -1,0 +1,7 @@
+[   106.3 s] 
+      city method  kendall_tau_within_beta  min_tau  pairs_correct  spearman_all    mae  max_err
+      Lyon     CC                   0.9455   0.9026         0.9728        0.9985 0.0067   0.0299
+      Lyon kmeans                   0.7994   0.6923         0.8997        0.9509 0.0656   0.1949
+Strasbourg     CC                   0.9756   0.9615         0.9878        0.9993 0.0022   0.0110
+Strasbourg kmeans                   0.8487   0.7538         0.9244        0.9841 0.0482   0.1298
+STEP9 EXIT 0

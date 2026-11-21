@@ -236,8 +236,8 @@ def cc_algorithm(net, k, verbose=False):
 
     Outer loop t = 1..T_max: contraction with the penalty / compactness pair (lambda_1, delta_max) of
     CC_SCHEDULE[t]; the clustered network is built and its exposure and flow compared with the
-    original ones; accepted as soon as |dE| <= tau_E and |dPhi| <= tau_Phi, otherwise the tolerances
-    are relaxed (x alpha_relax) and the next pair is tried.  The best clustering (smallest
+    original ones; accepted as soon as |dE| <= tau_E^(0) and |dPhi| <= tau_Phi^(0), otherwise the next pair
+    is tried.  The best clustering (smallest
     max(|dE| / tau_E0, |dPhi| / tau_Phi0)) is returned if no pair meets the tolerances."""
     t0 = time.time()
     E0, P0 = net.base.exposure, net.base.total_flow
@@ -258,7 +258,9 @@ def cc_algorithm(net, k, verbose=False):
         if verbose:
             print(f"    CC it {it}: lambda {lam:.3g} eps {info['eps']} delta {info['delta']:.0f} "
                   f"dE {100 * dE:.2f} % dPhi {100 * dP:.2f} %")
-        if dE <= tau_e and dP <= tau_p:
+        # CHANGE (revision 2026-11-18): stop early only when the ORIGINAL tolerances are met; the relaxed
+        # tolerances no longer stop the search, the most accurate pair of the schedule is returned
+        if dE <= C.CC_TAU_E0 and dP <= C.CC_TAU_PHI0:
             break
         tau_e *= C.CC_ALPHA_RELAX
         tau_p *= C.CC_ALPHA_RELAX

@@ -1,0 +1,3252 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage{amssymb}
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+% \usepackage{algorithmic}
+% \usepackage{algorithm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{xcolor,colortbl}
+\definecolor{DarkGreen}{RGB}{1,50,32}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{cite}
+% \PassOptionsToPackage{svgnames}{xcolor}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+% updated with editorial comments 8/9/2021
+\newtheorem{lemma}{Lemma}
+% \newtheorem{problem}{Problem}
+\newcommand{\problemtitle}[2]{%
+  \parbox{\linewidth}{\centering\textbf{#1} \\ \textbf{#2}}%
+}
+\newtheorem{problem}{Problem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newtheorem{theorem}{\normalfont\textbf{Theorem}}
+\newtheorem{corollary}{\normalfont\textbf{Corollary}}
+\newcommand{\mycomment}[1]{}
+\newcommand{\algrule}[1][.2pt]{\par\vskip.5\baselineskip\hrule height #1\par\vskip.5\baselineskip}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\let\labelindent\relax  % Redefine before loading enumitem
+\usepackage{enumitem}
+\newcommand{\purplecircle}{\textcolor{blue}{\textbullet}}
+\newcommand{\largepurplecircle}{\textcolor{blue}{\scalebox{1.5}{$\bullet$}}}
+\newcommand{\CRD}{$\text{C}_{\text{R}} \text{D }$}
+\newcommand{\qedwhite}{\hfill \ensuremath{\Box}}
+\newcommand{\algline}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+% \usepackage{semantic}
+
+\begin{document}
+
+\title{Exposure-Aware Graph Coarsening for Cycling Network Optimization and Cross-City Strategy Transfer}
+
+\author{Manuel Campero Jurado$^{1}$, Carlos Canudas-de-Wit$^{1}$, Giovanni De Nunzio$^{2}$% <-this % stops a space
+% \thanks{*This work was not supported by any organization}% <-this % stops a space
+%\thanks{We thank Dr.\ I.\ New for proofreading this paper. M.\ Campero Jurado visited Eindhoven University of Technology with the support of an outgoing mobility grant IDEX from the Univ.\ Grenoble Alpes.}
+\thanks{$^{1}$Univ. Grenoble Alpes, Inria, CNRS, Grenoble INP, GIPSA-Lab, 38000 Grenoble, France
+        {\footnotesize \{\textit{manuel.campero-jurado@inria.fr, carlos.canudas-de-wit@gipsa-lab.fr}\} }}%
+\thanks{$^{2}$IFP Energies nouvelles,
+Rond-point de l’échangeur de Solaize, BP 3, 69360 Solaize, France,
+        {\footnotesize giovanni.de-nunzio@ifpen.fr}}%
+}
+
+% \author{IEEE Publication Technology,~\IEEEmembership{Staff,~IEEE,}
+%         % <-this % stops a space
+% \thanks{This paper was produced by the IEEE Publication Technology Group. They are in Piscataway, NJ.}% <-this % stops a space
+% \thanks{Manuscript received April 19, 2021; revised August 16, 2021.}}
+
+% % The paper headers
+% \markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2021}%
+% {Shell \MakeLowercase{\textit{et al.}}: A Sample Article Using IEEEtran.cls for IEEE Journals}
+
+% \IEEEpubid{0000--0000/00\$00.00~\copyright~2021 IEEE}
+% Remember, if you use this you must call \IEEEpubidadjcol in the second
+% column for its text to clear the IEEEpubid mark.
+
+\maketitle
+
+\begin{abstract}
+Comparing cycling networks across cities is important for identifying which infrastructure interventions are robust across urban contexts and which depend strongly on local network structure. However, such comparisons are challenging because cycling networks differ in size, resolution, topology, and safety characteristics. Building on an existing exposure-based optimization model for cycling-infrastructure upgrades, this paper proposes an exposure-aware graph coarsening framework for comparing urban cycling networks, optimizing infrastructure interventions, and transferring upgrade strategies across cities. Each network
+is represented as a weighted directed graph whose arcs encode degree of separation, distance, cyclist flow, traffic exposure, slope, and angular change. We introduce a constrained clustering method that reduces large networks to a common resolution while preserving safety-relevant quantities such as exposure, flow, and DoS consistency. This enables fair cross-city comparison using an exposure-based Gromov--Wasserstein distance, and allows clustered optimization solutions to be lifted back to the original network. We further use the Gromov--Wasserstein correspondence to transfer optimized strategies from a source city to structurally similar target cities. A case study on Grenoble, Strasbourg, and Lyon shows that the clustered representation preserves optimization quality while reducing runtime, and that GW similarity on the exposure-preserving clustering gives a consistent and interpretable ranking of the cities. With exposure lengths calibrated on DoS-homogeneous clusters, the clustered exposure and flow stay within a few percent of the original values, and the exposure-weighted transferred strategies recover most of the exposure reduction of a direct optimization when the target is clustered with the proposed method, but not with $k$-means. The framework thus offers two practical advantages: optimizing the clustered network gives designs of the same quality as a direct optimization with about $40\%$ less runtime, and the GW transfer gives in less than one second a design that recovers $76\%$ to $99\%$ of the exposure reduction of a $9$ to $14$~min optimization of the target city, reusing an optimization done once on the source city. Its main limitation is that, in our case study, a greedy ranking based only on the target's own exposure reductions performs as well as the transfer, so the GW correspondence mainly adds a spatial preference; both advantages require clusters that do not mix DoS levels, which $k$-means does not provide.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cycling networks, network clustering, cyclist safety, bi-level optimization, urban mobility
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{introduction}
+The health, ecological, and socio-economic benefits of a cycling society are well-documented, including improved cardiovascular health, increased longevity, reduced carbon footprint and air pollution, lower transportation costs, reduced traffic congestion, and greater convenience and efficiency \cite{garrard2012health, gotschi2016cycling}. As a result, public authorities have made considerable efforts to promote cycling as an alternative to driving for short and medium distances. However, cyclists still face safety and comfort issues that may discourage them from riding \cite{fishman2012barriers}. It is well-established that infrastructure separating bicycles from motorized vehicles improves perceived safety and comfort, thereby encouraging higher cycling uptake \cite{lawrence2018cyclist, broach2012cyclists}. High-quality, well-connected cycling infrastructure can substantially increase ridership \cite{pucher2011walking, pucher2017cycling}. Yet, analyzing real-world cycling networks remains challenging due to their size, spatial complexity, and the many interacting factors that influence route choice and perceived safety. In addition, being able to compare the safety performance of different urban cycling networks in a fair and scale-independent way would be highly valuable for planners seeking to replicate successful strategies from cities with more advanced infrastructure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=1\columnwidth]{Images/map_scale.png}
+\caption{\footnotesize Cycling network of Grenoble, France. The degree of separation (DoS) score of the cycling infrastructure from motorized vehicles is indicated in ascending order from 1 to 6.}
+\label{networks_classification}
+\end{figure}
+
+% In this work, we propose a mathematical framework for fair comparison of cycling-network safety across cities with different sizes and levels of detail. Large road graphs are compressed into cluster-based supernetworks using a constrained k-means procedure applied to a safety-aware spectral embedding. This clustering preserves key safety attributes—including distance, slope, degree of separation from motor traffic, traffic factor, flow, and cyclist exposure—while explicitly limiting information loss. The algorithm progressively relaxes exposure and flow bounds while enforcing strict constraints on infrastructure type and spatial coherence, implemented via Lagrangian penalty terms in the k-means objective; when no feasible constrained solution exists, it safely reverts to standard k-means to ensure a valid clustering. On top of the clustered networks, we construct exposure-based kernels that encode how cyclist risk is distributed across the network. These kernels allow us to compare cities through structural similarity measures that capture both spatial patterns and safety-related attributes. Experiments on real cycling networks show that the clustered representations preserve safety-critical structure with high fidelity, enabling consistent and interpretable safety comparisons between cities of different sizes and network complexities.
+We propose a mathematical framework to fairly compare cycling-network safety across cities of different sizes and detail levels. Large road graphs are compressed into cluster-based clustered-networks using a constrained, safety-aware normalized-cut clustering on a spectral embedding, preserving key attributes such as distance, slope, degree of separation, traffic factor, flow, and exposure while limiting information loss. On these clustered networks, we build exposure-based kernels to compare cities via structural similarity measures, and show on real cases that the clustered representations retain safety-critical structure well enough to enable consistent, interpretable cross-city safety comparisons.
+
+% \textit{Related Work:} Our work draws on two primary domains: Transport network clustering or community detection and network comparison.
+
+Related work: Our work is based on two main areas: transport network clustering or community detection and network comparison.
+
+\textit{Community detection:} Cluster analysis and community detection are core tools for uncovering structure in complex data and networks. Classical $k$-means \cite{hartigan1979algorithm} partitions points into $K$ groups that minimize within-cluster variance, while network-specific methods identify densely connected node groups. Key approaches include edge-betweenness divisive methods \cite{girvan2002community}, greedy modularity maximization for large graphs \cite{clauset2004finding}, spectral algorithms based on the modularity matrix \cite{newman2006finding}, and fast physics-inspired methods using voltage-drop analogies \cite{wu2004finding}.
+
+These generic techniques are widely used in transportation. In traffic-flow analysis, $k$-means has been applied to define flow phases from detector data \cite{xia2007defining}, detect disruptions on arterial networks \cite{gu2016unsupervised}, and characterize driving styles from automotive traces \cite{gace2021driving}. Hierarchical clustering has been used to derive recurrent daily profiles and distinguish workdays from weekends \cite{weijermars2005analyzing}. For spatially embedded transport networks, community detection supports homogeneous control regions and equity analysis: \cite{haghbayan2021community} use Infomap-based communities refined for homogeneity, contiguity, and compactness in perimeter control. In the cycling context, \cite{akbarzadeh2018designing} identify demand-based communities from taxi trips to design non-dominated bike networks, while \cite{natera2020data} propose data-driven, budget-aware strategies to connect fragmented bicycle networks. Bike-and-ride network design models further show how optimization can shift trips from private cars to bicycle–transit combinations \cite{tavassoli2020hub}. Compared with these works, our approach clusters cycling networks under explicit safety constraints so that the resulting clustered-networks preserve multi-attribute safety information and remain comparable across cities. To the best of our knowledge, existing clustering and community-detection methods are not explicitly designed to preserve cyclist-oriented safety indicators (e.g., exposure, slope, traffic conditions, angular change) when compressing large cycling networks for cross-city comparison.
+
+
+
+\textit{Network comparison:} Comparing two transport networks can be seen as a relaxation of graph isomorphism: instead of asking whether a bijection makes their adjacencies identical, we ask how far apart their structures are under a chosen distance \cite{chartrand2013first}. A simple approach is to compare adjacency matrices via standard norms (Euclidean, Manhattan, etc.), in line with classical data analysis and data mining ideas \cite{hand2007principles}, but such measures are highly sensitive to node labelling and local perturbations.
+
+More robust comparisons use structural descriptors. Global statistics such as clustering coefficient, diameter, and average path length provide coarse summaries, while higher-order pattern counts (graphlets) and role-based features capture finer functional similarity across complex networks \cite{yaverouglu2014revealing,faisal2017grafene}. Spectral methods use eigenvalues of adjacency or Laplacian matrices as label-invariant signatures, with spectral distances tracking graph edit distance in many cases \cite{wilson2008study}. From a more analytical viewpoint, cut distance and graphon theory offer limit objects and size-agnostic metrics with good empirical performance on diverse networks \cite{liu2018cut}. A complementary line embeds graphs into reproducing kernel Hilbert spaces via graph kernels. Early work defined positive definite kernels on labelled graphs despite the hardness of exact subgraph counting \cite{gartner2003graph}. Random-walk and marginalized kernels \cite{kashima2003marginalized,vishwanathan2010graph} exploit walk-based feature spaces while remaining computationally tractable, and are now standard tools for learning on graphs. All these approaches connect to optimal transport, which studies the most efficient way to redistribute mass. Wasserstein distances provide geometrically meaningful metrics between probability measures and have widespread applications in analysis and applied fields \cite{villani2008optimal,villani2021topics,santambrogio2015optimal}. In our setting, this viewpoint underlies how we compare exposure distributions and safety-relevant kernels on cycling networks, yielding a principled notion of “distance” between cities that is sensitive to both weights and structure. However, existing methods are rarely tailored to safety-specific attributes of cycling networks, nor do they jointly handle multi-attribute exposure measures and differences in network size or resolution when drawing cross-city conclusions. To the best of the authors' knowlarc, there is currently no framework that (i) clusters cycling networks under explicit safety constraints so as to preserve multi-attribute indicators such as flow, slope, and angular change, and (ii) compares the resulting networks in a size-independent and mathematically consistent way using exposure-based kernels.
+
+\textit{Statement of Contribution}: We propose an exposure-aware
+graph coarsening framework for comparing and optimizing urban
+cycling networks and transferring infrastructure intervention
+strategies across cities. Our contributions are organized around
+three main research questions:
+
+\textit{(i) How much information is lost through graph coarsening?}
+We introduce a constrained, exposure-aware coarsening method
+that reduces cycling networks to a common resolution while
+preserving safety-relevant characteristics, including degree
+of separation (DoS), distance, slope, cyclist flow, and traffic
+exposure. We evaluate the information loss by comparing the
+exposure and flow distributions of the original and coarsened
+networks.
+
+\textit{(ii) What computational benefits does coarsening provide
+for infrastructure optimization?}
+We formulate original and coarsened bi-level optimization
+problems to minimize cyclist exposure under a fixed budget.
+We investigate whether optimizing the coarsened network
+reduces computational effort while producing infrastructure
+upgrade strategies that remain effective when lifted back
+to the original network.
+
+\textit{(iii) When does structural correspondence support the
+transfer of intervention strategies across cities?}
+We use an exposure-based Gromov--Wasserstein (GW) distance
+to compare cycling networks and establish structural
+correspondences between cities. These correspondences are
+then used to transfer optimized infrastructure interventions
+from a source network to a target network, allowing us to
+investigate whether greater structural similarity is associated
+with more effective strategy transfer.
+
+We evaluate these three questions through a case study
+involving Grenoble, Strasbourg, and Lyon.
+
+\textit{Main findings and trade-offs:} The answers can be summarized as
+follows. (i) When no cluster mixes DoS levels, the clustered network keeps the
+total exposure and flow within $1\%$ and $2\%$ of the original values and ranks
+upgrade designs as the original network does; $k$-means, whose clusters mix DoS
+levels on $14\%$ to $20\%$ of the arcs, does not. (ii) Optimizing the clustered
+network and lifting the solution back gives the same designs as a direct
+optimization (normalized exposures within $0.009$) with about $40\%$ less
+runtime. (iii) The GW transfer gives a design for the target city in less than
+one second that recovers $76\%$ to $99\%$ of the exposure reduction of a direct
+optimization, which takes $9$ to $14$~min, and it is a good starting point for a
+GA. The transfer needs an optimized source city, but this optimization is done
+once and can be reused for every target. Its limitation is that, in our case
+study, a simple greedy ranking of the target's own exposure reductions is as
+good as the transfer: the transfer is fast and transferable, but not more
+accurate than a target-only heuristic.
+
+
+
+
+
+\section{Model Design}
+\label{model_design}
+In this section, we first present the bike lane classification and the graph representation. We then define the cyclist flow model and the
+traffic-exposure measure on the original network. Next, we extend these
+quantities to the clustered representation, so that flow, exposure, and
+safety-relevant attributes are preserved after aggregation. Finally, we present
+the safety-aware clustering algorithm used to construct reduced networks that
+remain comparable across cities.
+
+
+
+\begin{table}[t]
+\centering
+\vspace{0.2cm}
+\begin{tabular}{|c|p{5cm}|c|}
+\hline
+\textbf{DoS}   & \textbf{Description} & \textbf{AADT (veh/day)} \\
+\hline
+$6$  & Dedicated bike lanes, fully separated from motor traffic. & 14 400 \\
+
+$5$  & Bike lanes shared with pedestrians, separate from cars. & 16 000 \\ 
+
+$4$  & Mixed-traffic roads (30 km/h) without designated bike lanes. & 960  \\
+
+$3$  & Shared roads with cycling pictograms. & 3 120 \\
+
+$2$  & Roads with painted bike lanes.  & 6 912 \\
+
+$1$  & Unmarked shared car-bike lanes. & 8 448 \\
+\hline
+\end{tabular}
+\caption{\footnotesize The degree of separation (DoS) categorizes bike lane infrastructure based on safety levels. The third column presents annual average daily traffic (AADT) on adjacent roads, sourced from the GTLVille platform in Grenoble \cite{gtlville2024}.}
+\label{dos_table}
+\end{table}
+\subsection{Bike Lane  Safety classification}
+
+
+The DoS classification, adapted from an OSM-based platform, categorizes cycling infrastructure based on separation from motor traffic. Table~\ref{dos_table} presents DoS categories, showing that higher-DoS lanes offer greater safety. These scores serve as weights in the network graph, modeling upgrades from lower to higher safety levels. The classification methodology is detailed in \cite{2024graphbased}. Fig.~\ref{networks_classification} visualizes these classifications in the Grenoble cycling network.
+
+
+
+\subsection{Graph Representation}
+
+Let the cycling network be represented by a weighted directed graph
+(digraph) $\mathcal{G} = (\mathcal{V}, \mathcal{A}, \mathcal{W})$,
+where $\mathcal{V}$ is the set of nodes corresponding to intersections
+or road endpoints, $\mathcal{A}$ is the set of directed arcs
+representing roads, and $\mathcal{W}$ is the set of weights assigned
+to those arcs.
+
+For each arc $a = (u,v) \in \mathcal{A}$, with
+$u,v \in \mathcal{V}$, the original weight
+$w_a^0 \in \mathcal{W}$ represents the degree of separation
+(DoS) associated with the cycling infrastructure.
+The DoS weights are assumed to be symmetric whenever both
+directions exist, meaning
+$w_{(u,v)}^0 = w_{(v,u)}^0$.
+The geographical length of each arc $a$ is denoted by $d_a$.
+
+\subsection{Cyclist Flows}
+\label{section_flows}
+
+Following \cite{mesbah2012bilevel}, we use an all-or-nothing (AON)
+traffic assignment model that assumes no congestion and assigns
+all demand $q_{(u,v)}$ from the EMD2020 survey
+\cite{SMMAG_EMD} to the shortest available path between
+nodes $u,v \in \mathcal{V}$.
+This reflects a simplified representation of cycling dynamics,
+where congestion effects are assumed to be negligible.
+
+In this section, we adopt the cyclist distance proposed in
+\cite{cooper2017using}, which incorporates infrastructure
+characteristics using OpenStreetMap and Cardiff cycling flow
+data. This distance is then used to determine route choices
+and estimate cyclist flow distributions through the AON
+assignment.
+
+To account for cycling-specific factors influencing route choice,
+we consider a modified distance metric.
+Let $u,v \in \mathcal{V}$ be two nodes, and let
+$p_{(u,v)} = (a_1,\ldots,a_k)$ denote a path connecting them.
+Each arc $a \in p_{(u,v)}$ is characterized by its geographical
+length $d_a$, an angular change $\measuredangle_a$ (in degrees,
+associated with the corresponding turning movements),
+a slope factor $s_a$ (depending on the terrain slope $m_a$),
+and a traffic factor $f_a$ that accounts for the traffic
+conditions associated with the cycling infrastructure.
+
+We define the cyclist distance $b_{(u,v)}$ along the selected
+path between nodes $u$ and $v$ as
+
+\begin{equation}
+\label{cyclist_distance}
+b_{(u,v)}
+=
+\sum_{a \in p_{(u,v)}}
+\left(
+d_a \cdot s_a \cdot (f_a(w_a))^{\rho}
+\right)
++
+\sum_{a \in p_{(u,v)}}
+\measuredangle_a \cdot \eta,
+\end{equation}
+
+where $\rho > 0$ and $\eta > 0$ are calibration parameters
+controlling the influence of traffic conditions and angular
+changes, respectively.
+
+The traffic factor depends explicitly on the DoS level $w_a$
+of each arc. In particular, we associate each DoS category
+with a representative annual average daily traffic (AADT)
+value, expressed in thousands of vehicles per day:
+
+\begin{equation}
+\label{eq:aadt_dos}
+\phi_a^{\mathrm{AADT}}(w_a)
+=
+\begin{cases}
+8.448, & \text{if } w_a = 1,\\
+6.912, & \text{if } w_a = 2,\\
+3.120, & \text{if } w_a = 3,\\
+0.960, & \text{if } w_a = 4.
+\end{cases}
+\end{equation}
+
+The traffic factor $f_a$ is then defined as
+
+\begin{equation}
+\label{f_a}
+f_a(w_a)
+=
+\begin{cases}
+\psi \cdot
+\exp\left(\phi_a^{\mathrm{AADT}}(w_a)\right),
+& \text{if } w_a < 5,\\
+\psi \cdot 2.03,
+& \text{if } w_a = 5,\\
+\psi,
+& \text{if } w_a = 6.
+\end{cases}
+\end{equation}
+
+Here, $w_a$ denotes the DoS configuration of arc $a$,
+which coincides with the original DoS $w_a^0$ before
+any infrastructure upgrade.
+The representative AADT values are assigned according to
+the DoS classification presented in Table~\ref{dos_table}.
+Consequently, the traffic factor varies explicitly with
+the DoS level, including for upgrades between DoS
+categories 1 and 4.
+
+It is important to emphasize that these values represent
+DoS-dependent traffic conditions assumed by the model,
+rather than predictions of actual changes in motor-vehicle
+traffic following an infrastructure upgrade.
+Thus, upgrading an arc changes its assigned traffic factor
+through the corresponding DoS category, without necessarily
+implying a physical reduction in motor-vehicle traffic.
+
+According to \cite{cyclerap2024}, the influence of
+motor-vehicle traffic is assumed to be neutralized for
+DoS levels greater than or equal to 5, reflecting the
+separation of cycling infrastructure from car lanes.
+For DoS 5, the factor 2.03 accounts for an observed
+increase in crash risk in shared spaces with pedestrians
+compared with separate, exclusive bicycle lanes
+\cite{mesimaki2021near}.
+The parameter $\psi$ is a scaling factor.
+
+Let $p_{(u,v)}$ denote the shortest path between nodes
+$u$ and $v$ with respect to the cyclist distance in
+Eq.~\eqref{cyclist_distance}.
+Since the origin-destination (OD) demand in our data
+is symmetric, each node may act as both an origin and
+a destination, providing balanced aggregate demand.
+
+Under the AON assignment, the entire demand between
+each OD pair is assigned to its selected shortest path.
+The corresponding path flow is given by
+
+\begin{equation}
+\label{eq_shortest_path}
+\phi_{p_{(u,v)}} = q_{(u,v)},
+\end{equation}
+
+where $q_{(u,v)}$ represents the cyclist demand between
+nodes $u$ and $v$.
+
+Next, let $\mathbb{I}_{a \in p_{(u,v)}}$ be an indicator
+function equal to one if arc $a$ belongs to the shortest
+path $p_{(u,v)}$, and zero otherwise.
+
+The total cyclist flow on arc $a$, denoted by $\phi_a$,
+is therefore
+
+\begin{equation}
+\label{eq_flows}
+\begin{aligned}
+\phi_a
+&=
+\sum_{u,v \in \mathcal{V}}
+q_{(u,v)} \cdot
+\mathbb{I}_{a \in p_{(u,v)}}
+\geq 0,
+\quad \forall a \in \mathcal{A},\\
+\Phi
+&=
+\sum_{a \in \mathcal{A}} \phi_a.
+\end{aligned}
+\end{equation}
+
+This formulation ensures that the flow assigned to each
+arc is the sum of the demands whose selected shortest
+paths traverse it. The resulting distribution reflects
+the route choices induced by the cyclist-distance metric.
+
+To evaluate the traffic conditions experienced by cyclists,
+we introduce $\mathcal{E}$ as an exposure-based surrogate
+indicator. Rather than representing a directly observed
+measure of cycling safety or crash risk, this indicator
+combines cyclist flow, geographical distance, and
+DoS-dependent traffic factors to approximate the relative
+exposure associated with using different parts of the network.
+
+For a shortest path
+$p_{(u,v)} = (a_1,\ldots,a_k)$,
+the exposure-based indicator is defined as
+
+\begin{equation}
+\label{exposure_def}
+\mathcal{E}_{p_{(u,v)}}
+=
+\sum_{a \in p_{(u,v)}}
+d_a \cdot f_a(w_a) \cdot \phi_a,
+\end{equation}
+
+where $\phi_a$, $d_a$, and $f_a(w_a)$ denote the assigned
+cyclist flow, geographical length, and DoS-dependent
+traffic factor of arc $a$, respectively.
+
+For a single arc $a \in \mathcal{A}$, the corresponding
+exposure-based indicator is
+
+\begin{equation}
+\label{arc_exposure}
+\mathcal{E}_a
+=
+d_a \cdot f_a(w_a) \cdot \phi_a
+\geq 0.
+\end{equation}
+
+This quantity represents a surrogate for traffic-related
+exposure rather than a direct estimate of crash probability
+or observed safety performance. Higher values indicate
+greater modeled exposure, which may result from larger
+cyclist flows, longer distances, or less favorable
+traffic conditions.
+
+Finally, the average exposure-based indicator for the
+original network is defined as:
+
+\begin{equation}
+\label{eq:original_exposure}
+% \mathcal{E}^{\mathrm{orig}}
+% =
+% \frac{1}{|\mathcal{A}|}
+% \sum_{a \in \mathcal{A}}
+% \phi_a \cdot f_a(w_a^0) \cdot d_a.
+\mathcal{E}^{\mathrm{orig}}
+=
+\sum_{a \in \mathcal{A}}
+\phi_a \cdot f_a(w_a^0) \cdot d_a.
+\end{equation}
+
+This indicator provides an aggregate measure of modeled
+cyclist exposure across the original network and serves
+as a reference for evaluating the effects of infrastructure
+upgrades and network coarsening.
+
+Having presented the graph representation, cyclist flow
+model, and exposure-based surrogate indicator, we now
+turn to the graph coarsening methodology. The purpose
+of this step is to construct a reduced network that
+preserves the relevant attributes introduced above,
+including cyclist flow, modeled traffic exposure,
+slope, angular change, and infrastructure quality.
+
+This coarsened representation provides the basis for
+comparing and optimizing cycling networks across
+cities at a common resolution while retaining the
+main characteristics relevant to the exposure-based
+analysis.
+
+\begin{equation}
+    % \mathcal{E}^{\text{orig}} = \frac{1}{|\mathcal{A}|} \sum_{(v_{i},v_{j}) \in \mathcal{A}} \phi_{(v_{i},v_{j})} \cdot f(w_{(v_{i},v_{j})}) \cdot d_{(v_{i},v_{j})}.
+     \mathcal{E}^{\text{orig}} =  \sum_{(v_{i},v_{j}) \in \mathcal{A}} \phi_{(v_{i},v_{j})} \cdot f(w_{(v_{i},v_{j})}) \cdot d_{(v_{i},v_{j})}.
+\end{equation}
+Having presented the graph representation, cyclist flow model, and exposure-based safety indicator, we now turn to the clustering algorithm. The purpose of this step is to construct a reduced network that preserves the safety-relevant attributes introduced above, including flow, traffic exposure, slope, angular change, and infrastructure quality. This clustered representation provides the basis for comparing and optimizing cycling networks across cities in a fair and scale-independent manner.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Cluster Network Definition}
+
+Let $\mathcal{P}=\{C_1,\dots,C_k\}$ be a partition of the node set $\mathcal{V}$ into
+$k$ non-empty clusters. We define the clustered network as
+$\tilde{\mathcal{G}}=(\tilde{\mathcal{V}},\tilde{\mathcal{A}},\tilde{\mathcal{W}})$,
+where each cluster becomes a clustered-node, i.e.,
+$\tilde{\mathcal{V}}=\mathcal{P}$.
+
+For any pair of clusters $(C_r,C_{r'})$, let
+\[
+  \mathcal{A}(C_r,C_{r'})
+  =
+  \bigl\{(u,v)\in\mathcal{A}\mid u\in C_r,\; v\in C_{r'}\bigr\}
+\]
+denote the set of original arcs connecting them. A clustered-arc
+$\tilde{a}=(C_r,C_{r'})$ is included in $\tilde{\mathcal{A}}$ whenever
+$\mathcal{A}(C_r,C_{r'})\neq\varnothing$. For notational simplicity, intra-cluster
+arcs are denoted by
+\[
+  \mathcal{A}(C_r):=\mathcal{A}(C_r,C_r).
+\]
+
+The clustered DoS weights are defined conservatively using the minimum DoS among
+the underlying arcs. Thus, for $r~\neq ~r'$,
+\begin{equation}
+  \tilde{w}^{\mathrm{inter}}_{(C_r,C_{r'})}
+  =
+  \min_{a\in\mathcal{A}(C_r,C_{r'})} w_a,
+\end{equation}
+while the intra-cluster DoS weight is
+\begin{equation}
+  \tilde{w}^{\mathrm{intra}}_{C_r}
+  =
+  \min_{a\in\mathcal{A}(C_r)} w_a.
+\end{equation}
+These definitions preserve the highest-risk connection between or within clusters.
+
+
+
+\subsection{Clustered cyclist distance}
+
+
+To aggregate arc-level attributes in the clustered cycling network, we use flow-weighted averages. For any arc
+attribute $x_a$ and any non-empty arc set $S\subseteq\mathcal{A}$, define
+\begin{equation}
+  \langle x\rangle_S^\phi
+  :=
+  \frac{\sum_{a\in S} x_a\, \cdot \phi_a}
+       {\sum_{a\in S} \phi_a},
+\end{equation}
+whenever $\sum_{a\in S}\phi_a>0$. This choice gives greater importance to arcs
+that carry larger cyclist flows.
+
+Let $\tilde{p}_{(C_r,C_{r'})}=(\tilde{a}_1,\dots,\tilde{a}_m)$ denote a shortest
+path between clusters $C_r$ and $C_{r'}$ in $\tilde{\mathcal{G}}$, and let
+$\mathcal{C}(C_r,C_{r'})\subseteq\tilde{\mathcal{V}}$ be the set of clusters
+visited along this path. The clustered cyclist distance is defined as
+\begin{equation}
+\label{eq:clustered_cyclist_distance}
+  \tilde{b}_{(C_r,C_{r'})}
+  =
+  \sum_{\tilde{a}\in\tilde{p}_{(C_r,C_{r'})}}
+  \tilde{b}^{\mathrm{inter}}_{\tilde{a}}
+  +
+  \sum_{C_q\in\mathcal{C}(C_r,C_{r'})}
+  \tilde{b}^{\mathrm{intra}}_{C_q}.
+\end{equation}
+For an inter-cluster clustered-arc $\tilde{a}=(C_r,C_{r'})$, with $r\neq r'$, we set
+\begin{equation}
+  \tilde{b}^{\mathrm{inter}}_{\tilde{a}}
+  =
+  \tilde{d}^{\mathrm{inter}}_{\tilde{a}} \cdot
+  \tilde{s}^{\mathrm{inter}}_{\tilde{a}} \cdot
+  \bigl(\tilde{f}^{\mathrm{inter}}_{\tilde{a}}\bigr)^\rho
+  +
+  \tilde{\measuredangle}^{\mathrm{inter}}_{\tilde{a}} \cdot \eta,
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+  \tilde{d}^{\mathrm{inter}}_{\tilde{a}}
+  &= \langle d\rangle_{\mathcal{A}(C_r,C_{r'})}^{\phi}, \qquad
+  \tilde{s}^{\mathrm{inter}}_{\tilde{a}}
+  = \langle s\rangle_{\mathcal{A}(C_r,C_{r'})}^{\phi}, \\
+  \tilde{\measuredangle}^{\mathrm{inter}}_{\tilde{a}}
+  &= \langle \measuredangle\rangle_{\mathcal{A}(C_r,C_{r'})}^{\phi}, \qquad
+  \tilde{f}^{\mathrm{inter}}_{\tilde{a}}
+  = f\bigl(\tilde{w}^{\mathrm{inter}}_{(C_r,C_{r'})}\bigr).
+\end{aligned}
+\end{equation}
+Similarly, the intra-cluster contribution of cluster $C_r$ is
+\begin{equation}
+  \tilde{b}^{\mathrm{intra}}_{C_r}
+  =
+  \tilde{d}^{\mathrm{intra}}_{C_r} \cdot
+  \tilde{s}^{\mathrm{intra}}_{C_r} \cdot
+  \bigl(\tilde{f}^{\mathrm{intra}}_{C_r}\bigr)^\rho
+  +
+  \tilde{\measuredangle}^{\mathrm{intra}}_{C_r} \cdot \eta,
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+\label{eq:clustered_parameters}
+  \tilde{s}^{\mathrm{intra}}_{C_r}
+  &= \langle s\rangle_{\mathcal{A}(C_r)}^{\phi}, \qquad \quad
+  \tilde{\measuredangle}^{\mathrm{intra}}_{C_r}
+  = \langle \measuredangle\rangle_{\mathcal{A}(C_r)}^{\phi}, \\
+  \tilde{f}^{\mathrm{intra}}_{C_r}
+  &= f\bigl(\tilde{w}^{\mathrm{intra}}_{C_r}\bigr).
+\end{aligned}
+\end{equation}
+The intra-cluster distance $\tilde{d}^{\mathrm{intra}}_{C_r}$ is the distance a
+cyclist rides to cross the cluster. A cyclist enters and leaves $C_r$ through
+its \emph{entry nodes}: the nodes of $C_r$ that have an arc to another cluster.
+We denote them by $\mathcal{P}_r\subseteq C_r$. Crossing $C_r$ means riding
+from one entry node to another, so we take the average distance between two
+different entry nodes, measured along the arcs inside $C_r$:
+\begin{equation}
+\label{eq:intra_port_distance}
+  \tilde{d}^{\mathrm{intra}}_{C_r}
+  =
+  \frac{1}{|\mathcal{P}_r|\,(|\mathcal{P}_r|-1)}
+  \sum_{\substack{u,v\in\mathcal{P}_r\\ u\neq v}}
+  \delta_{C_r}(u,v),
+\end{equation}
+where $\delta_{C_r}(u,v)$ is the shortest-path length from $u$ to $v$ using
+only arcs of $\mathcal{A}(C_r)$. If $C_r$ has fewer than two entry nodes, all
+its nodes are used. In this way, a route on $\tilde{\mathcal{G}}$ that crosses
+$C_r$ has about the same length as the corresponding route on $\mathcal{G}$.
+
+
+\subsection{Clustered demand, flow assignment, and exposure}
+
+Given the original network $\mathcal{G}$ and its clustered representation
+$\tilde{\mathcal{G}}$, the clustered demand between two clusters is obtained by
+aggregating all original OD demands with origins in the first cluster and
+destinations in the second:
+\begin{equation}
+\label{cluster_demand}
+  \tilde{q}_{(C_r,C_{r'})}
+  :=
+  \sum_{\substack{u\in C_r \\ v\in C_{r'}}}
+  q_{(u,v)}.
+\end{equation}
+For the all-or-nothing assignment on the clustered graph, let
+$\tilde{p}_{(C_r,C_{r'})}$ be the shortest path between $C_r$ and $C_{r'}$
+computed using the clustered cyclist distance in
+\eqref{eq:clustered_cyclist_distance}. The inter-cluster flow on a clustered-arc
+$\tilde{a}\in\tilde{\mathcal{A}}$ is
+\begin{equation}
+\label{eq_cluster_flow_inter}
+  \tilde{\phi}^{\mathrm{inter}}_{\tilde{a}}
+  :=
+  \sum_{r,r'}
+  \tilde{q}_{(C_r,C_{r'})} \cdot
+  \mathbb{I}_{\tilde{a}\in\tilde{p}_{(C_r,C_{r'})}}.
+\end{equation}
+
+Similarly, the intra-cluster flow associated with $C_q$ is the total clustered
+demand whose shortest path visits that cluster:
+\begin{equation}
+\label{eq_cluster_flow_intra}
+  \tilde{\phi}^{\mathrm{intra}}_{C_q}
+  :=
+  \sum_{r,r'}
+  \tilde{q}_{(C_r,C_{r'})} \cdot
+  \mathbb{I}_{C_q\in\mathcal{C}(C_r,C_{r'})}.
+\end{equation}
+A clustered object $g\in\tilde{\mathcal{V}}\cup\tilde{\mathcal{A}}$ may contain
+several original arcs, and a cyclist crossing it travels on a part of them
+only. To account for this, each object receives an \emph{exposure length}
+$\ell_g$ and a \emph{hop multiplicity} $m_g$. They are computed once, from the
+flows of the current network before any upgrade (initial DoS $\mathbf{w}^0$):
+$\phi_a$ on the original network and $\tilde{\phi}^{0}_g$ on the clustered
+network:
+\begin{equation}
+\label{eq:exposure_length}
+  \ell_g
+  =
+  \frac{\sum_{a\in\mathcal{A}(g)}\phi_a \cdot d_a}{\tilde{\phi}^{0}_g},
+  \qquad
+  m_g
+  =
+  \frac{\sum_{a\in\mathcal{A}(g)}\phi_a}{\tilde{\phi}^{0}_g},
+\end{equation}
+whenever $\tilde{\phi}^{0}_g>0$ and $\sum_{a\in\mathcal{A}(g)}\phi_a>0$
+(otherwise $\ell_g=\tilde{d}_g$ and $m_g=1$). Thus, $\ell_g$ is the mean length
+travelled inside $g$ per clustered trip and $m_g$ the mean number of original
+arcs of $g$ used per clustered trip. Like the flow-weighted coefficients above,
+$\ell_g$ and $m_g$ are kept fixed when the DoS of the objects change.
+The clustered total exposure is then defined as the sum of the exposure over
+inter-cluster clustered-arcs and intra-cluster components:
+\begin{equation}
+\label{eq_cluster_total_exposure}
+  % \mathcal{E}^{\mathrm{clust}}
+  % :=
+  % \frac{
+  %   \mathcal{E}^{\mathrm{inter}}+\mathcal{E}^{\mathrm{intra}}
+  % }{
+  %   |\tilde{\mathcal{A}}|+k
+  % },
+  \mathcal{E}^{\mathrm{clust}}
+  :=
+    \mathcal{E}^{\mathrm{inter}}+\mathcal{E}^{\mathrm{intra}},
+\end{equation}
+where
+\begin{equation}
+\label{cluster_def}
+\begin{aligned}
+  \mathcal{E}^{\mathrm{inter}}
+  &:=
+  \sum_{\tilde{a}\in\tilde{\mathcal{A}}}
+  \tilde{\phi}^{\mathrm{inter}}_{\tilde{a}} \cdot
+  \tilde{f}^{\mathrm{inter}}_{\tilde{a}}
+  \cdot \ell_{\tilde{a}}, \\
+  \mathcal{E}^{\mathrm{intra}}
+  &:=
+  \sum_{r=1}^{k}
+  \tilde{\phi}^{\mathrm{intra}}_{C_r}
+  \cdot
+  \tilde{f}^{\mathrm{intra}}_{C_r}
+  \cdot
+  \ell_{C_r}.
+\end{aligned}
+\end{equation}
+The corresponding total clustered flow is
+\begin{equation}
+\label{eq:clustered_total_flow}
+  \Phi^{\mathrm{clust}}
+  :=
+  \sum_{\tilde{a}\in\tilde{\mathcal{A}}}
+  m_{\tilde{a}}\cdot\tilde{\phi}^{\mathrm{inter}}_{\tilde{a}}
+  +
+  \sum_{r=1}^{k}
+  m_{C_r}\cdot\tilde{\phi}^{\mathrm{intra}}_{C_r}.
+\end{equation}
+When every cluster is a single node, $\tilde{\mathcal{G}}=\mathcal{G}$,
+$\ell_a=d_a$ and $m_a=1$, and the definitions reduce to those of the original
+network. The following result explains why the DoS-homogeneity constraint of
+the clustering algorithm below is essential.
+
+\begin{theorem}[Exposure consistency before any upgrade]
+\label{thm:exposure_consistency}
+Consider the current network (initial DoS $\mathbf{w}^0$). Let $\mathcal{U}$ be
+the set of clustered objects used by at least one clustered route
+($\tilde{\phi}^{0}_g>0$), and let $\mathcal{U}_0\subseteq\mathcal{U}$ contain
+those whose original arcs carry no flow ($\sum_{a\in\mathcal{A}(g)}\phi_a=0$).
+If every object is DoS-homogeneous, i.e., $w_a^0=w_g^0$ for all
+$a\in\mathcal{A}(g)$, then
+\begin{equation}
+\label{eq:exposure_consistency}
+\mathcal{E}^{\mathrm{orig}}-\mathcal{E}^{\mathrm{clust}}
+=
+R^{\mathrm{orig}}-R^{\mathrm{clust}},
+\end{equation}
+where
+\begin{equation*}
+R^{\mathrm{orig}}
+=\sum_{g\notin\mathcal{U}}\ \sum_{a\in\mathcal{A}(g)}\phi_a f_a d_a,
+\qquad
+R^{\mathrm{clust}}
+=\sum_{g\in\mathcal{U}_0}\tilde{\phi}^{0}_g\,\tilde{f}_g\,\tilde{d}_g .
+\end{equation*}
+\end{theorem}
+In words, the two exposures differ only through objects that are used on one
+network but not on the other; if both networks use the same objects, then
+$\mathcal{E}^{\mathrm{clust}}=\mathcal{E}^{\mathrm{orig}}$. If an object mixes
+DoS levels, the arcs with $w_a^0>w_g^0$ are counted with the larger traffic
+factor $f(w_g^0)$ instead of $f_a$, which adds an error. The proof is given in
+Appendix~A. The same argument applies to the flow:
+$m_g\tilde{\phi}^{0}_g=\sum_{a\in\mathcal{A}(g)}\phi_a$ for every object used on
+both networks.
+
+\begin{remark}[Approximations of the clustered model]
+\label{rem:approximations}
+Theorem~\ref{thm:exposure_consistency} concerns the current network only, before
+any upgrade. Matching its total exposure does not by itself show that the
+clustered model ranks intervention strategies as the original network does,
+because the clustered network relies on the following approximations.
+\begin{enumerate}
+\item \emph{Product of averages.} An object contributes
+$\tilde{\phi}_g\,\tilde{f}_g\,\ell_g$ and has the cyclist distance
+$\tilde{d}_g\,\tilde{s}_g\,\tilde{f}_g^{\rho}$, whereas the original arcs
+contribute $\sum_{a}\phi_a f_a d_a$ and $d_a s_a f_a^{\rho}$; multiplying
+averaged attributes generally differs from averaging their product. The
+exposure length $\ell_g$ removes this error for the product $\phi_a d_a$ before
+any upgrade, but not after the flows have been rerouted, and the product of the
+averaged slope and length remains approximate.
+\item \emph{Minimum DoS and averaged attributes.} The conservative DoS
+$\tilde{w}_g$ is the minimum over $\mathcal{A}(g)$, while the length, slope,
+and angular change are flow-weighted averages over all arcs of $g$, so they can
+describe different underlying arcs (e.g., a short DoS-$1$ crossing inside a long
+DoS-$4$ corridor makes the whole object DoS~$1$). With $\varepsilon_{\max}=0$,
+the CC-Algorithm guarantees that $\tilde{w}_g$ is the DoS of every arc of $g$;
+only the slope and angle averages remain mixed.
+\item \emph{One crossing cost per cluster.} A single intra-cluster cost
+$\tilde{b}^{\mathrm{intra}}_{C_r}$, based on the average distance between
+entry nodes \eqref{eq:intra_port_distance}, is applied regardless of where a path enters and
+leaves the cluster. The diameter constraint $\delta_{\max}$ of the
+CC-Algorithm bounds the resulting error by $\delta_{\max}$ per crossed cluster.
+\end{enumerate}
+Moreover, all aggregation weights, i.e., the flow-weighted coefficients of
+\eqref{eq:clustered_parameters}, the crossing distances
+\eqref{eq:intra_port_distance}, and the exposure lengths and hop multiplicities
+\eqref{eq:exposure_length}, are computed once from the flows of the current
+network and
+remain fixed during optimization; only the DoS-dependent traffic factors, the
+shortest paths, and the flows are recomputed for each candidate design
+(Section~\ref{subsec:cluster_optimization}). For this reason, the ability of the clustered
+model to rank designs is tested directly in the case study
+(Fig.~\ref{fig:ranking_fidelity}).
+\end{remark}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+\begin{figure*}[h!]
+\vspace{0.2cm}
+  \centering
+  \captionsetup[subfigure]{font={footnotesize}, labelfont={footnotesize, bf}, textfont={footnotesize, rm}}
+
+  \subfloat[Original network]{\includegraphics[width=0.325\linewidth]{Images/v2/fig02_toy_G.pdf}\label{fig::ae_orig}}
+  \hfill
+  \subfloat[Clustered, $k=4$]{\includegraphics[width=0.325\linewidth]{Images/v2/fig02_toy_G_4.pdf}\label{fig::ae_4}}
+  \hfill
+  \subfloat[Clustered, $k=3$]{\includegraphics[width=0.325\linewidth]{Images/v2/fig02_toy_G_3.pdf}\label{fig::ae_3}}
+  \caption{\footnotesize CC-Algorithm on a toy network with 5 nodes. Each arc is labelled $a=\{w_{a}^{0}, \textcolor{blue}{d_{a}\,(\mbox{m})}, \textcolor{red}{\phi_{a}}, \textcolor{DarkGreen}{\mathcal{E}_{a}}\}$: DoS, length, cyclist flow, and exposure (the line colour is the DoS). Each arc between two clusters is labelled in the same way with its clustered values. A dashed circle is a cluster with arcs inside it; it shows its intra-cluster values $w$, $d$, $\ell$, $\tilde{\phi}$, and $\tilde{\mathcal{E}}$. A small circle is a single node, which has no inner arc. Flows and exposures are computed with Eqs.~\eqref{eq:original_exposure}--\eqref{eq:clustered_total_flow} for a symmetric demand of $232$ trips. For $k=4$ and $k=3$ every clustered object contains arcs of a single DoS, so $\mathcal{E}^{\mathrm{clust}}=\mathcal{E}^{\mathrm{orig}}$ and $\Phi^{\mathrm{clust}}=\Phi^{\mathrm{orig}}$ (Theorem~\ref{thm:exposure_consistency}). Merging further to $k=2$ (not shown) would put the DoS-1 and DoS-2 arcs in the same cluster; its minimum DoS of $1$ then raises $\mathcal{E}^{\mathrm{clust}}$ to $2.49\cdot10^{6}$.}
+  \label{fig:ae_clustering}
+\end{figure*}
+
+
+
+\subsection{Clustering Algorithm (CC)}
+
+One of our objectives is to compare cycling networks of different sizes, then, we cluster the larger network until its number of clustered-nodes matches the number of nodes in the smaller network. The goal is to construct a reduced graph $\tilde{\mathcal{G}}$ that remains faithful to the original network in terms of safety-relevant attributes, including DoS, distance, slope, traffic factor, cyclist flow, and exposure.
+
+We first define a safety-aware weighted adjacency matrix:
+\begin{equation}
+\label{eq:adjacency_matrix}
+A_{ij} =
+\begin{cases}
+w_{ij}^{0}\,\cdot \exp\!\left(-\dfrac{d_{ij}}{\gamma}\right)\cdot 
+\left(\dfrac{\phi_{ij}}{\max \phi}\right)^{\alpha},
+& \text{if } (i,j)\in\mathcal{A},\\[0.6em]
+0, & \text{otherwise},
+\end{cases}
+\end{equation}
+where $w_{ij}^{0}$ is the DoS value, $d_{ij}$ is the spatial distance, $\phi_{ij}$ is the cyclist flow on arc $(i,j)$, $\gamma>0$ controls the effect of spatial proximity, and $\alpha\geq0$ controls the importance of high-flow arcs. The corresponding normalized Laplacian is
+\begin{equation}
+\label{eq:modified_laplacian}
+  \mathcal{L}=I-D^{-1/2}AD^{-1/2},
+  \qquad
+  D_{ii}=\sum_j A_{ij}.    
+\end{equation}
+We call the resulting constrained clustering method the CC-Algorithm
+(Algorithm~\ref{alg:constrained-clustering-math} in Appendix~B). It uses five
+parameters. $\epsilon_{\max}$ is the largest DoS difference allowed inside a
+cluster, and $\delta_{\max}$ the largest size (diameter, in metres) of a
+cluster. $\tau_{\mathcal{E}}^{(0)}$ and $\tau_{\Phi}^{(0)}$ are the largest
+relative errors allowed in total exposure and total flow,
+\begin{gather*}
+\Delta\mathcal{E}
+=
+\frac{\left|\mathcal{E}^{\mathrm{clust}}-\mathcal{E}^{\mathrm{orig}}\right|}
+{\mathcal{E}^{\mathrm{orig}}}
+\leq\tau_{\mathcal{E}}^{(0)},
+\\
+\Delta\Phi
+=
+\frac{\left|\Phi^{\mathrm{clust}}-\Phi^{\mathrm{orig}}\right|}
+{\Phi^{\mathrm{orig}}}
+\leq\tau_{\Phi}^{(0)}.
+\end{gather*}
+Finally, $\alpha_{\mathrm{relax}}>1$ is the factor by which $\epsilon_{\max}$
+and $\delta_{\max}$ are enlarged when no pair of clusters can be merged.
+
+The algorithm starts with one cluster per node and merges two neighbouring
+clusters at a time until $k$ clusters remain. Among the pairs $(C_r,C_s)$ that
+satisfy the DoS and size limits, it merges the one with the largest score
+\begin{equation}
+\label{eq:merge_score}
+\sigma_{rs}
+=
+\frac{A_{rs}}{\sqrt{\mathrm{vol}(C_r)\,\mathrm{vol}(C_s)}}
+-
+\lambda_1\,\Delta\mathcal{E}_{rs}.
+\end{equation}
+Here $A_{rs}=\sum_{i\in C_r,\,j\in C_s}A_{ij}$ is the total weight of the arcs
+between the two clusters, and $\mathrm{vol}(C_r)=\sum_{i\in C_r}D_{ii}$ is the
+total weight of the arcs that touch $C_r$. The first term is therefore large
+when the two clusters are strongly connected to each other compared with their
+size; it is the quantity that spectral clustering on $\mathcal{L}$ maximizes.
+The second term penalizes merges that change the clustered exposure:
+$\Delta\mathcal{E}_{rs}$ is an estimate of the exposure error caused by the
+merge, and $\lambda_1\geq0$ sets its weight (both terms are divided by their
+median over all arcs, so that they have comparable scales). DoS
+homogeneity and spatial compactness are enforced as hard constraints, so every
+cluster is connected and, with $\epsilon_{\max}=0$, every clustered object is
+DoS-homogeneous. When $k$ clusters remain, the errors $\Delta\mathcal{E}$ and
+$\Delta\Phi$ are computed on $\tilde{\mathcal{G}}$. If one of them is above its
+tolerance, the merging is repeated with another pair $(\lambda_1,\delta_{\max})$,
+at most $T_{\max}$ times, and the most accurate clustering is kept. If no
+clustering can be built, the method falls back to standard
+spectral $k$-means. This ensures that a clustered network
+$\tilde{\mathcal{G}}$ is always obtained, while preserving the main safety and
+flow characteristics of the original graph. Fig.~\ref{fig:ae_clustering}
+illustrates the CC-Algorithm on a toy network. It has the following properties.
+
+\begin{theorem}[Legitimacy of the normalized Laplacian]
+\label{thm:symmetry}
+The matrix $\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ is a valid symmetric normalized graph Laplacian.
+\end{theorem}
+
+
+% \begin{theorem}[Flow Preservation in Network Clustering]
+% \label{thm:flow_preservation}
+% Given a di-graph $\mathcal{G} = (\mathcal{V}, \mathcal{A}, \mathcal{W})$ with demand matrix $q_{(u,v)}$ and its clustered representation $\tilde{\mathcal{G}} = (\tilde{\mathcal{V}}, \tilde{\mathcal{A}}, \tilde{\mathcal{W}})$ constructed via Algorithm~\ref{alg:constrained-clustering-math}, the total network flow is preserved:
+% \[
+% \Phi^{\text{orig}} \triangleq \sum_{a \in \mathcal{A}} \phi_a
+% = \sum_{\tilde{a} \in \tilde{\mathcal{A}}} \tilde{\phi}_{\tilde{a}}
+% = \Phi^{\text{clust}}.
+% \]
+% \end{theorem}
+\begin{theorem}[OD Demand Preservation under Graph Coarsening]
+\label{thm:flow_preservation}
+Let $\mathcal{G}$ be a directed graph with OD demand
+$q_{(u,v)}$, and let $\tilde{\mathcal{G}}$ be its
+coarsened representation obtained from a partition
+$\{C_1,\ldots,C_k\}$ of $\mathcal{V}$.
+
+If the aggregated OD demand is defined as in
+Eq.~\eqref{cluster_demand}, then
+\begin{equation}
+\label{eq:demand_preservation}
+\sum_{u,v\in\mathcal{V}}q_{(u,v)}
+=
+\sum_{r,s=1}^{k}\tilde{q}_{(C_r,C_s)}.
+\end{equation}
+Thus, graph coarsening preserves the total OD demand,
+although the sum of arc flows may change due to
+differences in shortest-path lengths and routing.
+\end{theorem}
+
+\begin{proof}
+The proofs are provided in Appendix~A.
+\end{proof}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+We now formulate the infrastructure-upgrade problem. First, we present the original arc-level bi-level model, where upgrades are assigned to individual arcs. Then, we derive a clustered counterpart that reduces computational complexity while preserving the main exposure and routing effects.
+
+
+\section{Optimization Framework}
+\label{sec:optimization_framework}
+
+After defining the exposure measures and clustered representation, we formulate
+the infrastructure-upgrade problem. The goal is to decide which cycling links
+should be improved, and to what DoS level, under a fixed budget. Because
+upgrades affect route choice, we model the problem as a bi-level optimization:
+the upper level selects infrastructure upgrades, while the lower level recomputes
+cyclist flows through an all-or-nothing assignment. We first present the
+arc-level formulation and then introduce a clustered version that reduces
+computational complexity while preserving the interaction between upgrades,
+routing, and exposure.
+
+
+\subsection{Original Arc-Level Optimization Problem}
+\label{subsec:original_optimization}
+
+
+
+% Given a fixed budget $B$, our objective is to improve cycling infrastructure by upgrading the DoS on selected road segments, the optimization problem has two interconnected levels. The upper-level problem $\mathbb{U}_{\mathrm{pper}}$
+% represents the strategic infrastructure-planning decision. It chooses which arcs
+% to upgrade, and to what DoS level, in order to minimize total cyclist exposure
+% to motorized traffic while satisfying a budget constraint. The objective combines
+% arc length, traffic factor, and cyclist flow, so that long, highly used, and
+% high-exposure arcs are prioritized.
+
+% The lower-level problem $\mathbb{L}_{\mathrm{ower}}$ represents cyclists' route choice after the upgrades have
+% been implemented. For each OD pair, cyclists are assigned to the shortest path
+% with respect to the upgraded cyclist distance, using the all-or-nothing
+% assignment introduced in Section~\ref{section_flows}. Since changes in the DoS
+% at the upper level modify the traffic factors and cyclist distances, they also
+% affect the lower-level flow distribution. Therefore, the two levels are nested.
+Given a fixed budget $B$, we model infrastructure upgrading as a bi-level
+optimization problem as in \cite{jurado2025improving}. The upper level $\mathbb{U}_{\mathrm{pper}}$ selects which arcs to upgrade and to what
+DoS level, with the goal of minimizing total cyclist exposure under the budget
+constraint. The lower level $\mathbb{L}_{\mathrm{ower}}$ then recomputes cyclists' route choices using the
+AON assignment with the upgraded cyclist distances. Since DoS changes affect
+traffic factors, shortest paths, and flows, the two levels are coupled.
+
+We define the following notation:
+\begin{itemize}
+    \item $\mathbf{w}^{0} = \left [  w_{a}^{0} \right ]_{a \in \mathcal{A}}^\top \in \mathbb{N}^{|\mathcal{A}|}$: vector of original DoS values for each arc in the bike network;
+    \item $\mathbf{w} = \left [   w_{a} \right ]_{a \in \mathcal{A}}^\top \in \Omega$: vector of decision variables (candidate configuration) representing the upgraded DoS values, where $\Omega$ is the constraint set that defined as 
+$\Omega
+=
+\left\{
+\mathbf{w}\in
+\mathbb{N}^{|\mathcal{A}|}
+:
+w_a^{0}
+\leq
+w_a
+\leq
+6,\quad
+\forall a\in\mathcal{A}
+\right\}$;
+% \item $\phi_{a}(\tilde{\mathbf{w}}) \in \mathbb{R}_{\geq 0}$: Flow on arc $a \in \mathcal{A}$;
+% \item $d_{a} \in \mathbb{R}_{\geq 0}$:  Length of $a \in \mathcal{A}$; 
+% \item $\bar{d}_{a} \in \mathbb{R}_{\geq 0}$: Cyclist distance of $a \in \mathcal{A}$;
+\item $\pi(w_{a}^{0},w_{a})  \in \mathbb{R}_{\geq 0}$: the cost or price per meter of upgrading arc $a$ from $w_{a}^{0}$ to $w_{a}$. 
+\end{itemize}
+The original arc-level bi-level optimization problem is then written as follows:
+\begin{problem}{Original bi-level network-upgrade optimization problem}\label{bi-levelorig}
+\begin{align}
+& \mathbb{U}_{\mathrm{pper}}: \nonumber \\[0.2em]
+& \mathbf{w}^{\star}
+=
+\arg\min_{\mathbf{w}\in\Omega}
+\;
+\sum_{a\in\mathcal{A}}
+\phi_a^{\star}(\mathbf{w})
+\cdot
+f_a(w_a)
+\cdot
+d_a
+\label{eq:upper_arc}
+\\
+& \quad \quad  \mathrm{s.t. }
+\sum_{a\in\mathcal{A}}
+d_a
+\cdot
+\pi(w_a^{0},w_a)
+\leq B,
+\label{eq:budget_arc}
+\\[0.5em]
+& \quad \quad \mathbb{L}_{\mathrm{ower}}: \nonumber \\[0.2em]
+& \quad \quad
+\boldsymbol{\phi}^{\star}
+(\boldsymbol{w})
+=
+\arg\min_{\boldsymbol{\phi}\in
+\mathbb{R}_{\geq 0}^{|\mathcal{A}|}}
+\;
+\sum_{a\in\mathcal{A}}
+\bar{d}_a(\mathbf{w})
+\cdot
+\phi_a,
+\label{eq:lower_arc}
+\\
+& \quad \quad 
+\mathrm{s.t.}\,
+\phi_a
+=
+\sum_{(u,v)\in
+\mathcal{V}_{\mathcal{O}}
+\times
+\mathcal{V}_{\mathcal{D}}}
+q_{(u,v)}
+\cdot
+\mathbb{I}_{
+a\in p_{(u,v)}
+(\mathbf{w})
+}
+\geq 0,
+\nonumber\\
+& \quad \quad \forall a\in\mathcal{A}.
+\nonumber
+\end{align}
+\end{problem}
+Then $\mathbf{w}^{\star}$ denotes the solution of Problem~\ref{bi-levelorig}.
+
+\subsection{Cluster-Level Optimization}
+\label{subsec:cluster_optimization}
+
+Solving the original bi-level problem directly on $\mathcal{G}$ can be
+computationally demanding, since the upper level contains one decision variable
+for each arc in $\mathcal{A}$. We therefore formulate a clustered counterpart on
+the aggregated network $\tilde{\mathcal{G}}$, defined in the previous section.
+
+The clustered model makes upgrade decisions on aggregated objects rather than on
+individual arcs. Let
+\[
+\mathcal{G}_{\mathrm{agg}}
+=
+\tilde{\mathcal{V}}
+\cup
+\tilde{\mathcal{A}}
+\]
+denote the set of upgradeable objects, where elements of $\tilde{\mathcal{V}}$
+represent intra-cluster infrastructure and elements of $\tilde{\mathcal{A}}$
+represent inter-cluster connections. Thus, upgrading a cluster $C_r$ applies to
+the original arcs in $\mathcal{A}(C_r)$, while upgrading a clustered-arc
+$(C_r,C_s)$ applies to the original arcs in $\mathcal{A}(C_r,C_s)$.
+
+For each object $g\in\mathcal{G}_{\mathrm{agg}}$, let $w_g^0$ be its initial DoS
+level, defined using the conservative clustered DoS weights:
+\[
+w_g^0
+=
+\begin{cases}
+\tilde{w}^{\mathrm{intra}}_{C_r},
+& \text{if } g=C_r\in\tilde{\mathcal{V}},\\[0.3em]
+\tilde{w}^{\mathrm{inter}}_{(C_r,C_s)},
+& \text{if } g=(C_r,C_s)\in\tilde{\mathcal{A}}.
+\end{cases}
+\]
+The clustered upgrade decision is $\tilde{\mathbf{w}}
+= \left [\tilde{w}_g\right ]_{g\in\mathcal{G}_{\mathrm{agg}}} \in \mathbb{N}^{|\mathcal{G}_{\mathrm{agg}}|}$, where $\tilde{w}_g$ is the upgraded DoS level of object $g$. The feasible set is
+\begin{equation}
+\label{eq:Omega_cluster_conf}
+\tilde{\Omega}
+=
+\left\{
+\tilde{\mathbf{w}}\in
+\mathbb{N}^{|\mathcal{G}_{\mathrm{agg}}|}
+:
+w_g^0
+\leq
+\tilde{w}_g
+\leq
+6,
+\quad
+\forall g\in\mathcal{G}_{\mathrm{agg}}
+\right\}.
+\end{equation}
+
+As in the arc-level formulation, the upgraded DoS determines the traffic factor.
+For each $g\in\mathcal{G}_{\mathrm{agg}}$, we define
+\begin{equation}
+\label{eq:cluster_traffic_factor_conf}
+f_g(\tilde{w}_g)
+=
+\begin{cases}
+\psi \cdot \exp(\phi_g^{\mathrm{AADT}}), & \tilde{w}_g < 5,\\
+2.03\, \cdot \psi, & \tilde{w}_g = 5,\\
+\psi, & \tilde{w}_g = 6,
+\end{cases}
+\end{equation}
+where $\phi_g^{\mathrm{AADT}}$ is the aggregated AADT value associated with object
+$g$.
+
+Given an upgrade vector $\tilde{\mathbf{w}}$, the clustered cyclist distance is
+computed as in Eq.~\eqref{eq:clustered_cyclist_distance}, replacing the initial
+traffic factors by the upgraded factors $f_g(\tilde{w}_g)$. For each clustered OD
+pair $(C_r,C_s)$, let
+$\tilde{p}_{(C_r,C_s)}(\tilde{\mathbf{w}})$ denote the resulting shortest path in
+$\tilde{\mathcal{G}}$. Given the clustered demand $\tilde{q}_{(C_r,C_s)}$, the lower-level
+all-or-nothing assignment sends all demand between $C_r$ and $C_s$ to
+$\tilde{p}_{(C_r,C_s)}(\tilde{\mathbf{w}})$. The induced inter-cluster $\tilde{\phi}^{\mathrm{inter}}_{\tilde{a}}(\tilde{\mathbf{w}})$ and intra-cluster $\tilde{\phi}^{\mathrm{intra}}_{C_q}(\tilde{\mathbf{w}})$
+flows are defined as Eq. \eqref{eq_cluster_flow_inter}-\eqref{eq_cluster_flow_intra}, respectively. Using the aggregated distances already defined in the clustered cyclist-distance
+formulation, the total clustered exposure under $\tilde{\mathbf{w}}$ is denoted by $\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}})$ and defined as in Eq. \eqref{eq_cluster_total_exposure}.
+
+For each clustered upgradeable object
+$g\in\mathcal{G}_{\mathrm{agg}}$, let $\mathcal{A}(g)$ be the set of original
+arcs represented by $g$:
+\[
+\mathcal{A}(g)
+=
+\begin{cases}
+\mathcal{A}(C_r),
+& \text{if } g=C_r\in\tilde{\mathcal{V}}, \\[0.4em]
+\mathcal{A}(C_r,C_s),
+& \text{if } g=(C_r,C_s)\in\tilde{\mathcal{A}}.
+\end{cases}
+\]
+Since $w_g^0$ is defined as the minimum DoS among the arcs in
+$\mathcal{A}(g)$, an upgraded value $\tilde{w}_g$ is interpreted as a minimum
+target DoS for all arcs represented by $g$. Hence, only arcs with
+$w_a^0<\tilde{w}_g$ are upgraded, while arcs already satisfying
+$w_a^0\geq\tilde{w}_g$ remain unchanged.
+
+During the clustered optimization, the partition of the
+original network and the sets of arcs $\mathcal{A}(g)$
+represented by each aggregated object remain fixed.
+The flow-weighted aggregation coefficients used to
+compute the representative distances, slope factors,
+and angular changes, as well as the exposure lengths
+$\ell_g$ and hop multiplicities $m_g$ of
+Eq.~\eqref{eq:exposure_length}, are determined from the current
+network (before any upgrade) and are not updated during optimization. However, the DoS-dependent traffic factors are
+recomputed for each candidate upgrade configuration.
+Consequently, cyclist shortest paths, assigned flows,
+and the corresponding exposure-based indicators are
+recalculated through the all-or-nothing assignment.
+Thus, the clustered representation remains fixed,
+while its DoS-dependent routing and exposure
+attributes vary with the upgrade decisions.
+
+% The cost of upgrading object $g$ is therefore
+% \begin{equation}
+% \label{eq:cluster_upgrade_cost_exact}
+% \Pi_g(\tilde{w}_g)
+% =
+% \sum_{a\in\mathcal{A}(g)}
+% d_a\, \cdot
+% \pi
+% \left(
+% w_a^0,
+% \max\{w_a^0,\tilde{w}_g\}
+% \right),
+% \end{equation}
+% where $d_a$ is the arc length and $\pi(\cdot,\cdot)$ is the unit cost per meter
+% of the corresponding DoS upgrade and arcs that already have DoS greater than or equal to $\tilde{w}_g$ are left unchanged. The clustered bi-level network-upgrade problem is then
+% \begin{problem}{Clustered bi-level network-upgrade optimization problem}
+% \label{bi-levelcluster}
+% \begin{align}
+% & \mathbb{U}_{\mathrm{pper}}: \nonumber \\[0.2em]
+% & \tilde{\mathbf{w}}^{\star}
+% =
+% \arg\min_{\tilde{\mathbf{w}}\in\tilde{\Omega}}
+% \;
+% \mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}})
+% \label{eq:cluster_bi-level_upper_conf}
+% \\
+% & \quad \quad \mathrm{s.t. }
+% \sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+% \Pi_g(\tilde{w}_g)
+% \leq B.
+% \label{eq:cluster_bi-level_budget_conf}
+% \\[0.5em]
+% & \quad \quad \mathbb{L}_{\mathrm{ower}}: \nonumber \\[0.2em]
+% & \quad \quad
+% \tilde{\boldsymbol{\phi}}^{\star}(\tilde{\mathbf{w}})
+% \text{ satisfies the AON assignment induced by Eq. \eqref{eq:clustered_cyclist_distance}}.
+% \nonumber
+% \end{align}
+% \end{problem}
+
+% Problem~\ref{bi-levelcluster} is the clustered counterpart of
+% Problem~\ref{bi-levelorig}. It optimizes DoS upgrades on aggregated objects
+% under a budget constraint, while recomputing cyclist flows on the clustered
+% network. The solution $\tilde{\mathbf{w}}^{\star}$ can then be lifted back to
+% the original graph, providing a computationally lighter approximation that still
+% captures the interaction between upgrades, route choice, and exposure.
+
+The cost of upgrading object $g$ is therefore
+\begin{equation}
+\label{eq:cluster_upgrade_cost_exact}
+\Pi_g(\tilde{w}_g)
+=
+\sum_{a\in\mathcal{A}(g)}
+d_a \cdot
+\pi\left(
+w_a^0,
+\max\{w_a^0,\tilde{w}_g\}
+\right),
+\end{equation}
+where $d_a$ is the original arc length and
+$\pi(\cdot,\cdot)$ is the unit cost per meter of the
+corresponding DoS upgrade. Arcs whose original DoS
+is greater than or equal to $\tilde{w}_g$ remain unchanged.
+The clustered bi-level network-upgrade problem is then
+formulated as follows.
+
+\begin{problem}{Clustered bi-level network-upgrade optimization problem}
+\label{bi-levelcluster}
+\begin{align}
+& \mathbb{U}_{\mathrm{pper}}: \nonumber \\[0.2em]
+& \tilde{\mathbf{w}}^{\star}
+=
+\arg\min_{\tilde{\mathbf{w}}\in\tilde{\Omega}}
+\;
+\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}})
+\label{eq:cluster_bi-level_upper_conf}
+\\
+& \quad \quad \mathrm{s.t. }
+\sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+\Pi_g(\tilde{w}_g)
+\leq B.
+\label{eq:cluster_bi-level_budget_conf}
+\\[0.5em]
+& \quad \quad \mathbb{L}_{\mathrm{ower}}: \nonumber \\[0.2em]
+& \quad \quad
+\tilde{\boldsymbol{\phi}}^{\star}(\tilde{\mathbf{w}})
+\text{ is the AON assignment}
+\nonumber\\
+& \quad \quad \text{induced by Eq.~\eqref{eq:clustered_cyclist_distance}}.
+\nonumber
+\end{align}
+\end{problem}
+
+Problem~\ref{bi-levelcluster} is the clustered counterpart
+of Problem~\ref{bi-levelorig}. It optimizes DoS upgrades on
+aggregated objects under a budget constraint while
+recomputing cyclist flows on the clustered network.
+The resulting solution $\tilde{\mathbf{w}}^{\star}$ can
+then be lifted back to the original graph, providing a
+computationally lighter approximation that captures
+the interaction between infrastructure upgrades,
+route choice, and modeled cyclist exposure.
+
+An important property of this formulation is that
+the infrastructure-upgrade cost is exactly preserved
+when a clustered solution is lifted to the original
+network, provided that the aggregation assigns
+each original arc to exactly one clustered object.
+
+\begin{theorem}[Budget preservation under lifting]
+\label{the:budget_preservation}
+Let
+$\{\mathcal{A}(g)\}_{g\in\mathcal{G}_{\mathrm{agg}}}$
+be a partition of the original arc set $\mathcal{A}$,
+and assume that the clustered upgrade cost
+$\Pi_g$ uses the same arc lengths and unit upgrade
+costs as the original network.
+For any clustered upgrade configuration
+$\tilde{\mathbf{w}}\in\tilde{\Omega}$,
+define the lifted DoS of each original arc by
+\begin{equation}
+\label{eq:budget_lifting}
+w_a^{\mathrm{lift}}
+=
+\max\{w_a^0,\tilde{w}_g\},
+\qquad a\in\mathcal{A}(g).
+\end{equation}
+Then, the total cost of the lifted intervention
+is exactly equal to the clustered upgrade cost:
+\begin{equation}
+\label{eq:budget_preservation}
+\sum_{a\in\mathcal{A}}
+d_a\,\pi(w_a^0,w_a^{\mathrm{lift}})
+=
+\sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+\Pi_g(\tilde{w}_g).
+\end{equation}
+Consequently, if the clustered configuration satisfies
+the budget constraint in
+Eq.~\eqref{eq:cluster_bi-level_budget_conf},
+then its lifted configuration is also feasible
+under the original network budget $B$.
+\end{theorem}
+
+
+This result guarantees that the coarsening-and-lifting
+procedure does not introduce additional infrastructure
+costs beyond those accounted for in the clustered
+optimization. While cyclist flows and modeled exposure
+may differ between the clustered and original networks
+because of aggregation and changes in route assignment,
+the total upgrade cost and budget feasibility are
+preserved exactly under the stated assumptions.
+
+\section{Network Comparison}
+\label{sec:gw_comparison}
+
+
+
+The purpose of this work is to compare the safety structure of two cycling networks
+of different sizes. Let $\mathcal{H}=(\mathcal{V}^\mathcal{H},\mathcal{A}^\mathcal{H},\mathcal{W}^\mathcal{H})$
+be the smaller network, and let $\mathcal{G}$ be the larger network. We cluster
+$\mathcal{G}$ into
+$\tilde{\mathcal{G}}=(\tilde{\mathcal{V}}^{\mathcal{G}},\tilde{\mathcal{A}}^{\mathcal{G}},\tilde{\mathcal{W}}^{\mathcal{G}})$,
+where $\tilde{\mathcal{V}}^{\mathcal{G}}=\mathcal{C}=\{C_1,\dots,C_k\}$, such that
+\[
+    |\mathcal{V}(\mathcal{H})|
+    =
+    |\tilde{\mathcal{V}}^{\mathcal{G}}|
+    =
+    k .
+\]
+This size matching allows the two networks to be compared at the same resolution.
+In what follows, superscripts $\mathcal{H}$ and $\tilde{\mathcal{G}}$ indicate the
+network to which each quantity belongs.
+
+
+We compare the two networks using a Gromov--Wasserstein (GW) distance based on
+their internal exposure structure. For each directed arc $(i,j)\in\mathcal{A}(\mathcal{H})$,
+we define the arc exposure as
+\begin{equation}
+    \mathcal{E}^{\mathcal{H}}_{ij}
+    =
+    \phi^{\mathcal{H}}_{ij} \cdot
+    f^{\mathcal{H}}_{ij} \cdot
+    d^{\mathcal{H}}_{ij},
+\end{equation}
+where $\phi^{\mathcal{H}}_{ij}$ is the cyclist flow, $f^{\mathcal{H}}_{ij}$ is the traffic
+factor, and $d^{\mathcal{H}}_{ij}$ is the arc length. The exposure mass assigned to
+node $v_i\in\mathcal{V}(\mathcal{H})$ is the total exposure of its incident arcs:
+\begin{equation}
+    \mu^{\mathcal{H}}(v_i)
+    =
+    \sum_{(i,j)\in\mathcal{A}(\mathcal{H})}
+    \mathcal{E}^{\mathcal{H}}_{ij}
+    +
+    \sum_{(j,i)\in\mathcal{A}(\mathcal{H})}
+    \mathcal{E}^{\mathcal{H}}_{ji}.
+\end{equation}
+
+Analogously, for each super-arc $(C_r,C_s)\in\tilde{\mathcal{A}}^{\mathcal{G}}$, we define
+\begin{equation}
+    \tilde{\mathcal{E}}^{\tilde{\mathcal{G}}}_{rs}
+    =
+    \tilde{\phi}^{\mathrm{inter}}_{rs} \cdot
+    \tilde{f}^{\mathrm{inter}}_{rs} \cdot
+    \tilde{d}^{\mathrm{inter}}_{rs},
+\end{equation}
+where $\tilde{\phi}^{\mathrm{inter}}_{rs}$ is the inter-cluster flow,
+$\tilde{f}^{\mathrm{inter}}_{rs}$ is the inter-cluster traffic factor, and
+$\tilde{d}^{\mathrm{inter}}_{rs}$ is the flow-weighted inter-cluster distance. The exposure mass of a clustered node $C_r\in\tilde{\mathcal{V}}^{\mathcal{G}}$ is
+defined by adding incoming, outgoing, and intra-cluster exposure:
+\begin{equation}
+    \mu^{\tilde{\mathcal{G}}}(C_r)
+    =
+    \sum_{(C_r,C_s)\in\tilde{\mathcal{A}}^{\mathcal{G}}}
+    \tilde{\mathcal{E}}^{\tilde{\mathcal{G}}}_{rs}
+    +
+    \sum_{(C_s,C_r)\in\tilde{\mathcal{A}}^{\mathcal{G}}}
+     \left ( \tilde{\mathcal{E}}^{\tilde{\mathcal{G}}}_{sr}
+    +
+    \tilde{\mathcal{E}}^{\mathrm{intra}}_{C_r} \right ).
+\end{equation}
+The node masses are normalized into probability measures:
+\begin{equation}
+    \hat{\mu}^{\mathcal{H}}(v_i)
+    =
+    \frac{\mu^{\mathcal{H}}(v_i)}
+    {\sum_{u\in\mathcal{V}(\mathcal{H})}\mu^{\mathcal{H}}(u)},
+    \quad
+    \hat{\mu}^{\tilde{\mathcal{G}}}(C_r)
+    =
+    \frac{\mu^{\tilde{\mathcal{G}}}(C_r)}
+    {\sum_{s=1}^{k}\mu^{\tilde{\mathcal{G}}}(C_s)}.
+\end{equation}
+% These probability measures describe how cyclist exposure is distributed across
+% the nodes of each network. To compare the internal structure of these exposure distributions, we define
+% pairwise dissimilarity matrices for both networks. Let $x_i\in\mathbb{R}^2$ be
+% the geographical coordinates of node $v_i\in\mathcal{V}(\mathcal{H})$, and let
+% $c_r\in\mathbb{R}^2$ be the centroid of cluster $C_r$. We set
+% \begin{equation}
+%     D^{\mathcal{H}}_{ij}
+%     =
+%     \left|
+%         \hat{\mu}^{\mathcal{H}}(v_i)
+%         -
+%         \hat{\mu}^{\mathcal{H}}(v_j)
+%     \right|
+%     +
+%     \gamma
+%     \|x_i-x_j\|_2,
+%     \quad
+%     i,j=1,\dots,k,
+% \end{equation}
+% and
+% \begin{equation}
+%     D^{\tilde{\mathcal{G}}}_{rs}
+%     =
+%     \left|
+%         \hat{\mu}^{\tilde{\mathcal{G}}}(C_r)
+%         -
+%         \hat{\mu}^{\tilde{\mathcal{G}}}(C_s)
+%     \right|
+%     +
+%     \gamma
+%     \|c_r-c_s\|_2,
+%     \quad
+%     r,s=1,\dots,k.
+% \end{equation}
+% Here, $\gamma>0$ balances exposure dissimilarity and geographical separation.
+These probability measures describe how cyclist exposure
+is distributed across the nodes of each network.
+To compare their internal structure, we define pairwise
+dissimilarity matrices combining differences in normalized
+exposure and geographical separation.
+Let $x_i\in\mathbb{R}^2$ be the geographical coordinates
+of node $v_i\in\mathcal{V}(\mathcal{H})$, and let
+$c_r\in\mathbb{R}^2$ be the centroid of cluster $C_r$.
+We set
+\begin{equation}
+    D^{\mathcal{H}}_{ij}
+    =
+    \left|
+        \hat{\mu}^{\mathcal{H}}(v_i)
+        -
+        \hat{\mu}^{\mathcal{H}}(v_j)
+    \right|
+    +
+    \gamma
+    \|x_i-x_j\|_2,
+    \quad
+    i,j=1,\dots,k,
+\end{equation}
+and
+\begin{equation}
+    D^{\tilde{\mathcal{G}}}_{rs}
+    =
+    \left|
+        \hat{\mu}^{\tilde{\mathcal{G}}}(C_r)
+        -
+        \hat{\mu}^{\tilde{\mathcal{G}}}(C_s)
+    \right|
+    +
+    \gamma
+    \|c_r-c_s\|_2,
+    \quad
+    r,s=1,\dots,k.
+\end{equation}
+Here, $\gamma>0$ balances exposure dissimilarity and
+geographical separation. Operationally, two networks
+are considered structurally similar when a correspondence
+between their nodes preserves these pairwise relationships,
+meaning that differences in exposure and relative geographical
+distances exhibit comparable patterns across the networks.
+This similarity is quantified through the Gromov--Wasserstein
+distance, where smaller values indicate greater structural
+similarity under the proposed exposure-based representation.
+
+Let $\mathrm{T}(\hat{\mu}^{\mathcal{H}},\hat{\mu}^{\tilde{\mathcal{G}}})$ be the set of admissible
+transport couplings between the two probability measures:
+
+\begin{equation}
+\begin{aligned}
+    \mathrm{T}(\hat{\mu}^{\mathcal{H}},\hat{\mu}^{\tilde{\mathcal{G}}})
+    =
+    \Bigl\{
+    \mathrm{t}\in\mathbb{R}_{+}^{k\times k}
+    \;\Big|\;&
+    \sum_{s=1}^{k}\mathrm{t}_{is}
+    =
+    \hat{\mu}^{\mathcal{H}}(v_i)\ \forall i,\\
+    &
+    \sum_{i=1}^{k}\mathrm{t}_{is}
+    =
+    \hat{\mu}^{\tilde{\mathcal{G}}}(C_s)\ \forall s
+    \Bigr\}.
+\end{aligned}
+\end{equation}
+The squared Gromov--Wasserstein distance is then
+\begin{equation}
+\label{eq:gw_definition}
+    \mathrm{t}^{\star}(\mathcal{H},\tilde{\mathcal{G}})
+    = \sqrt{
+    \min_{\mathrm{t}\in\mathrm{T}(\hat{\mu}^{\mathcal{H}},\hat{\mu}^{\tilde{\mathcal{G}}})}
+    \sum_{i,j=1}^{k}
+    \sum_{r,s=1}^{k}
+    \left(
+        D^{\mathcal{H}}_{ij}
+        -
+        D^{\tilde{\mathcal{G}}}_{rs}
+    \right)^2
+    \mathrm{t}_{ir}
+    \mathrm{t}_{js}.}
+\end{equation}
+A small value of $\mathrm{t}^{\star}(\mathcal{H},\tilde{\mathcal{G}})$ indicates that the two
+networks have similar internal exposure structures. In particular, it means that
+high-exposure and spatially important regions in the smaller network can be
+matched to analogous regions in the clustered larger network, without requiring
+a predefined node-to-node correspondence.
+\section{Optimization Transfer Through Network Comparison}
+\label{sec:optimization_transfer}
+
+The previous sections introduced the two components that enable cross-city
+transfer: a clustered representation that puts networks at a common resolution,
+and a GW distance that measures similarity between their exposure-weighted
+structures. We now use the corresponding GW transport plan to investigate
+whether an upgrade strategy optimized on a source network can be transferred to
+a target network. In this way, the comparison step is used not only to measure
+similarity, but also to guide infrastructure interventions across cities.
+
+We consider three complementary steps. First, each network is optimized
+independently under a common relative budget. Second, for clustered networks, we
+compare clustered optimization with original arc-level optimization after lifting
+the clustered solution back to the original graph. Third, we transfer an
+optimized upgrade pattern from a source network to a target network using the GW
+transport plan.
+
+\subsection{Clustered Versus Original Optimization}
+\label{subsec:clustered_vs_original_optimization}
+
+For a network $\mathcal{G}$ and its clustered representation
+$\tilde{\mathcal{G}}$, we compare the original arc-level optimization with the
+cluster-level approximation. The original strategy is obtained by solving
+Problem~\ref{bi-levelorig} on the full graph, yielding $\mathbf{w}^{\star}
+~=~\left[
+w_a^{\star}
+\right]_{a\in\mathcal{A}}^{\top}
+\in
+\mathbb{N}^{|\mathcal{A}|}$.
+The clustered strategy is obtained by solving Problem~\ref{bi-levelcluster} on
+the aggregated graph, yielding
+$
+\tilde{\mathbf{w}}^{\star}~=~\left[
+\tilde{w}_g^{\star}
+\right]_{g\in\mathcal{G}_{\mathrm{agg}}}^{\top}~\in~\mathbb{N}^{|\mathcal{G}_{\mathrm{agg}}|}.
+$
+
+Because the initial DoS of a clustered object $g$ is defined as the minimum DoS
+among its underlying arcs, the clustered decision
+$\tilde{w}_g^{\star}$ is interpreted as a minimum target safety
+level for all arcs represented by $g$. Therefore, when lifting the clustered
+solution back to the original graph, an arc is upgraded only if its original DoS
+is below the optimized clustered DoS. For every
+$a\in\mathcal{A}(g)$, we define
+\begin{equation}
+\label{eq:lifted_cluster_solution}
+w_a^{\star,\mathrm{lift}}
+=
+\max
+\left\{
+w_a,
+\tilde{w}_g^{\star}
+\right\}.
+\end{equation}
+Thus, arcs that are less safe than the clustered target are upgraded to
+$\tilde{w}_g^{\star}$, while arcs that already have DoS greater
+than or equal to this value remain unchanged. The lifted vector is denoted by $\mathbf{w}^{\star,\mathrm{lift}}
+=
+\left[
+w_a^{\star,\mathrm{lift}}
+\right]_{a\in\mathcal{A}}^{\top}$. The lifted strategy is then evaluated on the original network by recomputing the
+cyclist distances, the all-or-nothing assignment, and the total exposure
+$\mathcal{E}^{\mathrm{orig}}(\mathbf{w}^{\star,\mathrm{lift}})$.
+
+% We measure the quality of the clustered approximation using the lifting
+% efficiency
+% \begin{equation}
+% \rho_{\mathrm{lift}}
+% =
+% \frac{
+% \mathcal{E}^{\mathrm{orig}}(\mathbf{w})
+% -
+% \mathcal{E}^{\mathrm{orig}}(\mathbf{w}^{\star,\mathrm{lift}})
+% }{
+% \mathcal{E}^{\mathrm{orig}}(\mathbf{w})
+% -
+% \mathcal{E}^{\mathrm{orig}}(\mathbf{w}^{\star})
+% }.
+% \end{equation}
+% A value close to one indicates that the lifted clustered solution achieves a
+% similar exposure reduction to the original arc-level optimum when both are
+% evaluated on the full network.
+
+\subsection{GW-Based Transfer of Upgrade Strategies}
+\label{subsec:gw_transfer}
+
+
+
+
+
+We now use the GW correspondence to construct an approximate solution of
+Problem~\ref{bi-levelorig} on the target network $\mathcal{G}$. Instead of
+solving the full arc-level problem directly on $\mathcal{G}$, we transfer an
+optimized strategy from a source network $\mathcal{H}$ whose safety-exposure
+structure is similar to that of the clustered target network
+$\tilde{\mathcal{G}}$. This similarity is measured by a small value of
+$GW(\mathcal{H},\tilde{\mathcal{G}})$.
+
+Following the clustering procedure introduced above, $\mathcal{G}$ is first
+reduced to
+\[
+\tilde{\mathcal{G}}
+=
+(\tilde{\mathcal{V}}^{\mathcal{G}},
+ \tilde{\mathcal{A}}^{\mathcal{G}},
+ \tilde{\mathcal{W}}^{\mathcal{G}})
+\]
+such that
+\[
+|\tilde{\mathcal{V}}^{\mathcal{G}}|
+=
+|\mathcal{V}^{\mathcal{H}}|.
+\]
+This gives both networks the same resolution. Let $\mathrm{t}^{\star}$ denote
+the optimal GW transport plan between $\mathcal{H}$ and
+$\tilde{\mathcal{G}}$, as defined in Section~\ref{sec:gw_comparison}.
+
+\begin{figure*}[!t]
+    \centering
+    % Overview on two small example networks (TikZ, vector; all numbers are \ref's)
+    \begin{tikzpicture}[
+      e/.style={line width=1.1pt},
+      up/.style={line width=2.8pt},
+      nd/.style={circle, fill=black, inner sep=0pt, minimum size=3.6pt},
+      cn/.style={circle, fill=black, inner sep=0pt, minimum size=5.6pt},
+      lab/.style={font=\scriptsize, inner sep=1pt},
+      arr/.style={-{Latex[length=5pt,width=3.5pt]}, line width=0.6pt},
+      txt/.style={font=\footnotesize, text width=2.35cm, align=center, anchor=north}]
+      % --- DoS colours (as in the maps) ---
+      \definecolor{dos1}{HTML}{000000}\definecolor{dos2}{HTML}{8B0000}\definecolor{dos3}{HTML}{FF8C00}
+      \definecolor{dos4}{HTML}{F2C200}\definecolor{dos5}{HTML}{7CCC1A}\definecolor{dos6}{HTML}{1B8A1B}
+      % --- the two example networks (arcs: end / end / DoS) ---
+      \def\Gnodes{\coordinate (v1) at (0.10,1.30); \coordinate (v2) at (0.80,1.45); \coordinate (v3) at (1.75,1.40);
+        \coordinate (v4) at (0.05,0.62); \coordinate (v5) at (0.75,0.72); \coordinate (v6) at (1.50,0.62);
+        \coordinate (v7) at (2.02,0.95); \coordinate (v8) at (0.40,0.00); \coordinate (v9) at (1.25,0.00);}
+      \def\Garcs{v1/v2/4, v2/v3/1, v1/v4/5, v4/v5/2, v5/v6/4, v3/v6/5, v3/v7/5, v6/v7/6, v5/v8/5, v8/v9/3, v9/v6/2}
+      \def\Cnodes{\coordinate (c1) at (0.45,1.37); \coordinate (c2) at (1.75,1.40); \coordinate (c3) at (0.40,0.67);
+        \coordinate (c4) at (1.76,0.78); \coordinate (c5) at (0.83,0.00);}
+      \def\Carcs{c1/c2/1, c1/c3/5, c3/c4/4, c2/c4/5, c3/c5/5, c5/c4/2}
+      \def\Hnodes{\coordinate (h1) at (0.30,1.35); \coordinate (h2) at (1.75,1.35); \coordinate (h3) at (0.30,0.62);
+        \coordinate (h4) at (1.80,0.70); \coordinate (h5) at (1.05,0.00);}
+      \def\Harcs{h1/h2/1, h1/h3/4, h3/h4/3, h2/h4/5, h3/h5/5, h5/h4/2}
+      \newcommand{\arcs}[1]{\foreach \a/\b/\d in #1 {\draw[e, draw=dos\d] (\a) -- (\b);}}
+      \newcommand{\uparc}[3]{\draw[up, draw=dos#3] (#1) -- (#2);}
+      \newcommand{\nodedots}[1]{\foreach \v in {#1} {\node[nd] at (\v) {};}}
+      \newcommand{\clusters}{\foreach \k/\p in {1/above left, 2/above right, 3/below left, 4/right, 5/left}
+                               {\node[cn, label={[lab]\p:$C_{\k}$}] at (c\k) {};}}
+      % --- one panel: #1 x shift, #2 step number, #3 statement, #4 drawing ---
+      \newcommand{\panel}[4]{\begin{scope}[xshift=#1cm]
+          \draw[fill=blue!4, draw=blue!35!gray, line width=0.5pt, rounded corners=2pt] (0,-1.74) rectangle (2.5,1.92);
+          \node[circle, draw=blue!35!gray, fill=white, line width=0.5pt, inner sep=0pt, minimum size=11pt,
+                font=\footnotesize] at (1.25,1.70) {#2};
+          \begin{scope}[xshift=0.2cm, yshift=0.04cm, scale=0.92]#4\end{scope}
+          \node[txt] at (1.25,-0.25) {#3};
+        \end{scope}}
+      \panel{0}{1}{Target network $\mathcal{G}$: large city; exposure Eq.~\eqref{eq:original_exposure}}
+        {\Gnodes\arcs{\Garcs}\nodedots{v1,v2,v3,v4,v5,v6,v7,v8,v9}}
+      \panel{2.58}{2}{Clustered $\tilde{\mathcal{G}}$: \mbox{CC-Algorithm} (Alg.~\ref{alg:constrained-clustering-math}), no mixed DoS}
+        {\Cnodes\arcs{\Carcs}\clusters}
+      \panel{5.16}{3}{Source network $\mathcal{H}$: small, similar city}
+        {\Hnodes\arcs{\Harcs}\nodedots{h1,h2,h3,h4,h5}}
+      \panel{7.74}{4}{Optimized $\mathcal{H}$: Problem~\ref{bi-levelorig} (GA) gives $\mathbf{w}^{\star,\mathcal{H}}$}
+        {\Hnodes\arcs{\Harcs}\uparc{h1}{h2}{6}\uparc{h5}{h4}{5}\nodedots{h1,h2,h3,h4,h5}}
+      \panel{10.32}{5}{GW matching $\mathrm{t}^{\star}$ of nodes and clusters, Eq.~\eqref{eq:gw_definition}}
+        {% H on top, the clustered target below (both flattened); dashed lines = GW matching
+         \begin{scope}[yshift=1.0cm, yscale=0.34]\Hnodes\foreach \k in {1,...,5} {\coordinate (H\k) at (h\k);}\end{scope}
+         \begin{scope}[yscale=0.34]\Cnodes\foreach \k in {1,...,5} {\coordinate (K\k) at (c\k);}\end{scope}
+         \foreach \k in {1,...,5} {\draw[densely dashed, line width=0.5pt, gray] (H\k) -- (K\k);}
+         \foreach \a/\b/\d in {H1/H2/1, H1/H3/4, H3/H4/3, H2/H4/5, H3/H5/5, H5/H4/2,
+                               K1/K2/1, K1/K3/5, K3/K4/4, K2/K4/5, K3/K5/5, K5/K4/2}
+           {\draw[line width=0.9pt, draw=dos\d] (\a) -- (\b);}
+         \foreach \k in {1,...,5} {\node[nd] at (H\k) {}; \node[cn] at (K\k) {};}
+         \node[lab, anchor=west] at (2.0,1.22) {$\mathcal{H}$};
+         \node[lab, anchor=west] at (2.0,0.22) {$\tilde{\mathcal{G}}$};}
+      \panel{12.9}{6}{Transfer: Problem~\ref{prob:gw_transfer_clustered} (Alg.~\ref{alg:gw_transfer}) in less than $1$~s}
+        {\Cnodes\arcs{\Carcs}\uparc{c1}{c2}{6}\uparc{c5}{c4}{5}\clusters}
+      \panel{15.48}{7}{Lift back to $\mathcal{G}$, Eq.~\eqref{eq:budget_lifting}, same cost (Thm.~\ref{the:budget_preservation})}
+        {\Gnodes\arcs{\Garcs}\uparc{v2}{v3}{6}\uparc{v9}{v6}{5}\nodedots{v1,v2,v3,v4,v5,v6,v7,v8,v9}}
+      % --- alternative route: optimize the clustered network directly (Problem 2), then lift back ---
+      \draw[arr, densely dashed] (3.83,-1.74) -- ++(0,-0.3) -| node[pos=0.25, fill=white, inner sep=2pt, font=\footnotesize]
+            {Alternatively: Problem~\ref{bi-levelcluster} (GA) directly on $\tilde{\mathcal{G}}$ (step 2), then lift back as in step 7}
+            (16.73,-1.74);
+      % --- legend ---
+      \begin{scope}[yshift=-2.6cm, xshift=3.6cm, font=\footnotesize]
+        \node[anchor=east] at (0,0) {DoS:};
+        \foreach \d in {1,...,6} {\draw[e, draw=dos\d] (0.15+1.0*\d-1.0,0) -- ++(0.45,0);
+                                  \node[anchor=west] at (0.62+1.0*\d-1.0,0) {$\d$};}
+        \draw[up, draw=dos6] (6.5,0) -- ++(0.45,0);
+        \node[anchor=west] at (7.0,0) {upgraded arc (thick, new DoS)};
+        \node[cn] at (11.3,0) {}; \node[anchor=west] at (11.4,0) {cluster};
+        \node[nd] at (12.65,0) {}; \node[anchor=west] at (12.75,0) {node};
+      \end{scope}
+    \end{tikzpicture}
+    \caption{Overview of the framework on two small example networks: a target
+network $\mathcal{G}$ with $9$ nodes and a source network $\mathcal{H}$ with
+$5$ nodes. The goal is an upgrade plan for the large city $\mathcal{G}$,
+obtained quickly by reusing the plan optimized on the smaller, similar city
+$\mathcal{H}$. The target is clustered to the size of the source without mixing
+DoS levels (steps 1--2), and the source is optimized once (steps 3--4). The GW
+distance matches each node of $\mathcal{H}$ with a cluster of
+$\tilde{\mathcal{G}}$ (step 5). The two arcs upgraded on $\mathcal{H}$ are then
+transferred to the matched clustered arcs (step 6) and lifted back to the
+original arcs inside them (step 7).
+Alternatively (dashed), the clustered network can be optimized directly and its
+solution lifted back in the same way; the lifted plan can also be used as the
+starting point of the GA on $\mathcal{G}$.}
+    \label{fig:framework_explanation}
+\end{figure*}
+
+Assume that the source network $\mathcal{H}$, with initial DoS vector
+$\mathbf{w}^{0,\mathcal{H}}
+=
+\left[
+w_a^{0,\mathcal{H}}
+\right]_{a\in\mathcal{A}^{\mathcal{H}}}^{\top}
+\in
+\mathbb{N}^{|\mathcal{A}^{\mathcal{H}}|},$
+has been optimized under budget $B^{\mathcal{H}}$, yielding $\mathbf{w}^{\star,\mathcal{H}}
+~=~
+\left[
+w_a^{\star,\mathcal{H}}
+\right]_{a\in\mathcal{A}^{\mathcal{H}}}^{\top}
+\in
+\mathbb{N}^{|\mathcal{A}^{\mathcal{H}}|}.$
+We summarize the source upgrade around each node
+$v_i\in\mathcal{V}^{\mathcal{H}}$ by
+\begin{equation}
+\label{eq:source_upgrade_intensity}
+u_i^{\mathcal{H}}
+=
+\frac{
+\sum_{a\in\mathcal{N}^{\mathcal{H}}(i)}
+\mathcal{E}_a^{\mathcal{H}}(\mathbf{w}^{\mathcal{H}})
+\cdot
+\left(
+w_a^{\star,\mathcal{H}}
+-
+w_a^{0,\mathcal{H}}
+\right)
+}{
+\sum_{a\in\mathcal{N}^{\mathcal{H}}(i)}
+\mathcal{E}_a^{\mathcal{H}}(\mathbf{w}^{\mathcal{H}})
++
+\varepsilon
+},
+\end{equation}
+where $\mathcal{N}^{\mathcal{H}}(i)$ is the set of arcs incident to node $i$,
+$\mathcal{E}_a^{\mathcal{H}}(\mathbf{w}^{\mathcal{H}})$ is the exposure
+of arc $a$ before any upgrade, and $\varepsilon>0$ avoids division by zero. Thus,
+$u_i^{\mathcal{H}}$ is large when highly exposed arcs around node $i$ receive
+large DoS improvements in the optimized source solution.
+
+The GW plan $\mathrm{t}^{\star}$ transfers the source upgrade intensities to the
+clustered target network. For each cluster
+$C_r\in\tilde{\mathcal{V}}^{\mathcal{G}}$, we define
+\begin{equation}
+\label{eq:target_transfer_score_cluster}
+u_{C_r}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}}
+=
+\frac{
+\sum_i
+\mathrm{t}_{ir}^{\star}
+\cdot
+u_i^{\mathcal{H}}
+}{
+\sum_i
+\mathrm{t}_{ir}^{\star}
++
+\varepsilon
+}.
+\end{equation}
+The value $u_{C_r}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}}$ is the
+transferred upgrade score of cluster $C_r$. It is a weighted average of the
+source upgrade intensities $u_i^{\mathcal{H}}$, where the weights are given by
+the GW coupling $\mathrm{t}_{ir}^{\star}$. Therefore, this score is large when
+cluster $C_r$ is strongly matched to source nodes that were strongly upgraded in
+the optimized solution on $\mathcal{H}$.
+
+We then assign a priority score $S_g$ to each upgradeable object
+$g\in\mathcal{G}_{\mathrm{agg}}^{\tilde{\mathcal{G}}}$. If $g$ is an
+intra-cluster object, its score is the transferred score of that cluster. If
+$g$ is an inter-cluster object, its score is the average transferred score of
+the two endpoint clusters:
+\begin{equation}
+\label{eq:object_priority_score}
+S_g
+=
+\begin{cases}
+u_{C_r}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}},
+& \text{if } g=C_r, \\[0.5em]
+\dfrac{
+u_{C_r}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}}
++
+u_{C_s}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}}
+}{2},
+& \text{if } g=(C_r,C_s).
+\end{cases}
+\end{equation}
+Thus, $S_g$ is large when the part of the source city matched to $g$ was
+strongly upgraded.
+
+The transferred clustered strategy is obtained by maximizing the total priority
+of the selected upgrades under the target budget. Let
+\[
+\tilde{\mathbf{w}}
+=
+\left[
+\tilde{w}_g
+\right]_{g\in\mathcal{G}_{\mathrm{agg}}^{\tilde{\mathcal{G}}}}^{\top}
+\in
+\tilde{\Omega}^{\tilde{\mathcal{G}}}
+\]
+be a candidate DoS vector on the clustered target network. Rewarding only the
+DoS level $\tilde{w}_g$ would spend the budget on objects that are strongly
+matched to the source upgrades but carry few cyclists in the target city.
+Instead, the transferred priority re-weights the first-order exposure reduction
+of each object on the clustered target network,
+\begin{equation}
+\label{eq:first_order_reduction}
+\Delta\tilde{\mathcal{E}}_g(\tilde{w}_g)
+=
+\tilde{\phi}^{0}_g\cdot\ell_g\cdot
+\bigl(f(w_g^0)-f(\tilde{w}_g)\bigr),
+\end{equation}
+which only requires the clustered flows of the target before any upgrade
+(no optimization). The objective rewards upgrading objects that are both strongly
+matched to the source intervention and exposed in the target.
+
+\begin{problem}{GW-based transferred clustered upgrade problem}
+\label{prob:gw_transfer_clustered}
+\begin{align}
+\tilde{\mathbf{w}}^{\star,\mathrm{trans},\tilde{\mathcal{G}}}
+=
+\arg\max_{\tilde{\mathbf{w}}\in\tilde{\Omega}^{\tilde{\mathcal{G}}}}
+&
+\sum_{g\in\mathcal{G}_{\mathrm{agg}}^{\tilde{\mathcal{G}}}}
+\left(\kappa+\frac{S_g}{\max_{g'}S_{g'}}\right)
+\cdot
+\Delta\tilde{\mathcal{E}}_g(\tilde{w}_g)
+\label{eq:transfer_projection_clustered}
+\\
+\mathrm{s.t.}\quad
+&
+\sum_{g\in\mathcal{G}_{\mathrm{agg}}^{\tilde{\mathcal{G}}}}
+\Pi_g(\tilde{w}_g)
+\leq
+B^{\mathcal{G}}.
+\label{eq:transfer_projection_budget_clustered}
+\end{align}
+\end{problem}
+
+In words, each object is worth its exposure reduction
+$\Delta\tilde{\mathcal{E}}_g$, multiplied by a weight that is larger when the
+matching part of the source city was strongly upgraded ($S_g$ large). Here,
+$\Pi_g(\tilde{w}_g)$ is the cost of raising the arcs of $g$ to at least
+$\tilde{w}_g$, $B^{\mathcal{G}}$ is the budget of the target city, and
+$\kappa>0$ ($\kappa=0.1$ in the case study) keeps a small weight for objects
+whose matching source region was not upgraded. We solve
+Problem~\ref{prob:gw_transfer_clustered} greedily: for each object $g$ and
+level $L\in\{5,6\}$ we compute the value per unit cost
+$\rho_g(L)=(\kappa+S_g/\max S)\,\Delta\tilde{\mathcal{E}}_g(L)/\Pi_g(L)$, and
+we upgrade objects by decreasing $\rho_g(L)$ until the budget is spent
+(Algorithm~\ref{alg:gw_transfer}). Since $\Delta\tilde{\mathcal{E}}_g$ is computed with the
+conservative DoS $w_g^0$ and the exposure length $\ell_g$, its accuracy
+depends directly on the DoS homogeneity of the clustered objects
+(Theorem~\ref{thm:exposure_consistency}).
+
+Problem~\ref{prob:gw_transfer_clustered} is a budgeted projection of the source
+solution onto $\tilde{\mathcal{G}}$. It does not solve the full bi-level
+Problem~\ref{bi-levelorig} on $\mathcal{G}$ directly. Instead, it uses the GW
+transport plan to identify which clustered objects of the target network should
+receive higher safety levels, based on the optimized intervention pattern of the
+source network, Fig.~\ref{fig:framework_explanation} shows a summary of the whole framework.
+The projected solution can be used directly, or as the initial solution of the
+GA of Problem~\ref{bi-levelorig} or Problem~\ref{bi-levelcluster} on the target
+network (warm start).
+
+\section{Solution Algorithms}
+\label{sec:solution_algorithms}
+
+The proposed problems are discrete bi-level network-design problems, where the
+upper level selects integer DoS upgrades and the lower level recomputes cyclist
+flows through AON assignment. Since related formulations are NP-hard
+\cite{jurado2025graph}, we use genetic algorithms to approximate both the
+arc-level and clustered problems. Each candidate DoS vector is evaluated by
+updating traffic factors, recomputing routes and flows, and using the resulting
+exposure as fitness; budget-infeasible candidates are repaired or penalized. The
+corresponding pseudo-codes are provided in Appendix~B.
+% The optimization problems introduced above are discrete bi-level network-design
+% problems. In particular, the upper level chooses integer DoS values, while the
+% lower level recomputes cyclist route choices through an all-or-nothing
+% assignment. Related network-design formulations are known to be NP-hard
+% \cite{jurado2025graph}. Therefore, instead of seeking exact solutions, we
+% use genetic algorithms (GAs) to obtain high-quality approximate solutions for
+% both the original arc-level problem and its clustered counterpart.
+
+% The general idea is the same in both cases. A candidate solution is represented
+% by a vector of DoS values. For each candidate, the corresponding traffic factors
+% and cyclist distances are updated, the lower-level AON assignment is recomputed,
+% and the resulting exposure is used as the fitness value. Candidate solutions
+% that violate the budget constraint are repaired or penalized, and all pseudo-codes of this section are presented in Appendix~B.
+
+\subsection{GA for the Original Arc-Level Problem (Problem~\ref{bi-levelorig})}
+
+For Problem~\ref{bi-levelorig}, each individual in the GA population is an
+arc-level DoS vector $
+\mathbf{w}
+=
+\left[
+w_a
+\right]_{a\in\mathcal{A}}^\top
+\in
+\Omega.$ The fitness of a candidate solution is the total exposure in the upper-level
+objective of Problem~\ref{bi-levelorig}, computed after solving the lower-level
+AON assignment induced by $\mathbf{w}$.
+
+
+
+\subsection{GA for the Clustered Optimization Problem (Problem~\ref{bi-levelcluster})}
+
+For Problem~\ref{bi-levelcluster}, the GA operates on aggregated objects rather
+than individual arcs. Each individual is a clustered DoS vector $
+\tilde{\mathbf{w}}
+=
+\left[
+\tilde{w}_g
+\right]_{g\in\mathcal{G}_{\mathrm{agg}}}^{\top}
+\in
+\tilde{\Omega}.$
+The lower-level AON assignment is computed on the clustered network
+$\tilde{\mathcal{G}}$, and the fitness is the clustered exposure
+$\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}})$. The budget is evaluated
+using the aggregated upgrade cost $\Pi_g(\tilde{w}_g)$.
+
+Once $\tilde{\mathbf{w}}^{\star}$ is obtained, it can be lifted back to the
+original graph. If an original arc $a$ belongs to the aggregated object $g$, then
+its lifted DoS is $
+w_a^{\star,\mathrm{lift}}
+=
+\max
+\left\{
+w_a^0,
+\tilde{w}_g^{\star}
+\right\}.$ This rule is consistent with the conservative clustered DoS definition: the
+optimized clustered value $\tilde{w}_g^{\star}$ represents a minimum target DoS
+for all original arcs represented by $g$, while arcs that are already safer are
+left unchanged.
+
+\begin{figure*}[!ht]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/v2/fig04_exposure_flow_sweep.pdf}
+    \caption{Evolution of the clustered cyclist exposure and clustered cyclist flow as the number of clusters decreases, with $k$-means and with the CC-Algorithm: left, Lyon; right, Strasbourg. Both quantities are reported relative to the original network, $\mathcal{E}^{\mathrm{clust}}/\mathcal{E}^{\mathrm{orig}}$ (bars, with the relative error in \% above each bar) and $\Phi^{\mathrm{clust}}/\Phi^{\mathrm{orig}}$ (lines); the absolute values $\mathcal{E}^{\mathrm{orig}}$ and $\Phi^{\mathrm{orig}}$ are given in the titles. The blue line marks the Grenoble resolution ($6\,773$ nodes) and the red line the first number of clusters at which the CC-Algorithm exceeds $|\Delta\mathcal{E}|=1\%$ (never reached in Lyon).}
+    \label{fig:exposure_comparison}
+\end{figure*}
+
+\subsection{GW-Based Transfer Algorithm (Problem~\ref{prob:gw_transfer_clustered})}
+
+The third algorithm uses the GW correspondence to transfer an optimized strategy
+from a source network $\mathcal{H}$ to a target network $\mathcal{G}$. The target
+network is first clustered into $\tilde{\mathcal{G}}$ so that
+$|\tilde{\mathcal{V}}^{\mathcal{G}}|=|\mathcal{V}^{\mathcal{H}}|$. Then, the GW
+transport plan maps source upgrade intensities to clusters of
+$\tilde{\mathcal{G}}$. The transferred scores, multiplied by the first-order exposure reduction of each object, are used to prioritize clustered
+objects under the target budget, and the resulting strategy is lifted back to
+the original network $\mathcal{G}$.
+
+
+
+
+Algorithms~\ref{alg:ga_original} and~\ref{alg:ga_clustered} approximate the
+solutions of the original and clustered bi-level optimization problems,
+respectively. Algorithm~\ref{alg:gw_transfer} provides a transfer-based
+alternative: it uses the optimized intervention pattern of a structurally similar
+source network to guide upgrades on the target network without solving the full
+arc-level problem directly.
+
+
+
+The algorithms above provide the computational backbone of the proposed
+framework. The original GA gives a direct arc-level benchmark, the clustered GA
+tests whether optimization can be performed on reduced networks while preserving
+the main exposure effects, and the GW-transfer procedure evaluates whether an
+optimized strategy from one city can guide interventions in another. We now
+apply these three components to real cycling networks in order to assess their
+comparability, optimization performance, and transferability.
+
+
+
+
+
+\section{Case Study}
+
+
+% \begin{figure*}
+%     \centering
+%     \includegraphics[width=2\columnwidth]{Images/clustered_expo_flow_overlap_log_Lyon_divergence.pdf}\\
+%     \includegraphics[width=2\columnwidth]{Images/clustered_expo_flow_overlap_log_Strasbourg_divergence.pdf}
+%     \caption{Evolution of cyclist exposure and cyclist flow through the Algorithm A, on the top Lyon and on the bottom Strasbourg case.}
+%     \label{fig:exposure_comparison}
+% \end{figure*}
+
+
+
+\begin{figure*}[t]
+\centering
+\captionsetup[subfigure]{font={footnotesize}, labelfont={footnotesize}, textfont={footnotesize, rm}}
+\subfloat[Lyon, original]{\includegraphics[width=0.30\linewidth]{Images/v2/fig05_lyon_original.pdf}\label{fig:cct_lyon_orig}}
+\hspace{0.02\linewidth}
+\subfloat[Lyon, $k$-means: $14.3\%$ ($164$~km)]{\includegraphics[width=0.30\linewidth]{Images/v2/fig05_lyon_kmeans.pdf}\label{fig:cct_lyon_km}}
+\hspace{0.02\linewidth}
+\subfloat[Lyon, CC: $0\%$]{\includegraphics[width=0.30\linewidth]{Images/v2/fig05_lyon_cc.pdf}\label{fig:cct_lyon_cc}}\\
+\subfloat[Strasbourg, original]{\includegraphics[width=0.30\linewidth]{Images/v2/fig05_strasbourg_original.pdf}\label{fig:cct_str_orig}}
+\hspace{0.02\linewidth}
+\subfloat[Strasbourg, $k$-means: $20.1\%$ ($203$~km)]{\includegraphics[width=0.30\linewidth]{Images/v2/fig05_strasbourg_kmeans.pdf}\label{fig:cct_str_km}}
+\hspace{0.02\linewidth}
+\subfloat[Strasbourg, CC: $0\%$]{\includegraphics[width=0.30\linewidth]{Images/v2/fig05_strasbourg_cc.pdf}\label{fig:cct_str_cc}}\\[0.3em]
+\includegraphics[width=0.9\linewidth]{Images/v2/fig05_legend.pdf}
+\caption{\footnotesize Where the clustering misrepresents the DoS ($k=6\,773$ clusters). (a), (d) Original networks coloured by DoS. (b), (e) $k$-means and (c), (f) CC-Algorithm: the network is drawn in grey and the arcs that belong to a clustered object mixing different DoS levels are drawn thick in magenta; the sub-captions give their share of the arcs and their length. Such an object takes the minimum DoS of its arcs, so its safer arcs are counted as less safe than they are. With the CC-Algorithm there are none.}
+\label{fig:cluster_comparison_topology}
+\end{figure*}
+
+\begin{figure}[t]
+    \centering
+    \captionsetup[subfigure]{font={footnotesize}, labelfont={footnotesize}, textfont={footnotesize, rm}}
+    \includegraphics[width=1\columnwidth]{Images/v2/fig06_legend.pdf}\\
+    \subfloat[Strasbourg]{\includegraphics[width=1\columnwidth]{Images/v2/fig06_strasbourg.pdf}\label{fig:bars_str}}\\
+    \subfloat[Lyon]{\includegraphics[width=1\columnwidth]{Images/v2/fig06_lyon.pdf}\label{fig:bars_lyon}}
+    \caption{Normalized cyclist traffic exposure $\mathcal{E}^{\mathrm{orig}}(\mathbf{w})/\mathcal{E}^{\mathrm{orig}}(\mathbf{w}^{0})$, evaluated on the original network, under different optimization strategies and budget fractions $\beta$. Hatched bars use the $k$-means clustering instead of the CC-Algorithm.}
+    \label{fig:exposure_barplots}
+\end{figure}
+
+
+\begin{figure*}[ht]
+    \centering
+    \captionsetup[subfigure]{font={footnotesize}, labelfont={footnotesize}, textfont={footnotesize, rm}}
+    \subfloat[Strasbourg, exposure]{\includegraphics[width=0.40\linewidth]{Images/v2/fig07_strasbourg_exposure.pdf}\label{fig:conv_str_E}}
+    \hspace{0.04\linewidth}
+    \subfloat[Lyon, exposure]{\includegraphics[width=0.40\linewidth]{Images/v2/fig07_lyon_exposure.pdf}\label{fig:conv_lyon_E}}\\
+    \subfloat[Strasbourg, runtime]{\includegraphics[width=0.40\linewidth]{Images/v2/fig07_strasbourg_runtime.pdf}\label{fig:conv_str_t}}
+    \hspace{0.04\linewidth}
+    \subfloat[Lyon, runtime]{\includegraphics[width=0.40\linewidth]{Images/v2/fig07_lyon_runtime.pdf}\label{fig:conv_lyon_t}}\\[0.3em]
+    \includegraphics[width=0.8\linewidth]{Images/v2/fig07_legend.pdf}
+    \caption{Evolution of the normalized cyclist traffic exposure (a), (b), evaluated on the original network (for the clustered GA, the lifted best individual), and of the runtime (c), (d) over the generations, with the GA started from a random population.}
+    \label{fig:algorithms_convergence}
+\end{figure*}
+
+
+\begin{figure*}[t]
+\centering
+\captionsetup[subfigure]{font={footnotesize}, labelfont={footnotesize}, textfont={footnotesize, rm}}
+\subfloat[Original ($11\,417$ nodes)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_a.pdf}\label{fig:str_a}}\hfill
+\subfloat[GA ($10.8$~km)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_b.pdf}\label{fig:str_b}}\hfill
+\subfloat[GA-Cluster, lifted ($10.8$~km)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_c.pdf}\label{fig:str_c}}\hfill
+\subfloat[Transfer, lifted ($10.8$~km)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_d.pdf}\label{fig:str_d}}\\
+\subfloat[Clustered ($6\,773$ clusters)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_e.pdf}\label{fig:str_e}}\hfill
+\subfloat[GA-Cluster ($10.8$~km)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_f.pdf}\label{fig:str_f}}\hfill
+\subfloat[GA on Grenoble ($3.9$~km)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_g.pdf}\label{fig:str_g}}\hfill
+\subfloat[Transfer ($10.8$~km)]{\includegraphics[width=0.245\linewidth]{Images/v2/fig08_strasbourg_h.pdf}\label{fig:str_h}}\\[0.3em]
+\includegraphics[width=1\linewidth]{Images/v2/fig08_legend.pdf}
+\caption{\footnotesize
+Optimization and transfer strategies for the Strasbourg cycling network with
+the largest budget, $\beta=1\%$. Top row, original network: (a) initial DoS,
+(b) direct GA solution, (c) clustered GA solution lifted back to the original
+network, and (d) Grenoble strategy transferred through the GW correspondence and
+lifted to Strasbourg. Bottom row: (e) clustered Strasbourg, (f) GA solution on
+clustered Strasbourg, (g) GA solution on Grenoble (the source city), and (h)
+Grenoble strategy transferred to clustered Strasbourg. In (a) and (e) the
+colours give the DoS; at the scale of the city the two look alike because the
+clustering keeps the DoS of every arc, so the black box is enlarged in the
+inset: the same $400\times400$~m area has $137$ nodes in (a) and $74$ clusters
+in (e). In the other panels the network is grey and the upgraded arcs (or
+clustered objects; dots are intra-cluster objects) are drawn thick with a black
+outline, in the colour of their new DoS; the lengths are those of the original
+arcs that are upgraded ($249$ and $246$ clustered objects in (f) and (h)). The budget is small by design: the $10.8$~km upgraded in
+(b)--(d) are $0.8\%$ of the $1\,371$~km of the network ($270$ of $16\,503$
+arcs), yet they reduce the exposure by $73\%$ (Fig.~\ref{fig:exposure_barplots}).
+}
+\label{fig:strasbourg_optimization_transfer}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{Images/v2/fig10_ranking_fidelity.pdf}
+\caption{\footnotesize Ranking fidelity of the clustered model ($k=6\,773$): left, Strasbourg; right, Lyon. Each point is a budget-feasible design $\tilde{\mathbf{w}}$ ($40$ designs per budget fraction $\beta\in\{0.1,0.25,0.5,1\}\%$, from small perturbations of the greedy design to random designs), with its normalized exposure predicted by the clustered model (horizontal axis) and evaluated on the original network after lifting (vertical axis). $\bar\tau$ is Kendall's rank correlation averaged over the four budgets, and MAE the mean absolute prediction error.}
+\label{fig:ranking_fidelity}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=1\linewidth]{Images/v2/fig11_gw_seeded_ga.pdf}
+\caption{\footnotesize GW transfer as initialization of the GA of Problem~\ref{bi-levelorig}: best normalized exposure $\mathcal{E}^{\mathrm{orig}}(\mathbf{w})/\mathcal{E}^{\mathrm{orig}}(\mathbf{w}^0)$ against runtime for the GA started from a random population (as in Fig.~\ref{fig:algorithms_convergence}), from the target-only greedy design, and from the GW-transferred design of Problem~\ref{prob:gw_transfer_clustered} (CC clustering); the star is the transferred design itself, obtained in less than $1$~s. Top, Strasbourg; bottom, Lyon.}
+\label{fig:gw_seeded_ga}
+\end{figure*}
+
+
+
+
+% We illustrate the proposed framework on three French cities with well-developed
+% cycling networks: Lyon, Strasbourg, and Grenoble. The corresponding networks
+% contain $11\,857$, $11\,417$, and $6\,773$ nodes, respectively. Since Grenoble is
+% the smallest network, we use it as the reference network
+% $\mathcal{H}^{\mathrm{Grenoble}}$.
+
+% For each larger city, we apply the safety-aware clustering procedure of
+% Algorithm~1 to obtain a clustered representation with the same number of nodes
+% as Grenoble. Thus, Lyon and Strasbourg are reduced to clustered networks
+% $\tilde{\mathcal{G}}^{\mathrm{Lyon}}$ and
+% $\tilde{\mathcal{G}}^{\mathrm{Strasbourg}}$, satisfying
+% \[
+% |\tilde{\mathcal{V}}^{\mathrm{Lyon}}|
+% =
+% |\tilde{\mathcal{V}}^{\mathrm{Strasbourg}}|
+% =
+% |\mathcal{V}^{\mathrm{Grenoble}}|
+% =
+% 6\,773.
+% \]
+% This common resolution allows us to compare the safety-exposure structure of
+% each clustered network with Grenoble using the GW distance introduced in
+% Section~\ref{sec:gw_comparison}.
+
+% We then compare three strategies: direct arc-level optimization, clustered
+% optimization followed by lifting, and GW-based transfer of the optimized
+% Grenoble strategy to Lyon and Strasbourg. This allows us to assess whether the
+% clustered formulation preserves optimization quality and whether safety
+% intervention patterns can be transferred across structurally similar cycling
+% networks.
+
+% Fig.~\ref{fig:exposure_comparison} reports the evolution of clustered
+% exposure $\mathcal{E}^{\mathrm{clust}}$ and clustered flow
+% $\Phi^{\mathrm{clust}}$ as the number of clusters decreases for Lyon and
+% Strasbourg. The blue vertical line indicates the Grenoble resolution
+% ($6\,773$ nodes), while the red line marks the point at which the clustered
+% exposure begins to noticeably deviate from the original value. Compared with
+% unconstrained $k$-means, CC Algorithm preserves exposure more accurately,
+% especially under stronger compression. Lyon reaches the divergence threshold
+% earlier, around $6\,200$ clusters, whereas Strasbourg remains stable over a
+% wider range of cluster counts, suggesting that its safety structure is more
+% compressible. In both cities, the clustered flow remains nearly constant under
+% Algorithm~1, indicating that cyclist demand is well preserved.
+
+% Fig.~\ref{fig:cluster_comparison_topology} provides a spatial comparison of
+% the original and clustered DoS patterns. While unconstrained $k$-means can merge
+% segments with very different safety levels, Algorithm~1 better preserves
+% high-risk corridors and low-risk greenways by enforcing DoS consistency and
+% spatial compactness. This visual agreement supports the quantitative trends in
+% Figure~\ref{fig:exposure_comparison}: the constrained clustering produces
+% reduced networks that remain faithful to the original safety-exposure structure.
+
+% We next quantify cross-city similarity using the GW distance introduced in
+% Section~\ref{sec:gw_comparison}. After reducing Lyon and Strasbourg to the
+% Grenoble resolution, we obtain
+% \begin{align*}
+% GW(\mathcal{H}^{\mathrm{Grenoble}},\tilde{\mathcal{G}}^{\mathrm{Strasbourg}})
+% & = 0.0085, \\
+% GW(\mathcal{H}^{\mathrm{Grenoble}},\tilde{\mathcal{G}}^{\mathrm{Lyon}})
+% & = 0.0243.
+% \end{align*}
+% The smaller distance for Strasbourg indicates that its clustered exposure
+% structure is closer to Grenoble's than Lyon's is. In other words, the regions of
+% high and low cyclist exposure in Strasbourg can be matched to Grenoble with less
+% structural distortion.
+
+% This result is consistent with the previous clustering analysis: Strasbourg
+% showed more stable exposure under compression, and it also appears closer to
+% Grenoble according to the GW comparison. Lyon, by contrast, exhibits a larger GW
+% distance, suggesting a more distinct exposure-weighted network structure. These
+% differences provide a useful basis for the transfer experiments below, where the
+% optimized Grenoble strategy is expected to be more directly transferable to
+% Strasbourg than to Lyon.
+
+% This ordering is also coherent with external evidence from the Baromètre Vélo
+% survey~\cite{parlonsvelo}, where Grenoble and Strasbourg are regularly among the
+% most bicycle-friendly French cities in terms of perceived safety and comfort,
+% while Lyon tends to score slightly lower. Thus, the proposed safety-aware
+% comparison recovers a plausible qualitative ranking using only infrastructure,
+% flow, and exposure information.
+
+% We next evaluate the optimization and transfer strategies under different budget
+% levels. Let $B_{\max}$ denote the budget required to upgrade every arc in the
+% original network to the highest safety level, DoS~$6$ that is $
+% B_{\max}
+% =
+% \sum_{a\in\mathcal{A}}
+% d_a \cdot \pi(w_a^0,6).$
+% The available budget is defined as $
+% B=\beta \cdot B_{\max},$
+% where $\beta$ is the budget fraction. We consider
+% $\beta\in\{1/5,2/5,3/5,4/5\}$ in order to compare the methods under increasing
+% investment levels.
+
+% Fig.~\ref{fig:exposure_barplots} reports the normalized exposure obtained by
+% the direct GA, the clustered GA lifted back to the original network, and the
+% GW-based transferred solution. For both Strasbourg and Lyon, the lifted
+% clustered solution remains very close to the direct GA solution across all
+% budget levels. This indicates that the clustered representation preserves the
+% main exposure-relevant structure needed for optimization, while substantially
+% reducing the search space. The transferred strategy also follows the same
+% decreasing trend as the budget increases, showing that the Grenoble solution can
+% provide a meaningful intervention pattern for larger target cities.
+
+% The results are consistent with the GW comparison above. Since Strasbourg is
+% closer to Grenoble in the GW sense, its transferred solution stays closer to the
+% direct and clustered GA solutions. For Lyon, where the GW distance indicates a
+% less similar exposure structure, the transferred solution remains feasible and
+% effective but shows a larger gap. This supports the interpretation that the GW
+% metric is informative for transfer: smaller GW distances correspond to stronger
+% compatibility between source and target intervention patterns.
+
+% Fig.~\ref{fig:strasbourg_optimization_transfer} illustrates this behavior on
+% the Strasbourg network for $\beta=\frac{2}{5}$. The direct GA and the lifted clustered GA produce
+% visually similar improvements on the original graph, confirming that the
+% clustered optimization can be lifted back without losing the main spatial
+% structure of the intervention. The transferred Grenoble strategy also upgrades
+% many of the same high-priority corridors, although with some differences due to
+% the fact that it is guided by the source network rather than optimized directly
+% on Strasbourg. Overall, the figure shows that both lifting and GW-based transfer
+% produce interpretable arc-level strategies on the original network.
+
+% Finally, the convergence and runtime results highlight the computational benefit
+% of the clustered formulation. As shown in the exposure-evolution curves in Fig.~\ref{fig:algorithms_convergence}, both
+% the direct GA and the lifted clustered GA reduce normalized exposure as the
+% number of generations increases, but the clustered approach often reaches a
+% comparable exposure level earlier, especially for the larger budget fractions.
+% This suggests that optimizing on $\tilde{\mathcal{G}}$ can guide the search
+% toward good intervention patterns with fewer effective iterations. The runtime curves further support this observation. The clustered GA requires
+% substantially less computational time than the direct arc-level GA across the
+% tested budget levels, while still producing lifted solutions that remain close
+% to the direct GA in terms of final exposure. This confirms the practical value of
+% the clustering-and-lifting strategy: it reduces the dimension of the
+% optimization problem, accelerates convergence, and preserves most of the
+% exposure-reduction benefit when the solution is evaluated back on the original
+% network. Together with the transfer experiments, these results show that the
+% proposed framework provides a scalable way to compare, optimize, and transfer
+% cycling-infrastructure interventions across cities.
+
+% \section{Case Study}
+% \label{sec:case_study}
+
+% We evaluate the proposed framework on three French cycling networks: Lyon
+% ($11\,857$ nodes), Strasbourg ($11\,417$ nodes), and Grenoble ($6\,773$ nodes).
+% Since Grenoble is the smallest network, it is used as the reference network
+% $\mathcal{H}^{\mathrm{Grenoble}}$. Lyon and Strasbourg are clustered using
+% Algorithm~1 so that their reduced networks,
+% $\tilde{\mathcal{G}}^{\mathrm{Lyon}}$ and
+% $\tilde{\mathcal{G}}^{\mathrm{Strasbourg}}$, have the same number of nodes as
+% Grenoble. This common resolution enables fair GW-based comparison and
+% cross-city transfer of optimization strategies.
+
+% Figure~\ref{fig:exposure_comparison} shows that the constrained clustering
+% algorithm preserves clustered exposure and flow more accurately than
+% unconstrained $k$-means, especially under stronger compression. Strasbourg
+% remains stable over a wider range of cluster counts, while Lyon begins to
+% diverge earlier. Figure~\ref{fig:cluster_comparison_topology} confirms this
+% spatially: Algorithm~1 better preserves high-risk corridors and low-risk
+% greenways by enforcing DoS consistency and spatial compactness.
+
+% Using the GW distance from Section~\ref{sec:gw_comparison}, Strasbourg is found
+% to be closer to Grenoble than Lyon is, indicating a more similar
+% exposure-weighted network structure. This supports the transfer experiments:
+% the optimized Grenoble strategy is expected to transfer more effectively to
+% Strasbourg than to Lyon. This ordering is also consistent with external
+% perceptions of cycling quality reported in the Baromètre Vélo survey
+% \cite{parlonsvelo}.
+
+% We then compare three optimization strategies under budget fractions
+% $\beta\in\{1/5,2/5,3/5,4/5\}$, where
+% \[
+% B=\beta B_{\max},
+% \qquad
+% B_{\max}
+% =
+% \sum_{a\in\mathcal{A}}
+% d_a\pi(w_a^0,6).
+% \]
+% Figure~\ref{fig:exposure_barplots} shows that the clustered GA, after lifting
+% back to the original network, achieves exposure values close to the direct
+% arc-level GA for both Strasbourg and Lyon. This indicates that the clustered
+% representation preserves the main information needed for optimization while
+% reducing the search space. The GW-based transferred solution also reduces
+% exposure as the budget increases, with stronger agreement for Strasbourg,
+% consistent with its smaller GW distance to Grenoble.
+
+% Figure~\ref{fig:strasbourg_optimization_transfer} illustrates these results on
+% the Strasbourg network for $\beta=2/5$. The direct GA and the lifted clustered
+% GA produce visually similar intervention patterns, while the transferred
+% Grenoble strategy upgrades several comparable high-priority corridors. Finally,
+% Figure~\ref{fig:algorithms_convergence} shows that the clustered GA often
+% reaches comparable exposure levels in fewer generations and with substantially
+% lower runtime than the direct GA. Overall, the case study demonstrates that the
+% framework can compare networks, optimize infrastructure efficiently through
+% clustering and lifting, and transfer intervention strategies between
+% structurally similar cities.
+
+
+We evaluate the proposed framework on three French cities with well-developed
+cycling networks: Lyon, Strasbourg, and Grenoble. The corresponding networks
+contain $11\,857$, $11\,417$, and $6\,773$ nodes, respectively. Since Grenoble is
+the smallest network, it is used as the reference network
+$\mathcal{H}^{\mathrm{Grenoble}}$. Lyon and Strasbourg are clustered using
+CC-Algorithm to obtain reduced networks
+$\tilde{\mathcal{G}}^{\mathrm{Lyon}}$ and
+$\tilde{\mathcal{G}}^{\mathrm{Strasbourg}}$ with the same number of nodes as
+Grenoble:
+\[
+|\tilde{\mathcal{V}}^{\mathrm{Lyon}}|
+=
+|\tilde{\mathcal{V}}^{\mathrm{Strasbourg}}|
+=
+|\mathcal{V}^{\mathrm{Grenoble}}|
+=
+6\,773.
+\]
+This common resolution allows us to compare safety-exposure structures across
+cities using the GW distance and to test whether optimized intervention
+strategies can be transferred between structurally similar networks.
+Since no OD survey is available for Lyon and Strasbourg, the same gravity-type
+demand generator is used for the three cities ($150$ origins with $10$
+destinations each, $10\,000$ trips in total), and the slope factor is set to
+$s_a=1$ because no reliable elevation data is available for the three networks.
+With this demand, the original networks have
+$\mathcal{E}^{\mathrm{orig}}=1.11\cdot10^{9}$ (Grenoble),
+$6.93\cdot10^{9}$ (Lyon), and $3.50\cdot10^{9}$ (Strasbourg). Since
+$\mathcal{E}_a$ is not normalized, all comparisons below use ratios with
+respect to the corresponding original value.
+
+Fig.~\ref{fig:exposure_comparison} evaluates the quality of the clustering
+step by tracking clustered exposure $\mathcal{E}^{\mathrm{clust}}$ and clustered
+flow $\Phi^{\mathrm{clust}}$, relative to $\mathcal{E}^{\mathrm{orig}}$ and
+$\Phi^{\mathrm{orig}}$, as the number of clusters decreases. Compared with
+unconstrained $k$-means, Algorithm~1 better preserves exposure and flow,
+especially under stronger compression. Over the whole range of cluster counts,
+the mean absolute exposure error of the CC-Algorithm is $0.2\%$ (Lyon) and
+$0.5\%$ (Strasbourg), against $4.1\%$ and $23.7\%$ for $k$-means, whose error
+reaches $+15.8\%$ in Lyon and $+77.0\%$ in Strasbourg; the mean absolute flow
+error is $0.9\%$ and $1.0\%$ with the CC-Algorithm (at most $2.0\%$), against
+$1.6\%$ and $3.4\%$ (at most $6.9\%$).
+At the Grenoble resolution ($k=6\,773$), the CC-Algorithm changes the total
+exposure by $+0.2\%$ (Lyon) and $-0.04\%$ (Strasbourg) and the total flow by
+$+0.8\%$ and $+2.0\%$, while $k$-means changes the exposure by $-4.9\%$ and
+$+23.8\%$. These small errors are the consequence of
+Theorem~\ref{thm:exposure_consistency}: since the CC-Algorithm only builds
+DoS-homogeneous objects, the exposure lengths $\ell_g$ reproduce the original
+exposure, and the remaining deviations only come from the few routes that
+change inside the clustered network. In Lyon the CC-Algorithm never exceeds the
+$1\%$ exposure tolerance in the tested range, and Strasbourg first exceeds it at
+$5\,583$ clusters ($+1.1\%$), whereas the $k$-means error grows quickly, in
+particular for Strasbourg, whose long low-DoS corridors are easily merged with
+safer arcs. The spatial comparison in
+Fig.~\ref{fig:cluster_comparison_topology} supports this result: the
+constrained clustering better preserves high-risk corridors and low-risk
+greenways by enforcing DoS consistency and spatial compactness. With $k$-means,
+$14.3\%$ (Lyon) and $20.1\%$ (Strasbourg) of the arcs belong to clustered objects
+that mix different DoS levels, and $1\,070$ and $874$ clusters are spatially
+disconnected; with the CC-Algorithm both numbers are zero.
+
+After clustering, we compare Lyon and Strasbourg with Grenoble using the
+GW distance introduced in Section~\ref{sec:gw_comparison}, computed with an
+entropic regularization on the $M=400$ nodes with the largest exposure mass
+(the ranking is the same for $M=200$ and $M=800$). The results indicate
+that Strasbourg is closer to Grenoble than Lyon is in terms of exposure-weighted
+network structure:
+$GW(\mathcal{H}^{\mathrm{Grenoble}},\tilde{\mathcal{G}}^{\mathrm{Strasbourg}})=0.224$
+and
+$GW(\mathcal{H}^{\mathrm{Grenoble}},\tilde{\mathcal{G}}^{\mathrm{Lyon}})=0.297$
+(for reference, the entropic GW distance of Grenoble with itself is $0.055$).
+When the same comparison is made on the $k$-means clusterings, the two cities
+become indistinguishable and the ordering is reversed ($0.220$ for Strasbourg
+and $0.219$ for Lyon), which shows that the
+exposure-preserving clustering is needed for a consistent comparison. The
+ordering obtained with the CC-Algorithm agrees with external evidence from the
+Baromètre Vélo survey~\cite{parlonsvelo}, where Grenoble and Strasbourg are
+typically ranked among the most bicycle-friendly French cities, while Lyon tends
+to score slightly lower.
+
+We then evaluate three optimization strategies: direct arc-level GA optimization,
+clustered GA optimization followed by lifting, and GW-based transfer of the
+optimized Grenoble strategy. The available budget is defined as a fraction of
+the maximum budget required to upgrade all arcs to DoS~$6$:$
+B=\beta \cdot B_{\max},
+\qquad
+B_{\max}
+=
+\sum_{a\in\mathcal{A}}
+d_a \cdot \pi(w_a^0,6)$,
+with $
+\beta\in\left\{0.1\%,\,0.25\%,\,0.5\%,\,1\%\right\}$.
+These budgets are small because the traffic factor of DoS~$1$ arcs is about
+$4\,700$ times that of DoS~$6$ arcs: upgrading a few kilometres of the most used
+low-DoS arcs removes most of the exposure, and with $\beta\geq 1/5$ every method
+reaches $\mathcal{E}^{\mathrm{orig}}(\mathbf{w})/\mathcal{E}^{\mathrm{orig}}(\mathbf{w}^0)<0.1$.
+The GAs use $20$ individuals and $60$ generations, and the population is
+initialized around the greedy design that maximizes the exposure reduction per
+euro, computed on each problem's own model.
+Fig.~\ref{fig:exposure_barplots} shows that the lifted clustered solution
+closely follows the direct GA solution for both Lyon and Strasbourg across the
+tested budget levels: the normalized exposure differs by at most $0.009$
+(e.g., $0.152$ vs.\ $0.161$ in Lyon and $0.270$ vs.\ $0.272$ in Strasbourg for
+$\beta=1\%$; in Strasbourg with $\beta=0.25\%$ the lifted solution is even
+slightly better, $0.654$ vs.\ $0.659$). The clustered model also predicts the
+exposure of the lifted design accurately: the clustered value
+$\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}}^\star)/\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}}^0)$
+differs from the value evaluated on the original network by at most $0.012$.
+This confirms that the clustered representation preserves
+the main information needed for optimization while reducing the search space.
+The same GA run on the $k$-means clustering gives lifted solutions that are
+$0.09$ to $0.25$ worse ($0.406$ and $0.465$ for $\beta=1\%$), because its
+clustered objects mix DoS levels: its clustered model predicts, e.g., $0.250$
+for a design whose true normalized exposure in Lyon is $0.406$.
+The transferred Grenoble solution on the CC clustering is close to the direct
+GA for every budget ($0.691$, $0.438$, $0.296$, $0.159$ in Lyon and $0.846$,
+$0.678$, $0.465$, $0.279$ in Strasbourg), i.e., it recovers $76\%$ to $99\%$ of
+the exposure reduction of the direct GA, at a negligible computational cost
+(less than $1$~s, against $9$ to $14$~min for the GA). The same transfer on the
+$k$-means clustering stays far from the GA ($0.894$ to $0.405$ in Lyon and
+$0.890$ to $0.472$ in Strasbourg, $26\%$ to $72\%$ of the reduction), because the
+exposure reductions $\Delta\tilde{\mathcal{E}}_g$ it ranks are computed on
+mixed-DoS objects. The gap to the direct GA is smaller for Strasbourg at the
+lowest budget ($0.018$ vs.\ $0.098$ for $\beta=0.1\%$), which is consistent with
+its stronger GW similarity to Grenoble. Without the exposure term, i.e., ranking
+objects by the GW scores only, the transfer recovers only $5\%$ to $31\%$ of the
+GA reduction, which shows that the target exposure model is essential; on the
+other hand, a greedy ranking by $\Delta\tilde{\mathcal{E}}_g/\Pi_g$ without the
+source scores ($\kappa\to\infty$) gives similar or slightly better values
+($0.608$ in Lyon and $0.832$ in Strasbourg for $\beta=0.1\%$), so the GW prior
+mainly acts as a spatial preference rather than as a source of exposure
+reduction.
+
+Matching the exposure of the current network (Fig.~\ref{fig:exposure_comparison}) does not by
+itself guarantee that the clustered model orders intervention strategies
+correctly, given the approximations listed in Remark~\ref{rem:approximations}.
+Fig.~\ref{fig:ranking_fidelity} tests this directly: for each city, clustering,
+and budget, $40$ budget-feasible designs, ranging from small perturbations of
+the greedy design to random designs, are evaluated with the clustered model and,
+after lifting, on the original network. With the CC-Algorithm the two
+evaluations almost coincide: the mean Kendall rank correlation within a budget
+is $\bar\tau=0.95$ (Lyon) and $0.98$ (Strasbourg), $97\%$ and $99\%$ of the pairs
+of designs are ordered correctly, and the mean absolute prediction error is
+$0.007$ and $0.002$ (at most $0.030$). With $k$-means, $\bar\tau$ drops to $0.80$
+and $0.85$, $10\%$ and $8\%$ of the pairs are inverted, and the prediction error
+is ten to twenty times larger ($0.066$ and $0.048$, up to $0.195$). The
+$k$-means model systematically over-estimates the benefit of large upgrade
+programs, because the conservative DoS of its mixed objects attributes a high
+traffic factor to arcs that are already safe. This explains why the GA-Cluster
+and the transfer perform well on the CC clustering and not on the $k$-means
+clustering: both rely on the clustered model to compare designs.
+
+Fig.~\ref{fig:strasbourg_optimization_transfer} illustrates these effects on
+the Strasbourg network for $\beta=1\%$. The direct GA and lifted clustered GA
+produce similar spatial intervention patterns on the original graph, showing
+that clustered optimization can be lifted back without losing the main structure
+of the solution. The transferred Grenoble strategy concentrates its upgrades on
+the most used low-DoS corridors of Strasbourg that lie in the regions matched to
+the upgraded areas of Grenoble, and therefore upgrades almost the same length of
+network as the GA ($10.8$~km). The upgrades are few and scattered because
+the budget is small ($1\%$ of the cost of upgrading every arc to DoS~$6$) and the
+exposure is concentrated on short, heavily used low-DoS segments: upgrading
+$0.8\%$ of the network length already removes $73\%$ of the exposure. This highlights
+the interpretability of both the clustering-and-lifting strategy and the
+GW-based transfer mechanism.
+
+Finally, Fig.~\ref{fig:algorithms_convergence} compares convergence and
+runtime when both GAs start from a random population. The lifted clustered GA
+reaches exposure levels close to or better than the direct GA in six of the
+eight cases after $60$ generations (e.g., $0.736$ vs.\ $0.757$ for Strasbourg
+with $\beta=1\%$ and $0.830$ vs.\ $0.839$ for Lyon with $\beta=0.5\%$; the
+exceptions are Lyon with $\beta=0.25\%$ and $\beta=1\%$, $0.899$ vs.\ $0.870$ and
+$0.769$ vs.\ $0.687$), and requires substantially less computational
+time ($0.4$ to $0.63$ times the runtime of the direct GA). This demonstrates the
+practical benefit of solving the optimization problem
+on $\tilde{\mathcal{G}}$ and lifting the solution back to the original network.
+
+The transferred design can also serve as the initial solution of a GA.
+Fig.~\ref{fig:gw_seeded_ga} compares the GA of Problem~\ref{bi-levelorig}
+started from a random population, from the target-only greedy design, and from
+the GW-transferred design (the transferred individual and noisy copies of it,
+with all other GA settings unchanged). The GW initialization starts from a much
+better solution than the random population ($0.691$ vs.\ $0.985$ in Lyon and
+$0.846$ vs.\ $0.991$ in Strasbourg for $\beta=0.1\%$) and reaches the final
+quality of the random-population GA after $60$ generations already at its first
+generation, i.e., after $9$ to $14$~s instead of $9$ to $14$~min, which is $43$
+to $79$ times faster in the eight cases. The GA improves the transferred design
+only slightly ($0.691\rightarrow0.684$ in Lyon for $\beta=0.1\%$, no
+improvement in Strasbourg), because the decoded designs stay in the
+neighbourhood of the initial one, and it ends above the greedy-initialized GA
+($0.684$ vs.\ $0.593$ in Lyon and $0.846$ vs.\ $0.827$ in Strasbourg for
+$\beta=0.1\%$; at most $0.025$ for the other budgets). Hence, the GW
+transfer is an effective warm start, much better than a random initialization,
+but in our case study it does not outperform an initialization based on the
+target network's own exposure reductions.
+
+Overall, the case study shows that the proposed framework can compress large
+cycling networks while preserving safety-relevant structure, optimize
+infrastructure upgrades efficiently, and provide a consistent structural
+comparison of cities; on the CC clustering, the exposure-weighted GW transfer
+gives in less than one second a strategy close to a direct optimization on the
+target city, while on the $k$-means clustering it remains far from it.
+
+\section{Strengths and Limitations}
+\label{sec:strengths_limitations}
+
+The proposed framework provides a unified approach to compare, compress,
+optimize, and transfer cycling-network intervention strategies using
+safety-relevant quantities such as DoS, cyclist flow, traffic exposure, slope,
+and angular change. Its main advantage is that the clustered representation
+reduces the optimization dimension while preserving the main exposure and flow
+structure of the original network. As a result, lifted clustered solutions can
+remain close to direct arc-level GA solutions while requiring lower
+computational cost. In addition, the GW-based comparison offers an interpretable
+measure of cross-city similarity and a principled basis for transferring
+optimized strategies between structurally similar networks.
+
+The framework also has limitations. Its performance depends on the quality of
+the input data, including DoS classification, traffic estimates, OD demand, and
+slope information. The AON assignment is tractable but does not capture
+heterogeneous cyclist preferences, stochastic route choice, or behavioral
+adaptation after infrastructure changes. Moreover, clustering remains an
+approximation: even though the lifting step preserves a minimum target DoS for
+the original arcs, some local details inside clusters may be smoothed, and the
+clustered model multiplies averaged attributes, combines a minimum DoS with
+averaged lengths and slopes, and uses one crossing cost per cluster
+(Remark~\ref{rem:approximations}). Its fidelity was verified on the ranking of
+designs for two cities and one resolution (Fig.~\ref{fig:ranking_fidelity}), and
+should be checked again for coarser resolutions or for cities with
+heterogeneous slopes. Finally,
+the transfer procedure assumes that GW similarity is a useful proxy for
+intervention transferability, an assumption that should be further tested on a
+larger set of cities; in our case study, most of the transfer quality comes from
+the target exposure term $\Delta\tilde{\mathcal{E}}_g$, and a greedy ranking
+without the source scores performs similarly. The exposure lengths $\ell_g$ and
+multiplicities $m_g$ are calibrated on the flows before any upgrade, so their
+accuracy may decrease for designs that strongly change the routes.
+
+\section{Conclusions and Future Work}
+\label{sec:conclusion}
+
+This paper introduced a safety-aware framework for comparing and optimizing
+cycling networks across cities. The method combines exposure-based network
+metrics, constrained clustering, bi-level infrastructure optimization, and
+GW-based transfer of upgrade strategies. By clustering larger networks to the
+same resolution as a reference city, the framework enables fair cross-city
+comparison while reducing the optimization search space. The case study on
+Grenoble, Strasbourg, and Lyon shows that clustered optimization can be lifted
+back to the original network with competitive exposure reductions and lower
+runtime, and that the exposure-preserving clustering, unlike $k$-means, yields
+a GW ranking of the cities consistent with external evidence. The clustered
+exposure and flow stay within $1\%$ and $2\%$ of the original values at the
+Grenoble resolution, and the exposure-weighted GW transfer recovers $76\%$ to
+$99\%$ of the exposure reduction of a direct optimization on the CC clustering,
+against $26\%$ to $72\%$ on the $k$-means clustering; the gap is smallest for
+Strasbourg, the city closest to Grenoble. Beyond matching the totals of the current network, the CC
+clustered model also ranks intervention strategies like the original network
+(Kendall $\bar\tau\geq0.95$, against $0.80$--$0.85$ for $k$-means), and, used as
+a warm start, the transferred strategy reaches the final quality of a
+randomly initialized GA $43$ to $79$ times faster.
+
+In practice, the framework is useful in two ways. First, a planner can
+optimize the clustered network instead of the original one and obtain the same
+upgrade plan (Fig.~\ref{fig:strasbourg_optimization_transfer}\subref{fig:str_b}
+and~\subref{fig:str_c}) with about $40\%$ less runtime. Second, once a source
+city has been optimized, its plan can be transferred to other cities in less
+than one second, with $76\%$ to $99\%$ of the benefit of a full optimization,
+or used to start an optimization close to a good solution. The main limitation
+is that, in our case study, the transfer is not more accurate than a greedy
+ranking of the target's own exposure reductions: the gain of the transfer is
+speed and reuse rather than quality. Both advantages hold only when the
+clusters do not mix DoS levels; with $k$-means the clustered model misjudges
+the designs and both the clustered GA and the transfer lose most of their
+benefit.
+
+Future work will focus on richer route-choice models that capture heterogeneous
+and stochastic cyclist behavior, and on clustering constraints that incorporate
+equity, accessibility~\cite{jurado2025transport}, and connectivity to key urban
+facilities~\cite{jurado2025improving}. The transfer methodology should also be
+tested on more cities to better identify when optimized strategies generalize
+across networks. Finally, the optimization model could be extended to
+multi-objective settings that jointly consider exposure reduction, cost,
+coverage, equity, and implementation feasibility.
+
+% \section{Strengths and Limitations}
+% \label{sec:strengths_limitations}
+
+% The proposed framework has several strengths. First, it provides a unified way to
+% compare, compress, optimize, and transfer cycling-network intervention
+% strategies using safety-relevant quantities such as DoS, cyclist flow, traffic
+% exposure, slope, and angular change. Second, the clustered representation reduces
+% the size of the optimization problem while preserving the main exposure and flow
+% structure of the original network. This makes it possible to obtain lifted
+% solutions that remain close to the direct arc-level GA solutions, but with lower
+% computational cost. Third, the GW-based comparison provides an interpretable
+% measure of cross-city similarity and offers a principled basis for transferring
+% optimized strategies from a source network to a structurally similar target
+% network.
+
+% There are also limitations. The quality of the framework depends on the accuracy
+% of the input data, including the DoS classification, traffic estimates, OD
+% demand, and slope information. The AON assignment provides a simple and
+% tractable model of cyclist route choice, but it does not capture heterogeneous
+% preferences, stochastic route choice, or behavioral adaptation after
+% infrastructure changes. The clustered optimization is an approximation: although
+% the lifting step preserves a minimum target DoS for the original arcs, local
+% details inside clusters may still be smoothed. Finally, the transfer procedure
+% assumes that structural similarity, as measured by the GW distance, is a useful
+% proxy for intervention transferability. The results support this assumption in
+% the case study, but broader validation on more cities is needed.
+
+% \section{Conclusions and Future Work}
+% \label{sec:conclusion}
+
+% This paper introduced a safety-aware framework for comparing and optimizing
+% cycling networks across cities. The method combines exposure-based network
+% metrics, constrained clustering, bi-level infrastructure optimization, and
+% GW-based transfer of upgrade strategies. By clustering larger networks to the
+% same resolution as a reference city, the framework enables fair cross-city
+% comparison while reducing the dimension of the optimization problem. The case
+% study on Grenoble, Strasbourg, and Lyon shows that the clustered optimization can
+% be lifted back to the original network with competitive exposure reductions and
+% substantially lower computational time. The transfer results further suggest
+% that cities with smaller GW distances can share more compatible intervention
+% patterns, supporting the use of safety-aware network similarity as a guide for
+% cross-city planning.
+
+% Future work will extend the framework in several directions. First, richer route
+% choice models could be incorporated to account for heterogeneous cyclist
+% preferences and stochastic behavior. Second, the clustering procedure could be
+% adapted to include additional constraints, such as equity, accessibility \cite{jurado2025transport}, or
+% connectivity to key urban facilities \cite{jurado2025improving}. Third, the transfer methodology should be
+% tested on a larger set of cities to better understand when optimized strategies
+% generalize across networks. Finally, the optimization model could be extended to
+% multi-objective settings that jointly consider exposure reduction, cost,
+% coverage, equity, and implementation feasibility.
+
+% \section*{APPENDIX A}
+% \subsection*{Complementary Proofs}
+% \textbf{Theorem} 1 affirms that matrix $\mathcal{L} = I - D^{-1/2}AD^{-1/2}$ is a valid symmetric normalized graph Laplacian.
+
+% \begin{proof}
+% The proof follows from the symmetry and non-negativity of the adjacency matrix $A$ and the subsequent definition of $\mathcal{L}$.
+
+
+%     \textit{$i)$ Symmetry of $A$:} Although $\mathcal{G}$ is directed, the arc attributes are symmetric:
+% \[
+% w_{(u,v)} = w_{(v,u)},\quad
+% d_{(u,v)} = d_{(v,u)},\quad
+% \phi_{(u,v)} = \phi_{(v,u)}.
+% \]
+% Since $A_{ij}$ is defined as a nonnegative function of $(w_{ij}, d_{ij}, \phi_{ij})$
+% with no directional bias, it follows that $A_{ij}~=~A_{ji}$ and hence $A = A^\top$.
+
+%     \textit{$ii)$ Non-negativity of $A$:} By definition, $w_{ij} \geq 0$, $d_{ij} \geq 0$, $\phi_{ij} \geq 0$, $\max(\boldsymbol{\phi}) > 0$, and the exponential function is always positive. Therefore, for all $(i,j) \in \mathcal{A}$, $A_{ij} \geq 0$. For non-adjacent nodes, $A_{ij} = 0$ by definition.
+
+%      \textit{$iii)$ Properties of $\mathcal{L}$:}
+%      Consider the (unnormalized) Laplacian $L = D - A$. For any
+% $\mathbf{y} \in \mathbb{R}^{|\mathcal{V}|}$,
+% \[
+% \mathbf{y}^\top L \mathbf{y}
+% = \frac{1}{2} \sum_{i,j} A_{ij} (y_i - y_j)^2 \;\geq\; 0,
+% \]
+% so $L$ is positive semidefinite. The normalized Laplacian can be written as
+% \[
+% \mathcal{L} \;=\; D^{-1/2} L D^{-1/2}.
+% \]
+% For any $\mathbf{x}$, let $\mathbf{y} = D^{-1/2} \mathbf{x}$. Then
+% \[
+% \mathbf{x}^\top \mathcal{L} \mathbf{x}
+% = (D^{-1/2}\mathbf{x})^\top L (D^{-1/2}\mathbf{x})
+% = \mathbf{y}^\top L \mathbf{y} \;\geq\; 0,
+% \]
+% which shows that $\mathcal{L}$ is positive semidefinite. Since
+% $\mathcal{L}$ is also symmetric, all its eigenvalues are real and
+% nonnegative (and, by standard results, lie in $[0,2]$). This completes the proof.
+
+% \end{proof}
+
+% \textbf{Theorem} 2 guarantees  that given a di-graph $\mathcal{G} = (\mathcal{V}, \mathcal{A}, \mathcal{W})$ with demand matrix $q_{(u,v)}$ and its clustered representation $\tilde{\mathcal{G}} = (\tilde{\mathcal{V}}, \tilde{\mathcal{A}}, \tilde{\mathcal{W}})$ constructed via Algorithm~\ref{alg:constrained-clustering-math}, the total network flow is preserved:
+% \[
+% \Phi^{\text{orig}} \triangleq \sum_{a \in \mathcal{A}} \phi_a
+% = \sum_{\tilde{a} \in \tilde{\mathcal{A}}} \tilde{\phi}_{\tilde{a}}
+% = \Phi^{\text{clust}}.
+% \]
+
+% \begin{proof}
+% Observe that the clustered demand $\tilde{q}_{(C_{r},C_{r'})}$ in \eqref{cluster_demand} aggregates all original demands between nodes in clusters $C_{r}$ and $C_{r'}$ as
+% \[
+% \tilde{q}_{(C_{r},C_{r'})}
+% =
+% \sum_{\substack{u \in C_{r} \\ v \in C_{r'}}} q_{(u,v)},
+% \]
+% ensuring total demand preservation
+% \[
+% \sum_{u,v \in \mathcal{V}} q_{(u,v)}
+% =
+% \sum_{C_{r},C_{r'} \in \tilde{\mathcal{V}}} \tilde{q}_{(C_{r},C_{r'})}.
+% \]
+% In the original graph $\mathcal{G}$, the all-or-nothing assignment \eqref{eq_flows} yields arc flows
+% \[
+% \phi_a = \sum_{u,v} q_{(u,v)} \cdot \mathbb{I}_{a \in p_{(u,v)}},
+% \]
+% while in the clustered graph $\tilde{\mathcal{G}}$, \eqref{eq_cluster_flow_inter} gives clustered-arc flows
+% \[
+% \tilde{\phi}_{\tilde{a}}
+% =
+% \sum_{C_{r},C_{r'}} \tilde{q}_{(C_{r},C_{r'})} \cdot
+% \mathbb{I}_{\tilde{a} \in \tilde{p}_{(C_{r},C_{r'})}}.
+% \]
+% The total flow in $\mathcal{G}$ decomposes as:
+% \begin{align}
+% \Phi^{\text{orig}}
+% &= \sum_{a \in \mathcal{A}} \phi_a
+% = \sum_{u,v} q_{(u,v)} \underbrace{\sum_{a \in \mathcal{A}} \mathbb{I}_{a \in p_{(u,v)}}}_{=1} \\
+% &= \sum_{u,v} q_{(u,v)},
+% \end{align}
+% since each path $p_{(u,v)}$ covers exactly one set of arcs. Similarly, for $\tilde{\mathcal{G}}$:
+% \begin{align}
+% \Phi^{\text{clust}}
+% &= \sum_{\tilde{a} \in \tilde{\mathcal{A}}} \tilde{\phi}_{\tilde{a}}
+% = \sum_{C_{r},C_{r'}} \tilde{q}_{(C_{r},C_{r'})}
+%    \underbrace{\sum_{\tilde{a} \in \tilde{\mathcal{A}}}
+%                \mathbb{I}_{\tilde{a} \in \tilde{p}_{(C_{r},C_{r'})}}}_{=1} \\
+% &= \sum_{C_{r},C_{r'}} \tilde{q}_{(C_{r},C_{r'})},
+% \end{align}
+% where the indicator sums equal 1 because each clustered path
+% $\tilde{p}_{(C_{r},C_{r'})}$ traverses exactly one sequence of clustered-arcs.
+% By demand conservation, we conclude
+% $\Phi^{\text{orig}} \equiv \Phi^{\text{clust}}$.
+% \end{proof}
+
+\section*{APPENDIX A}
+\subsection*{Complementary Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exposure_consistency}]
+Before any upgrade, $\tilde{\phi}_g=\tilde{\phi}^{0}_g$ and
+$\tilde{f}_g=f(w_g^0)$. Every original arc belongs to exactly one object $g$,
+so $\mathcal{E}^{\mathrm{orig}}$ and $\mathcal{E}^{\mathrm{clust}}$ can both be
+written as sums over the objects. We compare the two contributions of each
+object.
+
+(i) $g\in\mathcal{U}\setminus\mathcal{U}_0$ (used on both networks). By
+Eq.~\eqref{eq:exposure_length},
+\[
+\tilde{\phi}^{0}_g\,f(w_g^0)\,\ell_g
+=
+f(w_g^0)\sum_{a\in\mathcal{A}(g)}\phi_a d_a
+=
+\sum_{a\in\mathcal{A}(g)}\phi_a f_a d_a,
+\]
+because $f_a=f(w_a^0)=f(w_g^0)$ when $g$ is DoS-homogeneous. The two
+contributions are equal.
+
+(ii) $g\notin\mathcal{U}$ ($\tilde{\phi}^{0}_g=0$). The object contributes
+nothing to $\mathcal{E}^{\mathrm{clust}}$ and
+$\sum_{a\in\mathcal{A}(g)}\phi_a f_a d_a$ to $\mathcal{E}^{\mathrm{orig}}$;
+these terms form $R^{\mathrm{orig}}$.
+
+(iii) $g\in\mathcal{U}_0$ (no original flow, so $\ell_g=\tilde{d}_g$). The
+object contributes $\tilde{\phi}^{0}_g\tilde{f}_g\tilde{d}_g$ to
+$\mathcal{E}^{\mathrm{clust}}$ and nothing to $\mathcal{E}^{\mathrm{orig}}$;
+these terms form $R^{\mathrm{clust}}$.
+
+Summing (i)--(iii) over all objects gives
+Eq.~\eqref{eq:exposure_consistency}. If $g$ mixes DoS levels, the middle term
+in (i) is $\sum_a \phi_a f(w_g^0) d_a$, which differs from
+$\sum_a\phi_a f_a d_a$ whenever some $w_a^0>w_g^0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:symmetry}]
+The adjacency matrix $A$ is symmetric because the arc attributes used to define
+it are symmetric, namely
+\[
+w_{(u,v)}^0=w_{(v,u)}^0,\qquad
+d_{(u,v)}=d_{(v,u)},\qquad
+\phi_{(u,v)}=\phi_{(v,u)}.
+\]
+Moreover, all terms entering $A_{ij}$ are non-negative, and $A_{ij}=0$ whenever
+$(i,j)\notin\mathcal{A}$. Hence, $A=A^\top$ and $A$ is non-negative.
+
+Let $D$ be the diagonal degree matrix and $L=D-A$ the unnormalized Laplacian.
+For any $\mathbf{y}\in\mathbb{R}^{|\mathcal{V}|}$,
+\[
+\mathbf{y}^{\top}L\mathbf{y}
+=
+\frac{1}{2}
+\sum_{i,j}A_{ij}(y_i-y_j)^2
+\geq 0,
+\]
+so $L$ is positive semidefinite. Since
+\[
+\mathcal{L}
+=
+I-D^{-1/2}AD^{-1/2}
+=
+D^{-1/2}LD^{-1/2},
+\]
+it follows that, for any $\mathbf{x}$,
+\[
+\mathbf{x}^{\top}\mathcal{L}\mathbf{x}
+=
+(D^{-1/2}\mathbf{x})^{\top}
+L
+(D^{-1/2}\mathbf{x})
+\geq 0.
+\]
+Therefore, $\mathcal{L}$ is symmetric positive semidefinite and is a valid
+symmetric normalized graph Laplacian.
+\end{proof}
+
+% \begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:flow_preservation}]
+Since $\{C_1,\ldots,C_k\}$ is a partition of
+$\mathcal{V}$, each OD pair $(u,v)$ belongs to
+exactly one cluster pair $(C_r,C_s)$. Using the definition of aggregated demand,
+we obtain
+\begin{align}
+\sum_{r,s=1}^{k}\tilde{q}_{(C_r,C_s)}
+&=
+\sum_{r,s=1}^{k}
+\sum_{u\in C_r}
+\sum_{v\in C_s}
+q_{(u,v)}
+\nonumber\\
+&=
+\sum_{u,v\in\mathcal{V}}q_{(u,v)}.
+\end{align}
+Therefore, the total OD demand is preserved
+under graph coarsening.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Theorem~\ref{the:budget_preservation}]
+Since the sets $\mathcal{A}(g)$ form a partition
+of $\mathcal{A}$, every original arc belongs
+to exactly one aggregated object.
+Using the lifting rule in
+Eq.~\eqref{eq:budget_lifting},
+the total upgrade cost on the original network is
+\begin{align}
+&\sum_{a\in\mathcal{A}}
+d_a\, \cdot \pi(w_a^0,w_a^{\mathrm{lift}})
+\nonumber\\
+&=
+\sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+\sum_{a\in\mathcal{A}(g)}
+d_a\, \cdot  \pi\left(
+w_a^0,
+\max\{w_a^0,\tilde{w}_g\}
+\right)
+\nonumber\\
+&=
+\sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+\Pi_g(\tilde{w}_g),
+\end{align}
+where the last equality follows directly from
+Eq.~\eqref{eq:cluster_upgrade_cost_exact}.
+Therefore, if
+$\sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+\Pi_g(\tilde{w}_g)\leq B$,
+the lifted configuration also satisfies
+\[
+\sum_{a\in\mathcal{A}}
+d_a\,\pi(w_a^0,w_a^{\mathrm{lift}})
+\leq B.
+\]
+This establishes exact budget preservation
+under lifting.
+\end{proof}
+
+
+\section*{APPENDIX B}
+This appendix gives the pseudo-code of the CC-Algorithm and of the solution algorithms of Section~\ref{sec:solution_algorithms}.
+\begin{algorithm}[t]
+\caption{CC-Algorithm (constrained clustering)}
+\label{alg:constrained-clustering-math}
+\begin{algorithmic}[1]
+\Require network $\mathcal{G}$, number of clusters $k$, limits
+$\epsilon_{\max}$, $\delta_{\max}$, tolerances $\tau_{\mathcal{E}}^{(0)}$,
+$\tau_{\Phi}^{(0)}$, factor $\alpha_{\mathrm{relax}}$, settings
+$(\lambda_1^{(t)},\delta_{\max}^{(t)})$, $t=1,\dots,T_{\max}$
+\Ensure clustered network $\tilde{\mathcal{G}}$
+\State Build $A$ \eqref{eq:adjacency_matrix} and $\mathcal{L}$
+\eqref{eq:modified_laplacian}
+\For{$t=1,\dots,T_{\max}$}
+  \State Start with one cluster per node
+  \While{more than $k$ clusters}
+    \State Keep the neighbouring pairs whose merge has
+    \Statex \hspace{\algorithmicindent}\hspace{\algorithmicindent}DoS
+    difference $\leq\epsilon_{\max}$ and diameter $\leq\delta_{\max}$
+    \If{no pair is kept}
+      \State $\epsilon_{\max}\gets\alpha_{\mathrm{relax}}\epsilon_{\max}$,
+      $\ \delta_{\max}\gets\alpha_{\mathrm{relax}}\delta_{\max}$
+    \Else
+      \State Merge the kept pair with the largest $\sigma_{rs}$
+      \eqref{eq:merge_score}
+    \EndIf
+  \EndWhile
+  \State Build $\tilde{\mathcal{G}}$ (Section~\ref{section_flows});
+  compute $\Delta\mathcal{E}$, $\Delta\Phi$
+  \If{$\Delta\mathcal{E}\leq\tau_{\mathcal{E}}^{(0)}$ and
+  $\Delta\Phi\leq\tau_{\Phi}^{(0)}$}
+    \State \Return $\tilde{\mathcal{G}}$
+  \EndIf
+\EndFor
+\State \Return the most accurate $\tilde{\mathcal{G}}$ found
+\Statex \textit{If no clustering can be built: run $k$-means on the}
+\Statex \textit{first eigenvectors of $\mathcal{L}$ and return its
+$\tilde{\mathcal{G}}$.}
+\end{algorithmic}
+\end{algorithm}
+
+
+% \begin{algorithm}[t]
+% \caption{GA for the original arc-level optimization problem (Problem~\ref{bi-levelorig})}
+% \label{alg:ga_original}
+% \begin{algorithmic}[1]
+% \Require Network $\mathcal{G}$, initial DoS vector $\mathbf{w}^{0}$, budget $B$,
+% population size $N_{\mathrm{pop}}$, maximum generations $N_{\mathrm{gen}}$
+% \Ensure Approximate solution $\mathbf{w}^{\star}$
+
+% \State Initialize a population
+% $\mathcal{P}^{(0)}=\{\mathbf{w}^{(1)},\dots,\mathbf{w}^{(N_{\mathrm{pop}})}\}$
+% with $\mathbf{w}^{(j)}\in\Omega$
+% \For{$n=0,\dots,N_{\mathrm{gen}}-1$}
+%     \For{each candidate $\mathbf{w}^{(j)}\in\mathcal{P}^{(n)}$}
+%         \State Compute upgraded traffic factors $f_a(w_a^{(j)})$
+%         \State Compute cyclist distances $\bar{d}_a(\mathbf{w}^{(j)})$
+%         \State Solve the AON assignment to obtain
+%         $\boldsymbol{\phi}^{\star}(\mathbf{w}^{(j)})$
+%         \State Evaluate the exposure objective in Eq.~\eqref{eq:upper_arc}
+%         \State Penalize or repair $\mathbf{w}^{(j)}$ if
+%         \[
+%         \sum_{a\in\mathcal{A}}
+%         d_a\pi(w_a^0,w_a^{(j)})>B
+%         \]
+%     \EndFor
+%     \State Select parent solutions according to fitness
+%     \State Apply crossover and mutation
+%     % \State Repair offspring if needed so that they satisfy $\Omega$ and the budget
+%     \State \begin{tabular}[t]{@{}l@{}}
+% Repair offspring if needed so that they satisfy $\Omega$ \\
+% and the budget
+% \end{tabular}
+%     \State Form the next population $\mathcal{P}^{(n+1)}$
+% \EndFor
+% \State \Return the feasible candidate with minimum exposure as $\mathbf{w}^{\star}$
+% \end{algorithmic}
+% \end{algorithm}
+
+
+% \begin{algorithm}[t]
+% \caption{GA for the clustered optimization problem}
+% \label{alg:ga_clustered}
+% \begin{algorithmic}[1]
+% \Require \algline{Clustered network $\tilde{\mathcal{G}}$, aggregated objects
+% $\mathcal{G}_{\mathrm{agg}}$,\\
+% initial clustered DoS values $w_g^0$, budget $B$,\\
+% population size $N_{\mathrm{pop}}$, maximum generations $N_{\mathrm{gen}}$}
+% \Ensure Approximate clustered solution $\tilde{\mathbf{w}}^{\star}$
+
+% \State \algline{Initialize a population
+% $\tilde{\mathcal{P}}^{(0)}
+% =
+% \{\tilde{\mathbf{w}}^{(1)},\dots,\tilde{\mathbf{w}}^{(N_{\mathrm{pop}})}\}$\\
+% with $\tilde{\mathbf{w}}^{(j)}\in\tilde{\Omega}$}
+
+% \For{$n=0,\dots,N_{\mathrm{gen}}-1$}
+%     \For{each candidate $\tilde{\mathbf{w}}^{(j)}\in\tilde{\mathcal{P}}^{(n)}$}
+%         \State \algline{Compute upgraded clustered traffic factors\\
+%         $f_g(\tilde{w}_g^{(j)})$}
+%         \State Compute clustered cyclist distances on $\tilde{\mathcal{G}}$
+%         \State \algline{Solve the clustered AON assignment to obtain\\
+%         $\tilde{\boldsymbol{\phi}}^{\star}(\tilde{\mathbf{w}}^{(j)})$}
+%         \State Evaluate
+%         $\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}}^{(j)})$
+%         \State \algline{Penalize or repair $\tilde{\mathbf{w}}^{(j)}$ if\\
+%         $\displaystyle
+%         \sum_{g\in\mathcal{G}_{\mathrm{agg}}}
+%         \Pi_g(\tilde{w}_g^{(j)})>B$}
+%     \EndFor
+%     \State Select parent solutions according to fitness
+%     \State Apply crossover and mutation
+%     \State \algline{Repair offspring if needed so that they satisfy\\
+%     $\tilde{\Omega}$ and the budget}
+%     \State Form the next population $\tilde{\mathcal{P}}^{(n+1)}$
+% \EndFor
+
+% \State \algline{\Return the feasible candidate with minimum clustered\\
+% exposure as $\tilde{\mathbf{w}}^{\star}$}
+% \end{algorithmic}
+% \end{algorithm}
+
+
+
+% \begin{algorithm}[t]
+% \caption{GW-based transfer and lifting of upgrade strategies}
+% \label{alg:gw_transfer}
+% \begin{algorithmic}[1]
+% \Require \algline{Source network $\mathcal{H}$ with optimized solution
+% $\mathbf{w}^{\star,\mathcal{H}}$,\\
+% target network $\mathcal{G}$, clustered target network $\tilde{\mathcal{G}}$,\\
+% GW plan $\mathrm{t}^{\star}$, target budget $B^{\mathcal{G}}$}
+% \Ensure \algline{Transferred arc-level strategy
+% $\mathbf{w}^{\star,\mathrm{trans},\mathcal{G}}$}
+
+% \State \algline{Compute source node upgrade scores
+% $u_i^{\mathcal{H}}$ using\\
+% Eq.~\eqref{eq:source_upgrade_intensity}}
+
+% \For{each cluster $C_r\in\tilde{\mathcal{V}}^{\mathcal{G}}$}
+%     \State \algline{Compute transferred cluster score\\
+%     $u_{C_r}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}}$
+%     using Eq.~\eqref{eq:target_transfer_score_cluster}}
+% \EndFor
+
+% \State \algline{Assign scores to clustered objects:
+% $C_r$ uses $u_{C_r}^{\mathcal{H}\rightarrow\tilde{\mathcal{G}}}$,\\
+% and $(C_r,C_s)$ uses the average of the scores of $C_r$ and $C_s$}
+
+% \State \algline{Select feasible clustered upgrades under budget
+% $B^{\mathcal{G}}$,\\
+% prioritizing objects with larger transferred scores}
+
+% \State \algline{Denote the selected transferred clustered vector by\\
+% $\tilde{\mathbf{w}}^{\star,\mathrm{trans},\tilde{\mathcal{G}}}$}
+
+% \For{each original arc $a\in\mathcal{A}^{\mathcal{G}}$}
+%     \State Find the aggregated object $g$ such that
+%     $a\in\mathcal{A}^{\mathcal{G}}(g)$
+%     \State \algline{Lift the clustered DoS to the original arc:\\
+%     $w_a^{\star,\mathrm{trans},\mathcal{G}}
+%     =
+%     \max\{
+%     w_a^{\mathcal{G}},
+%     \tilde{w}_g^{\star,\mathrm{trans},\tilde{\mathcal{G}}}
+%     \}$}
+% \EndFor
+
+% \State \algline{Evaluate the lifted strategy on $\mathcal{G}$ by recomputing\\
+% cyclist distances, AON flows, and total exposure}
+
+% \State \algline{\Return
+% $\mathbf{w}^{\star,\mathrm{trans},\mathcal{G}}
+% =
+% \left[
+% w_a^{\star,\mathrm{trans},\mathcal{G}}
+% \right]_{a\in\mathcal{A}^{\mathcal{G}}}^{\top}$}
+% \end{algorithmic}
+% \end{algorithm}
+
+\begin{algorithm}[t]
+\caption{GA for the original arc-level optimization problem}
+\label{alg:ga_original}
+\begin{algorithmic}[1]
+\Require Network $\mathcal{G}$, initial DoS vector $\mathbf{w}^{0}$, budget $B$,
+population size $N_{\mathrm{pop}}$, maximum generations $N_{\mathrm{gen}}$
+\Ensure Approximate solution $\mathbf{w}^{\star}$
+
+\State Initialize population $\mathcal{P}^{(0)}\subset\Omega$
+\For{$n=0,\dots,N_{\mathrm{gen}}-1$}
+    \For{each candidate $\mathbf{w}^{(j)}\in\mathcal{P}^{(n)}$}
+        \State Recompute traffic factors, cyclist distances, and AON flows
+        \State Evaluate the exposure objective in Eq.~\eqref{eq:upper_arc}
+        \State Penalize or repair candidates violating Eq.~\eqref{eq:budget_arc}
+    \EndFor
+    \State Select parents, apply crossover and mutation
+    \State Repair offspring if needed and form $\mathcal{P}^{(n+1)}$
+\EndFor
+\State \Return feasible candidate with minimum exposure as $\mathbf{w}^{\star}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{GA for the clustered optimization problem}
+\label{alg:ga_clustered}
+\begin{algorithmic}[1]
+\Require Clustered network $\tilde{\mathcal{G}}$, aggregated objects
+$\mathcal{G}_{\mathrm{agg}}$, budget $B$, population size $N_{\mathrm{pop}}$,
+maximum generations $N_{\mathrm{gen}}$
+\Ensure Approximate clustered solution $\tilde{\mathbf{w}}^{\star}$
+
+\State Initialize population $\tilde{\mathcal{P}}^{(0)}\subset\tilde{\Omega}$
+\For{$n=0,\dots,N_{\mathrm{gen}}-1$}
+    \For{each candidate $\tilde{\mathbf{w}}^{(j)}\in\tilde{\mathcal{P}}^{(n)}$}
+        \State Recompute clustered traffic factors, distances, and AON flows
+        \State Evaluate $\mathcal{E}^{\mathrm{clust}}(\tilde{\mathbf{w}}^{(j)})$
+        \State Penalize or repair candidates violating Eq.~\eqref{eq:cluster_bi-level_budget_conf}
+    \EndFor
+    \State Select parents, apply crossover and mutation
+    \State Repair offspring if needed and form $\tilde{\mathcal{P}}^{(n+1)}$
+\EndFor
+\State \Return feasible candidate with minimum clustered exposure as
+$\tilde{\mathbf{w}}^{\star}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{GW transfer of an upgrade strategy}
+\label{alg:gw_transfer}
+\begin{algorithmic}[1]
+\Require optimized source design $\mathbf{w}^{\star,\mathcal{H}}$, target
+$\mathcal{G}$ and its clustering $\tilde{\mathcal{G}}$, GW plan
+$\mathrm{t}^{\star}$, budget $B^{\mathcal{G}}$
+\Ensure design $\mathbf{w}^{\mathrm{trans}}$ for $\mathcal{G}$
+\State Score each source node: $u_i^{\mathcal{H}}$
+\eqref{eq:source_upgrade_intensity}
+\State Move the scores to the clusters with $\mathrm{t}^{\star}$:
+$u_{C_r}$ \eqref{eq:target_transfer_score_cluster}
+\State Score each object: $S_g$ \eqref{eq:object_priority_score}
+\For{each object $g$ and level $L\in\{5,6\}$}
+  \State $\rho_g(L)\gets(\kappa+S_g/\max S)\,
+  \Delta\tilde{\mathcal{E}}_g(L)/\Pi_g(L)$
+\EndFor
+\State Upgrade objects by decreasing $\rho_g(L)$ while the
+\Statex \hspace{\algorithmicindent}budget allows: $\tilde{\mathbf{w}}^{\mathrm{trans}}$
+\State Lift to the arcs: $w_a^{\mathrm{trans}}=\max\{w_a^0,
+\tilde{w}_g^{\mathrm{trans}}\}$, $a\in\mathcal{A}(g)$
+\State \Return $\mathbf{w}^{\mathrm{trans}}$
+\end{algorithmic}
+\end{algorithm}
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{mybibfile}
+
+\vspace{-0.5em}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/MCJ.pdf}}]{Manuel Campero Jurado}
+received the B.S. degree in Applied Mathematics in 2019 and the M.S. degree in
+Mathematics in 2021 from the Autonomous University of the State of Hidalgo,
+Mexico, and the Ph.D. degree in Automatic Control from Grenoble INP--Université
+Grenoble Alpes, France, in 2026. His interests include transport-network
+modeling, optimization, cycling safety, accessibility, and mobility systems.
+\end{IEEEbiography}
+
+\vspace{-1em}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/CCDW.pdf}}]{Carlos Canudas de Wit}
+received the B.S. degree in electronics and communications from the Monterrey
+Institute of Technology, Mexico, in 1980, and the M.S. and Ph.D. degrees in
+automatic control from the Grenoble Institute of Technology, France, in 1984 and
+1987, respectively. He is a Directeur de recherche at CNRS, Grenoble, where he
+leads the NeCS Team at GIPSA-Lab and INRIA. He has served in several editorial
+and scientific leadership roles in the control community. His research focuses
+on electric vehicles, optimal control, traffic modeling, networked systems, and
+large-scale networks.
+\end{IEEEbiography}
+
+\vspace{-1em}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/GDN.pdf}}]{Giovanni De Nunzio}
+received the B.S. and M.S. degrees in information and automation engineering
+from the University of L'Aquila, Italy, in 2007 and 2010, respectively, and the
+Ph.D. degree in automatic control from Grenoble INP, France, in 2015. He is a
+Research Engineer and Research and Innovation Project Leader with IFP Energies
+nouvelles, Lyon, France. His research focuses on transportation and mobility
+systems, driver-assistance systems, graph theory, optimization, and data science.
+\end{IEEEbiography}
+% \bibliographystyle{unsrt}
+% \bibliography{mybibfile}
+
+% \begin{IEEEbiography}
+% [{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/MCJ.pdf}}]
+% {Manuel Campero Jurado}
+% received the B.S. degree in Applied Mathematics in 2019 and the M.S. degree in
+% Mathematics in 2021 from the Autonomous University of the State of Hidalgo,
+% Mexico, and the Ph.D. degree in Automatic Control from Grenoble INP--Université
+% Grenoble Alpes, France, in 2026. His research interests include
+% transport-network modeling, optimization, and data-driven simulation for
+% mobility systems, with a focus on cycling safety, accessibility, transport
+% justice, and multimodal interactions.
+% \end{IEEEbiography}
+
+% \begin{IEEEbiography}
+% [{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/CCDW.pdf}}]
+% {Carlos Canudas de Wit}
+% received the B.S. degree in electronics and communications from the Monterrey
+% Institute of Technology, Mexico, in 1980, and the M.S. and Ph.D. degrees in
+% automatic control from the Grenoble Institute of Technology, France, in 1984 and
+% 1987, respectively. He is a Directeur de recherche at CNRS, Grenoble, where he
+% leads the NeCS Team at GIPSA-Lab and INRIA. His research focuses on electric
+% vehicles, optimal control, traffic modeling, and large-scale networks.
+% \end{IEEEbiography}
+
+% \begin{IEEEbiography}
+% [{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/GDN.pdf}}]
+% {Giovanni De Nunzio}
+% received the B.S. and M.S. degrees in information and automation engineering
+% from the University of L'Aquila, Italy, in 2007 and 2010, respectively, and the
+% Ph.D. degree in automatic control from Grenoble INP, France, in 2015. He is a
+% Research Engineer and Research and Innovation Project Leader with IFP Energies
+% nouvelles, Lyon, France. His research focuses on transportation and mobility
+% systems, driver-assistance systems, graph theory, optimization, and data science.
+% \end{IEEEbiography}
+
+
+% \bibliographystyle{unsrt}
+% \bibliography{mybibfile}
+
+
+% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/MCJ.pdf}}]{Manuel Campero Jurado}
+% received the B.S. degree in Applied Mathematics in 2019 and the M.S. degree in Mathematics in 2021 from the Autonomous University of the State of Hidalgo, Mexico, and the Ph.D. degree in Automatic Control from Grenoble INP–Université Grenoble Alpes, France, in 2026. His research interests include transport-network modeling, optimization, and data-driven simulation for mobility systems, with a particular focus on cycling safety, accessibility, transport justice, and multimodal interactions.
+% \end{IEEEbiography}
+% \vspace{0cm}
+% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/CCDW.pdf}}]{Carlos Canudas de Wit}
+% % received the B.S. degree in electronics and communications from the Monterrey Institute of Technology and Higher Education, Monterrey, Mexico, in 1980, and the M.S. and Ph.D. degrees in automatic control from the Grenoble Institute of Technology, Grenoble, France, in 1984 and 1987, respectively. He is currently a Directeur de recherche (Senior Researcher) with CNRS, Grenoble, France, where he is the Leader with the NeCS Team, a joint team of GIPSA-Lab (CNRS) and INRIA, on networked controlled systems. Dr. Canudas-de-Wit is an IFAC Fellow. He was an Associate Editor of the IEEE Transactions on Automatic Control, Automatica, and IEEE Transactions on Control Systems Technology. He is an Associate Editor of the Asian Journal of Control, and the IEEE Transactions on Control of Network Systems. He served as the President of the European Control Association from 2013 to 2015, and a member of the IEEE Board of Governors of the Control System Society from 2011 to 2014. He holds the ERC Advanced Grant Scale-FreeBack from 2016 to 2021. His research interests include Electric Vehicles, Optimal Control, Traffic Model and Large-scale Networks.
+% received his B.S. in electronics and communications from the Monterrey Institute of Technology, Mexico, in 1980, and his M.S. and Ph.D. in automatic control from the Grenoble Institute of Technology, France, in 1984 and 1987, respectively. He is a Directeur de recherche (Senior Researcher) at CNRS, Grenoble, leading the NeCS Team (GIPSA-Lab \& INRIA) on networked controlled systems. An IFAC Fellow, he has served as Associate Editor for multiple IEEE journals and was President of the European Control Association (2013–2015). He held the ERC Advanced Grant Scale-FreeBack (2016–2021). His research focuses on electric vehicles, optimal control, traffic modeling, and large-scale networks.
+% \end{IEEEbiography}
+% \vspace{-15cm}
+% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/GDN.pdf}}]{Giovanni De Nunzio}
+% received the B.S. and M.S. degrees in information and automation engineering from the University of L’Aquila, Italy, in 2007 and 2010, respectively, and the Ph.D. degree in automatic control from the Grenoble Institute of Technology (Grenoble INP), France, in 2015. He is currently a Research Engineer and an Research and Innovation Project Leader with IFP Energies nouvelles, Lyon, France. His research activities focus on modeling and control of transportation and mobility systems, advanced driver-assistance systems, graph theory, optimization, and data science.
+% \end{IEEEbiography}
+
+
+
+
+
+
+
+\end{document}
+
+

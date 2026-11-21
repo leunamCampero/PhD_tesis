@@ -50,7 +50,7 @@ N_ORIGINS = 150
 DEST_PER_ORIGIN = 10
 GRAVITY_LENGTH_M = 2500.0
 DENSITY_RADIUS_M = 300.0
-TRIPS_PER_CITY = 10_000.0         # total demand (scales flows only; exposure is reported normalised)
+TRIPS_PER_CITY = 10_000.0         # total demand (scales flows and exposure; figures report E / E^orig)
 
 # ----------------------------------------------------------------------------------------------
 # Upgrade costs (EUR per metre) - same table as the notebooks / previous papers
@@ -87,6 +87,11 @@ CC_SCHEDULE = ((0.5, 400.0), (4.0, 400.0), (64.0, 400.0), (4.0, 150.0), (64.0, 1
                (0.5, 150.0), (1e4, 400.0))
 CC_T_MAX = 8
 
+# Clustered model (CHANGE, revision 2026-11-18): "consistent" = intra routing length = mean port-to-port
+# crossing length, exposure length l_g and hop multiplicity m_g calibrated on the baseline assignments
+# (see clustered.py); "paper" = flow-weighted mean arc length for routing and exposure, m_g = 1.
+CLUSTER_MODEL = "consistent"
+
 # number of clusters of the sweep of Fig. 4 (from |V| down to 5 000, |V_Grenoble| included)
 SWEEP_POINTS = 12
 SWEEP_MIN_K = 5000
@@ -110,7 +115,7 @@ TOP_KERNEL_NODES = 100            # ITSC Fig. 6
 # paper's beta in {1/5,...,4/5} (or even 2 %) every method reaches E/E0 < 0.1 (notebooks: -95 % at 40 %).
 # beta in {0.1, 0.25, 0.5, 1} % spans E/E0 ~ 0.8 -> 0.2, the range shown in the paper's Fig. 6.
 BUDGET_FRACTIONS = (0.001, 0.0025, 0.005, 0.01)
-BUDGET_FIGURE = 0.005             # beta of the maps (Fig. 8)
+BUDGET_FIGURE = 0.01              # beta of the maps (Fig. 8): largest budget, most visible upgrades
 GA_POP = 20
 GA_GENERATIONS = 60
 GA_ELITE = 2
@@ -120,4 +125,5 @@ GA_MUTATION = 0.02                # per-gene probability (Gaussian step on the p
 GA_MUTATION_SIGMA = 0.01          # keys are ranks in [0, 1]: 0.01 = ~1 % of the candidates
 GA_INIT_SIGMA = (0.002, 0.05)     # noise of the initial copies of the greedy individual
 TRANSFER_EPS = 1e-12
+TRANSFER_FLOOR = 0.1              # kappa of the exposure-weighted transfer (CHANGE, revision 2026-11-18)
 TRANSFER_NEIGHBOURS = 5           # clusters outside the GW subset get the IDW score of their 5 nearest

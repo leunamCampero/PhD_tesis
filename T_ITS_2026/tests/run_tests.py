@@ -101,6 +101,13 @@ def main():
     gw = cp.gw_between(mh, xh, *cp.clustered_measure(cn), 150)
     lev, dos, spent, _ = tr.transfer(H, res["best_levels"], gw, cn, 0.0025 * lyon.B_max)
     check("transfer (Problem 3) within budget", lyon.upgrade_cost(dos) <= 0.0025 * lyon.B_max * (1 + 1e-9))
+    # GW-transfer initialisation (step 8): the seed individual decodes to the given design
+    seed = prob.genes_from_levels(res["best_levels"], np.random.default_rng(0))
+    lv_seed, _ = prob.decode(seed)
+    check("genes_from_levels keeps every upgrade of a feasible design",
+          np.all(lv_seed >= res["best_levels"]) and H.upgrade_cost(lv_seed) <= B * (1 + 1e-9))
+    res_b = ga.run_ga(prob, pop=6, generations=1, base=seed)
+    check("GW-seeded GA not worse than its seed", res_b["best_fitness"] <= H.evaluate(lv_seed).exposure + 1e-6)
 
 
 if __name__ == "__main__":

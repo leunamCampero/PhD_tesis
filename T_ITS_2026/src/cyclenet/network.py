@@ -4,7 +4,7 @@ Original (arc-level) cycling network: Section II of the paper.
     traffic factor     f_a = psi exp(AADT/1000) (DoS < 5), psi 2.03 (DoS 5), psi (DoS 6)    Eq. (2)
     cyclist distance   b_a = d_a s_a f_a^rho  (+ eta * angle, eta = 0: no angles in the graphs) Eq. (1)
     flows (AON)        phi_a = sum_uv q_uv 1[a in p_uv]                                     Eq. (4)
-    exposure           E_a = phi_a f_a d_a,   E^orig = sum_a E_a  (|A| normalisation: scale only)
+    exposure           E_a = phi_a f_a d_a >= 0 (not normalised),   E^orig = sum_a E_a           Eqs. (6)-(8)
 
 The graph is undirected (w, d, phi symmetric, as assumed in the paper's Theorem 1).  One all-or-
 nothing assignment = one multi-source Dijkstra from the distinct origins + a vectorised walk of the

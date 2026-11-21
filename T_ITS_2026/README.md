@@ -5,6 +5,8 @@ Code and data implementing the methodology of
 > M. Campero Jurado, C. Canudas-de-Wit, G. De Nunzio, *Mathematical Comparison and Optimization of Urban
 > Cycling Networks via Safety-Aware Clustering* (`paper/main.tex`, `paper/T_ITS_2026.pdf`).
 
+What the framework brings (time, transferability) and what it does not: [ADVANTAGES.md](ADVANTAGES.md).
+
 Grenoble (6 773 nodes, reference network H), Lyon (11 857) and Strasbourg (11 417):
 
 1. **Clustering** of Lyon and Strasbourg to |V_Grenoble| nodes with the **CC-Algorithm** (proposed) and with
@@ -15,8 +17,76 @@ Grenoble (6 773 nodes, reference network H), Lyon (11 857) and Strasbourg (11 41
 4. **Transfer** of the optimised Grenoble strategy through the GW plan (Problem 3).
 
 The conference version (clustering + comparison only) is in `../ITSC_2026` with the same library.
+
+### Revision after the supervisor's feedback (2026-11-18)
+
+The revised paper (`Feedback/…/main.tex`, new title *Exposure-Aware Graph Coarsening for Cycling Network
+Optimization and Cross-City Strategy Transfer*) defines the exposure as a **sum**, without the 1/|A| and
+1/(|Ã|+k) factors: E^orig = Σ_a φ_a f_a(w_a) d_a, E^clust = E^inter + E^intra, E_a ≥ 0 (not in [0, 1]).
+The code already used these sums (change 6 below), so re-running steps 1–3 gives **identical** clusterings
+and numbers (checked: `03_sweep.csv` and the four label files are bit-identical). What changed:
+
+* **Fig. 2** (`02_toy_example.py`, `paper_toy`): the paper's 5-node toy network (same DoS, lengths, flows
+  83/67/0/122/26 and layout) with flows and exposures computed by the model. The printed values (E_a2 = 731,
+  Φ^clust = 298 for every k) were not produced by Eqs. (6)–(22). Partitions = CC-Algorithm output (k = 4, 3 as
+  in the paper; k = 2: {v1, v2, v4}, {v3, v5}, ε_max relaxed to 1). Values in `results/02_toy_paper.csv`.
+  paper_v3 shows (a) G, (b) k = 4, (c) k = 3 in one row at 0.325\textwidth; each panel is drawn at its printed
+  size, so the fonts are in printed pt. The k = 2 panel (`fig02_toy_G_2`) is still generated but not shown.
+* **Fig. 4**: bars and lines are E^clust/E^orig and Φ^clust/Φ^orig; the absolute E^orig, Φ^orig are in the
+  panel titles (exposure is not normalised, ~10^9–10^10 with 10 000 trips).
+* **Fig. 6**: only the paper's methods (GA, GA-Cluster, Transfer, each with CC and k-means); Transfer+ stays
+  in `results/07_summary.csv`.
+* **`paper_v2/`**: the feedback LaTeX with the regenerated figures (`paper_v2/Images/v2/`), the case-study
+  text rewritten with the numbers below, the CC-Algorithm text / Algorithm 1 matching the implementation, and
+  β ∈ {0.1, 0.25, 0.5, 1} %.
 The numbers are not the printed ones (the notebooks' inputs were incomplete, see *Changes*); the proposed
 algorithm is better than k-means in every comparison (see *Results*).
+
+### Second revision: exposure/flow-consistent clustered model (2026-11-18, `paper_v3/`)
+
+* **Port routing length**: d̃^intra = mean shortest-path distance between the cluster's port nodes (nodes with an inter arc).
+* **Exposure length / hop multiplicity** (calibrated once on the baseline AON): ℓ_g = Σ_{a∈g} φ_a d_a / φ̃⁰_g,
+  m_g = Σ_{a∈g} φ_a / φ̃⁰_g; E^clust uses ℓ_g, Φ^clust = Σ m_g φ̃_g. For DoS-homogeneous objects E^clust(w̃⁰)
+  = E^orig(w⁰) up to rerouting (Theorem 3 in paper_v3). `config.CLUSTER_MODEL = "paper"` restores the old model.
+* **CC stopping rule** uses the initial tolerances τ^(0); otherwise the most accurate clustering of the schedule is kept.
+* **Exposure-weighted transfer** (`transfer.py`, mode `"exposure"`): maximise Σ(κ + S_g/max S) ΔẼ_g(w̃_g),
+  ΔẼ_g(L) = φ̃⁰_g ℓ_g (f(w⁰_g) − f(L)), κ = `TRANSFER_FLOOR` = 0.1; greedy over L ∈ {5, 6}. Modes `"gw"` (old
+  Problem 3) and `"none"` (target-only greedy) are kept as ablations in `06_transfer.csv`.
+* **`paper_v3/`**: methodology text (Eqs., Theorem 3 + proof, Problem 3, Algorithms 1 and 4) and all case-study
+  numbers updated; `paper_v2/` is kept as the previous version.
+
+### Third round (2026-11-19): ranking fidelity and GW warm start (`paper_v3/`)
+
+Nothing of steps 1-7 was changed or re-run; three steps were added (`run_all.py` steps 8, 9, 10).
+* **Text**: Remark "Approximations of the clustered model" after Theorem 3 (product of averages, minimum DoS vs
+  averaged length/slope, one crossing cost per cluster; all aggregation weights fixed during optimisation),
+  Strengths/Limitations and Conclusion updated.
+* **Step 9 `09_ranking_fidelity.py` (Fig. 9 of paper_v3, `fig10_ranking_fidelity`)**: 40 designs per budget
+  evaluated on the clustered model and lifted on the original network. Kendall τ within budget CC 0.95 / 0.98
+  (Lyon / Strasbourg) vs k-means 0.80 / 0.85; pairs ordered correctly 97 / 99 % vs 90 / 92 %; MAE 0.007 / 0.002
+  vs 0.066 / 0.048.
+* **Step 8 `08_gw_seeded_ga.py` (Fig. 10 of paper_v3, `fig11_gw_seeded_ga`)**: GA of Problem 1 initialised with
+  the GW-transferred design (`ga.UpgradeProblem.genes_from_levels`, `run_ga(base=...)`). Starts at 0.69 vs 0.985
+  (Lyon 0.1 %), reaches the final value of the random-population GA at generation 0 (9-14 s vs 9-14 min,
+  43-79 x faster); improves the transferred design only slightly and ends above the greedy-seeded GA
+  (0.684 vs 0.593 Lyon 0.1 %, at most 0.025 elsewhere).
+
+* **Figure fonts (2026-11-19)**: all figures are drawn so that, at the width they are included in paper_v3,
+  labels and titles print at 8 pt, ticks and legends at 7 pt and annotations at 6 pt
+  (`plotting.print_scale(canvas_width, print_width)`, `plotting.fs(pt)`); Figs. 5, 7, 8 use one shared legend,
+  Fig. 2 is one row of three panels (G, k = 4, k = 3) at 0.325\linewidth, drawn at printed size.
+* **Maps (2026-11-19)**: Fig. 5 shows the original DoS, then the network in grey with the arcs of mixed-DoS
+  clustered objects in magenta (k-means 164 / 203 km, CC none). Fig. 8 uses β = 1 % (`BUDGET_FIGURE`; the
+  largest budget, 10.8 km upgraded in Strasbourg) and draws upgrades thick, outlined, in their new DoS colour on a
+  grey network (`plotting.highlight_map`, `cluster_highlight_map`); maps are cropped to the city.
+* **One file per panel (2026-11-19)**: Figs. 5–8 are saved panel by panel (`fig05_<city>_{original,kmeans,cc}`,
+  `fig06_<city>`, `fig07_<city>_{exposure,runtime}`, `fig08_<city>_{a..h}`) plus one `<fig>_legend` file, each at
+  its exact printed size. paper_v3 assembles them with `\subfloat`, so the panel captions are LaTeX text and
+  the panels of a row line up. Fig. 8 (a), (e) have a zoom inset (400 × 400 m: 137 nodes vs 74 clusters).
+  The old combined files (`fig05_clustering_maps`, `fig06_exposure_bars`, `fig07_convergence`,
+  `fig08_<city>_strategies`) are no longer produced.
+* **Advantages and limitations** of the framework, why the original and clustered maps look alike, and why
+  mixed-DoS arcs must be avoided: see [ADVANTAGES.md](ADVANTAGES.md).
 
 ## Quick start
 
@@ -26,14 +96,17 @@ From the activated environment, run everything with **`python run_all.py`** (`--
 conda activate cycling-ecc              # environment.yml
 
 python 01_prepare_networks.py           # CSV networks, demand, today's exposure, Fig. 1            ~30 s
-python 02_toy_example.py                # toy example (Fig. 2)                                      ~5 s
+python 02_toy_example.py                # toy examples (Fig. 2, ITSC Figs. 2-3)                     ~10 s
 python 03_clustering.py                 # k-means vs CC, 13 values of k per city (Figs. 4-5)        ~10 min
 python 04_compare_networks.py           # GW / kernel distances to Grenoble                         ~20 min
 python 05_optimisation.py               # 28 GA runs (Grenoble + 2 cities x 3 methods x 4 budgets)   ~35 min (7 cores)
 python 05_optimisation.py --random-init # paper-like GA from a random population (Fig. 7)           ~25 min
 python 06_transfer.py                   # GW transfer of the Grenoble strategy (Problem 3)          ~30 s
 python 07_figures.py                    # all figures + results/07_summary.csv                      ~2 min
-python tests/run_tests.py               # 21 unit tests                                             ~3 min
+python 08_gw_seeded_ga.py               # GA initialised with the GW transfer (Fig. 11)              ~30 min (7 cores)
+python 09_ranking_fidelity.py           # clustered-model ranking fidelity, CC vs k-means (Fig. 10)  ~2 min
+python 10_extra_figures.py              # Figs. 10-11                                                ~15 s
+python tests/run_tests.py               # 23 unit tests                                             ~3 min
 ```
 
 On Windows run them from an activated conda shell (scipy's ARPACK / MKL crash otherwise).
@@ -59,6 +132,9 @@ T_ITS_2026/
 ├── figures/                    PNG + PDF
 ├── tests/run_tests.py
 ├── paper/                      LaTeX sources, images and PDF (moved here, unchanged)
+├── paper_v2/                   revised LaTeX (feedback text + regenerated figures and numbers), main.pdf
+├── paper_v3/                   second revision: consistent clustered model + exposure-weighted transfer, main.pdf
+├── Feedback/                   supervisor's revised LaTeX and PDF
 └── _archive_old_files/         the four notebooks that were in the folder (moved, not modified)
 ```
 
@@ -100,56 +176,59 @@ not in the folder; they were copied from `CODE/2024/2024/Third_project_2024/` to
 
 ## Results
 
+(Second revision, `CLUSTER_MODEL = "consistent"`, exposure-weighted transfer; `paper_v3/`.)
+
 **Clustering (k = 6 773; Figs. 4-5)**
 
 | | Lyon k-means | Lyon CC | Strasbourg k-means | Strasbourg CC |
 |---|---|---|---|---|
-| E^clust vs E^orig | −15.5 % | **−1.5 %** | +14.4 % | **−3.0 %** |
-| Φ^clust vs Φ^orig | −1.9 % | +0.6 % | +5.7 % | +4.0 % |
+| E^clust vs E^orig | −4.9 % | **+0.2 %** | +23.8 % | **−0.04 %** |
+| Φ^clust vs Φ^orig | −0.5 % | +0.8 % | +4.2 % | +2.0 % |
 | arcs in mixed-DoS objects | 14.3 % | **0 %** | 20.1 % | **0 %** |
 | disconnected clusters | 1 070 | **0** | 874 | **0** |
 
-Sweep k = |V| … 5 000: mean |ΔE| 0.6 % / 1.0 % with CC vs 7.5 % / 18.4 % with k-means (max 16 % / 68 %).
+Sweep k = |V| … 5 000: mean |ΔE| **0.2 % / 0.5 %** with CC vs 4.1 % / 23.7 % with k-means (max +15.8 % / +77.0 %);
+mean |ΔΦ| 0.9 % / 1.0 % (max 2.0 %) vs 1.6 % / 3.4 % (max 6.9 %). CC never exceeds 1 % in Lyon; Strasbourg
+first at k = 5 583 (+1.1 %).
 
-**Comparison with Grenoble (Fig. 9)** — GW at M = 200 / 400 / 800:
-CC: Lyon 0.285 / 0.301 / 0.289, **Strasbourg 0.246 / 0.224 / 0.221** → Strasbourg closer (paper's conclusion,
-Baromètre Vélo); kernel distance 0.558 vs **0.451**, same ranking.
-k-means: Lyon 0.229 / 0.203 / 0.197, Strasbourg 0.265 / 0.229 / 0.228 → the ranking **flips**.
+**Comparison with Grenoble (Fig. 9)**: GW at M = 200 / 400 / 800:
+CC: Lyon 0.285 / 0.297 / 0.285, **Strasbourg 0.248 / 0.224 / 0.221** → Strasbourg closer (Baromètre Vélo).
+k-means: Lyon 0.264 / 0.219 / 0.215, Strasbourg 0.260 / 0.220 / 0.224 → cities indistinguishable, ranking flips at M = 400.
 
-**Optimisation and transfer (normalised exposure E/E0 on the original network, Fig. 6, `results/07_summary.csv`)**
+**Optimisation and transfer (E/E0 on the original network, Fig. 6, `results/07_summary.csv`)**
 
 | β | 0.1 % | 0.25 % | 0.5 % | 1 % |
 |---|---|---|---|---|
 | Lyon GA (original network) | 0.593 | 0.410 | 0.275 | 0.152 |
-| Lyon GA-Cluster (CC, lifted) | 0.604 | 0.434 | 0.299 | 0.186 |
-| Lyon GA-Cluster (k-means, lifted) | 0.883 | 0.743 | 0.648 | 0.519 |
-| Lyon Transfer (CC) / (k-means) | 0.985 / 0.990 | 0.958 / 0.978 | 0.873 / 0.951 | 0.737 / 0.900 |
-| Lyon Transfer+ | 0.693 | 0.476 | 0.283 | 0.198 |
+| Lyon GA-Cluster (CC, lifted) | 0.596 | 0.411 | 0.280 | 0.161 |
+| Lyon GA-Cluster (k-means, lifted) | 0.784 | 0.627 | 0.525 | 0.406 |
+| Lyon Transfer (CC) | **0.691** | **0.438** | **0.296** | **0.159** |
+| Lyon Transfer (k-means) | 0.894 | 0.784 | 0.544 | 0.405 |
+| Lyon Transfer (GW only, old Problem 3) | 0.980 | 0.954 | 0.869 | 0.735 |
+| Lyon Greedy (no transfer, ablation) | 0.608 | 0.417 | 0.284 | 0.158 |
 | Strasbourg GA | 0.827 | 0.659 | 0.451 | 0.270 |
-| Strasbourg GA-Cluster (CC) | 0.828 | 0.658 | 0.471 | 0.280 |
-| Strasbourg GA-Cluster (k-means) | 0.947 | 0.781 | 0.656 | 0.494 |
-| Strasbourg Transfer (CC) / (k-means) | 0.955 / 0.997 | 0.949 / 0.956 | 0.917 / 0.942 | 0.887 / 0.916 |
-| Strasbourg Transfer+ | 0.854 | 0.765 | 0.665 | 0.524 |
+| Strasbourg GA-Cluster (CC) | 0.827 | 0.654 | 0.450 | 0.272 |
+| Strasbourg GA-Cluster (k-means) | 0.915 | 0.784 | 0.612 | 0.465 |
+| Strasbourg Transfer (CC) | **0.846** | **0.678** | **0.465** | **0.279** |
+| Strasbourg Transfer (k-means) | 0.890 | 0.778 | 0.650 | 0.472 |
+| Strasbourg Transfer (GW only) | 0.961 | 0.946 | 0.931 | 0.886 |
+| Strasbourg Greedy (no transfer) | 0.832 | 0.659 | 0.454 | 0.272 |
 | Grenoble GA (source of the transfer) | 0.714 | 0.569 | 0.401 | 0.204 |
 
-* **GA-Cluster on the CC network ≈ GA on the original network** (within 0.00–0.03) in **about half the
-  time** (5–7 vs 10–14 min per run; 1.7 × faster per generation, Fig. 7). On the k-means network the lifted
-  designs are 0.12–0.37 worse, and the k-means model is misleading: it predicts 0.70 where the real value is
-  0.88 (Lyon, 0.1 %).
-* **Paper-like GA (random population, Fig. 7)**: after 60 generations GA-Cluster is better than or equal to
-  the original GA in 7 of 8 cases (equal within 0.002 for Strasbourg 0.1 % and 1 %; e.g. Strasbourg 0.5 %: 0.805 vs
-  0.883), worse only for Lyon 1 % (0.707 vs 0.687),
-  in 0.4–0.6 × the time.
-* **Transfer**: CC target better than k-means target at every budget in both cities. The pure GW transfer
-  (Problem 3) recovers only 4–31 % of the GA's exposure reduction: it ignores where the target's cyclists ride.
-  Transfer+ recovers 75–99 % in Lyon (0.198 vs 0.152 at 1 %) and 61–84 % in Strasbourg.
-* Not reproduced: the paper's claim that the transfer works better for the GW-closer city (Strasbourg).
-  In relative terms it works better for Lyon here.
+* **GA-Cluster (CC) ≈ GA** within 0.009 in 0.4–0.6 × the time; the clustered model predicts the lifted design's
+  real exposure within 0.012. k-means: 0.09–0.25 worse, its model predicts 0.250 for a design that is really 0.406.
+* **Transfer (CC)** recovers 76–99 % of the GA's exposure reduction in < 1 s; Transfer (k-means) 26–72 %;
+  GW-only 5–31 %. Gap to GA at β = 0.1 %: Strasbourg 0.018 vs Lyon 0.098 (consistent with GW ranking).
+* Honest ablation: the target-only greedy (no source scores) is as good or slightly better; the transfer's quality
+  comes from the target exposure term ΔẼ_g, whose accuracy requires CC's DoS-homogeneous objects.
+* **Random-init GA (Fig. 7)**: GA-Cluster ≤ GA (or within 0.012) in 6 of 8 cases; worse for Lyon 0.25 % (0.899 vs
+  0.870) and 1 % (0.769 vs 0.687); 0.40–0.63 × the time.
 
 ## Caveats
 
 * Synthetic demand and no slopes (no OD survey / DEM for Lyon and Strasbourg).
 * The greedy design is nearly optimal in this model (AON routing reacts weakly to upgrades: f^0.04), so the
   GA refines it by < 1 %; the GA-vs-GA-Cluster comparison mostly measures the fidelity of the clustered model.
-* CC misses τ_E = 1 % for Strasbourg at k = 6 773 (−3.0 %); its flow error there is +4.0 %.
-* GW uses the 200–800 most exposed nodes; the GW ranking is consistent for the three M.
+* ℓ_g and m_g are calibrated once on the baseline assignment (one AON on the original network); accuracy may
+  drop for designs that strongly change routes.
+* GW uses the 200–800 most exposed nodes; the CC ranking is consistent for the three M.

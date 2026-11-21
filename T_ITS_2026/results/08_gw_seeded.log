@@ -1,0 +1,36 @@
+[   240.7 s] Strasbourg beta 0.0010 GW-seeded GA done
+[   533.8 s] Strasbourg beta 0.0025 GW-seeded GA done
+[   780.9 s] Lyon       beta 0.0010 GW-seeded GA done
+[   790.5 s] Strasbourg beta 0.0050 GW-seeded GA done
+[   858.8 s] Lyon       beta 0.0050 GW-seeded GA done
+[   858.9 s] Lyon       beta 0.0100 GW-seeded GA done
+[   877.5 s] Lyon       beta 0.0025 GW-seeded GA done
+[  1026.3 s] Strasbourg beta 0.0100 GW-seeded GA done
+[  1028.7 s] 
+      city   beta             init  E_gen0  E_final  best_of_three  gen_to_target  time_to_target  seconds
+      Lyon 0.0010      Random init  0.9853   0.9407         0.5928            NaN             NaN 843.1664
+      Lyon 0.0010      Greedy init  0.6076   0.5928         0.5928           27.0        371.9840 809.9029
+      Lyon 0.0010 GW-transfer init  0.6909   0.6837         0.5928            NaN             NaN 777.4825
+      Lyon 0.0025      Random init  0.9676   0.8699         0.4103            NaN             NaN 836.5483
+      Lyon 0.0025      Greedy init  0.4163   0.4103         0.4103           48.0        680.8377 847.1120
+      Lyon 0.0025 GW-transfer init  0.4378   0.4354         0.4103            NaN             NaN 874.0888
+      Lyon 0.0050      Random init  0.9482   0.8387         0.2746            NaN             NaN 837.6255
+      Lyon 0.0050      Greedy init  0.2790   0.2746         0.2746           12.0        174.3967 848.8729
+      Lyon 0.0050 GW-transfer init  0.2966   0.2949         0.2746            NaN             NaN 855.3557
+      Lyon 0.0100      Random init  0.9256   0.6868         0.1523            NaN             NaN 857.2784
+      Lyon 0.0100      Greedy init  0.1525   0.1523         0.1523            0.0         14.7914 846.6615
+      Lyon 0.0100 GW-transfer init  0.1596   0.1596         0.1523            NaN             NaN 855.4099
+Strasbourg 0.0010      Random init  0.9907   0.9659         0.8274            NaN             NaN 783.0256
+Strasbourg 0.0010      Greedy init  0.8320   0.8274         0.8274           25.0        244.8772 564.1077
+Strasbourg 0.0010 GW-transfer init  0.8456   0.8456         0.8274            NaN             NaN 237.2891
+Strasbourg 0.0025      Random init  0.9783   0.9284         0.6593            NaN             NaN 782.9370
+Strasbourg 0.0025      Greedy init  0.6593   0.6593         0.6593            0.0         13.7275 701.6389
+Strasbourg 0.0025 GW-transfer init  0.6776   0.6776         0.6593            NaN             NaN 530.3680
+Strasbourg 0.0050      Random init  0.9686   0.8826         0.4510            NaN             NaN 783.5217
+Strasbourg 0.0050      Greedy init  0.4549   0.4510         0.4510           15.0        199.4047 788.6058
+Strasbourg 0.0050 GW-transfer init  0.4651   0.4651         0.4510            NaN             NaN 786.9047
+Strasbourg 0.0100      Random init  0.9469   0.7569         0.2703            NaN             NaN 690.3835
+Strasbourg 0.0100      Greedy init  0.2711   0.2703         0.2703            0.0         14.5837 799.1963
+Strasbourg 0.0100 GW-transfer init  0.2792   0.2792         0.2703            NaN             NaN 783.6530
+[  1028.7 s] done
+STEP8 EXIT 0
