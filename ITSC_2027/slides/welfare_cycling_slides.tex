@@ -1,0 +1,332 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{textcomp}
+\graphicspath{{../figures/}}
+\newcommand{\euro}{\texteuro}
+\newcommand{\MEUR}{\,M\euro}
+\input{values.tex}
+
+% ---- clean style --------------------------------------------------------------------------------
+\definecolor{navy}{HTML}{1D3557}\definecolor{teal}{HTML}{2A9D8F}\definecolor{soft}{HTML}{5F6B73}
+\definecolor{ours}{HTML}{0072B2}\definecolor{warm}{HTML}{D55E00}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=navy}\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=navy}\setbeamercolor{structure}{fg=teal}
+\setbeamertemplate{itemize items}{\color{teal}$\blacktriangleright$}
+\setbeamertemplate{footline}{\hfill{\color{soft}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2mm}}
+\tikzset{box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=#1}, box/.default=white}
+\newcommand{\take}[1]{\begin{center}\colorbox{teal!12}{\parbox{0.92\linewidth}{\centering\small #1}}\end{center}}
+
+\title{From bike-share predictions to social welfare}
+\subtitle{A cost--benefit model for planning low-stress cycling networks (Grenoble)}
+\author{Manuel Campero Jurado \and Antonio Sciarreta \and Vinith Kumar Lakshmanan \and Alexandre Lanvin}
+\institute{IFP Energies nouvelles}
+\date{}
+
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+% ================================================================================================
+\begin{frame}{The question}
+\begin{itemize}
+\item Our previous work answers: \emph{with a budget $B$, which streets should Grenoble upgrade, and how much
+  will cycling grow?} \;$\Rightarrow$\; bike share $P(B)$.
+\item A city council asks a different question: \textbf{is it worth the money, how much should we spend,
+  and how fast?}
+\item Answering it needs \textbf{euros}, not percentage points: user benefits, health, safety, CO$_2$,
+  pollution, costs.
+\end{itemize}
+\vspace{2mm}
+\take{This work: a \textbf{welfare (cost--benefit) layer} on top of the bike-share model, built with the
+official French appraisal rules, and an \textbf{optimal yearly investment plan}.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Starting point: the bike-share model (previous work)}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\small
+\begin{enumerate}
+\item Every street graded by \textbf{Level of Traffic Stress} (LTS 1 = comfortable for everybody,
+  4 = only for confident cyclists; 5 = car road, no facility).
+\item \textbf{MLCC plan}: with budget $B$, first connect the low-stress islands, then grow them
+  (200--750\,\euro/m to reach LTS 1).
+\item Logistic model of network size + low-stress connectivity, 11 French cities 2017--2022
+  \;$\Rightarrow$\; \textbf{all-trip bike share $P(B)$}.
+\end{enumerate}
+\vspace{1mm}
+Grenoble: $\Pzero$\,\% today $\rightarrow$ $\PFull$\,\% with the complete low-stress network
+($\BSat$\MEUR, $\KmFull$\,km of streets).
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\linewidth]{slide_share}\\
+{\scriptsize\color{soft} Several versions (A, B, attribution $\alpha$, lane-length model) bracket how
+much of the growth the network causes.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{How others value bicycle networks (the 5 papers)}
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{2.2cm}L{3.2cm}L{3.3cm}L{4.4cm}@{}}
+\toprule
+Paper & Demand & Welfare measure & Optimisation / main finding\\
+\midrule
+Paulsen \& Rich 2023 (TR-B) & fixed demand, route choice on the network & travel-time savings (rule of a half) mapped back to links & integer programs over 50 years; Copenhagen cycle superhighways\\
+Paulsen \& Rich 2024 (TR-B) & + induced demand: logit mode choice with pivoting & consumer surplus + health per km $-$ construction, maintenance & sequence of binary programs; BCR $>10$; demand effects +15\,\% NPV\\
+Fosgerau et al. 2023 (PNAS) & route choice estimated on 218\,000 GPS trips (perturbed utility) & generalised cost by infrastructure type, health, accidents & network caused +60\,\% trips; \textbf{0.4\MEUR\ per km per year}\\
+Rich et al. (CBA) & demand model with e-bikes vs conventional bikes & rule of a half + external health and safety (Danish unit prices) & IRR 6--23\,\%; e-bikes lower health, higher accident costs\\
+Steinacker et al. 2025 (Sci.\ Rep.) & as Paulsen \& Rich & welfare (NPV) & direct optimisation only slightly better than a percolation heuristic, and less robust to input uncertainty\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\take{All need a \textbf{route-choice / OD model calibrated on GPS data} and Danish unit prices.
+Most French cities have neither.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{What is different in this work}
+\small
+\begin{tabular}{@{}L{2.4cm}L{4.6cm}L{6.4cm}@{}}
+\toprule
+& Copenhagen papers & This work\\
+\midrule
+Demand & route choice + mode choice on OD pairs (GPS) & \textbf{network structure} (LTS connectivity) $\rightarrow$ city bike share, 11 French cities\\
+User benefit & travel time saved (rule of a half) & \textbf{log-sum of the share model} (exact); improvement in ``minutes of comfort''\\
+Health & km cycled $\times$ unit price & \textbf{WHO HEAT}, minus the \textbf{walking replaced} (half of new cyclists in Grenoble)\\
+Safety & unit accident cost per km & \textbf{local crash records} (BAAC) + safety in numbers\\
+Values & Danish catalogue & \textbf{French official values} (DGITM 2019), COFP, 4.5\,\%\\
+Decision & which link, when (MIP) & \textbf{how much and how fast} (dynamic programming over the MLCC order)\\
+Uncertainty & health unit price & parameters \textbf{and the demand model itself} (attribution $\alpha$, lane-length model)\\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\take{Data that every French city has (OSM, EMC$^2$ survey, BAAC, official values) $\Rightarrow$ transferable.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{The model in one picture}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=4mm and 6mm, >={Stealth[length=1.8mm]}]
+\node[box=blue!6] (net) {OSM network\\LTS 1--5};
+\node[box=blue!6, right=of net] (mlcc) {MLCC plan\\budget $B$};
+\node[box=blue!6, right=of mlcc] (share) {bike share\\$P(B)$};
+\node[box=green!8, right=of share] (inv) {logit inversion\\$V=\mathrm{logit}(P/\bar P)$};
+\node[box=green!8, right=of inv] (cs) {user surplus\\log-sum};
+\node[box=green!8, below=of inv] (trips) {new trips\\from which mode?};
+\node[box=orange!10, right=of trips] (ext) {health, safety,\\CO$_2$, air, noise};
+\node[box=gray!10, right=of cs] (npv) {NPV\\BCR};
+\node[box=gray!10, below=of npv, yshift=-12mm] (dp) {optimal\\yearly plan};
+\node[box=white, below=of mlcc, yshift=-8mm] (cost) {costs \euro/m,\\maintenance};
+\draw[->] (net)--(mlcc); \draw[->] (mlcc)--(share); \draw[->] (share)--(inv); \draw[->] (inv)--(cs);
+\draw[->] (share)|-(trips); \draw[->] (trips)--(ext); \draw[->] (cs)--(npv); \draw[->] (ext)-|(npv);
+\draw[->] (mlcc)--(cost); \draw[->] (cost)|-(dp); \draw[->] (npv)--(dp);
+\node[draw=blue!50, dashed, rounded corners, fit=(net)(share), inner sep=2mm, label={[font=\scriptsize,text=blue!60]above:previous work}] {};
+\end{tikzpicture}
+\vspace{3mm}
+\take{Blue: previous work. Green, orange, grey: this work.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Data: sources and what each one gives}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{3.4cm}L{5.6cm}L{4.6cm}@{}}
+\toprule
+Source & What we take & Folder (\texttt{data/})\\
+\midrule
+\textbf{EMC$^2$ Grenoble 2019--20} (Cerema, SMMAG) & $\TripsPerDay$\,k trips/day, mode shares, bike trip $\BikeTripKm$\,km / $\BikeTripMin$\,min, trips by age & \texttt{EMC2/} (Cerema atlas + 120 survey tables)\\
+\textbf{Backup repository} (previous work) & bike share $P(B)$ of 7 demand models, MLCC order, backcasting plans & \texttt{Backup\_model/}\\
+\textbf{BAAC} 2019--2024 (ONISR, data.gouv.fr) & every injury crash in Grenoble: $\AccidentsPerYear$/yr; cyclists: $\CycKilled$ killed, $\CycHosp$ hosp., $\CycLight$ light per year & \texttt{Road\_safety\_and\_car\_accidents/}\\
+\textbf{Eurostat}, \textbf{INSEE} census 2022 & mortality 20--64: $\Mortality$ per $10^5$; HICP (2015\,$\rightarrow$\,2023: $\times\HicpFactor$); Grenoble population & \texttt{INSEE/}, \texttt{French\_economic\_values/}\\
+\textbf{French appraisal guidance} (DGITM 2019) & value of time, VSL, carbon, air, noise, 4.5\,\%, COFP, PFRFP & \texttt{French\_economic\_values/} (37 fiches)\\
+\textbf{WHO HEAT} (2024 update) & relative risks of cycling / walking, 20--64, 5-year build-up & \texttt{Monetary\_health\_benefits/}\\
+\textbf{Réseau vélo et marche} (2023) & 590\,\euro/m track, 415 greenway, 85--250 lane & \texttt{French\_cycling\_construction\_costs/}\\
+\textbf{ADEME} Base Empreinte & car: 214\,gCO$_2$e/km (combustion + upstream) & \texttt{Other\_dataset/}\\
+\textbf{AURG} EMC$^2$ fiches & territorial summaries (context) & \texttt{Additional\_mobility\_reports/}\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Data at a glance}
+\includegraphics[width=\linewidth]{fig01_inputs}
+\begin{itemize}\small
+\item (a) Logit diversion: a new bike trip replaces walking in $\DivWalk$\,\% of cases, car driving in $\DivCar$\,\%.
+\item (b) Police records: few cyclist casualties per year (under-reporting is a sensitivity case).
+\item (c) Carbon value rises while car emissions fall with electrification.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Step 1 --- read the share model as a choice model}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\small
+A share $\bar P$ of trips \emph{can} be cycled; for them the bike is chosen with a logit probability:
+\[
+P(B)=\bar P\,\sigma\bigl(V(B)\bigr)\;\Longrightarrow\; V(B)=\ln\frac{P(B)}{\bar P-P(B)}.
+\]
+\begin{itemize}
+\item The network raises the \textbf{utility} $V$ of cycling.
+\item Divided by the value of a minute of cycling $\beta_t$ (from the bike-time elasticity $-1.11$):
+  \textbf{minutes per trip}.
+\item Complete network $\approx$ \textbf{$\DVMinFull$\,min} on a $\BikeTripMin$-min trip: comfort
+  and safety, not speed.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{slide_minutes}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Step 2 --- user surplus: the log-sum}
+\small
+\[
+\Delta CS=\frac{\mathrm{VoT}}{\beta_t}\,\bar P\,T\left[\ln\Bigl(1-\frac{P_0}{\bar P}\Bigr)-\ln\Bigl(1-\frac{P}{\bar P}\Bigr)\right]
+\]
+\begin{itemize}
+\item Exact consumer surplus of a logit (Small \& Rosen 1981); the \textbf{rule of a half} used in the
+  Copenhagen papers is its first-order approximation ($\CSroh$ vs $\CSexact$\MEUR/yr).
+\item Counts \textbf{existing cyclists} (better network, $\CSexistingShare$\,\% of the gain) and
+  \textbf{new cyclists} (half the gain on average).
+\item Money: value of time of the French guidance (10.1\,\euro/h in 2015, grows with income).
+\end{itemize}
+\take{User surplus in 2035 with the complete network: $\CSexact$\MEUR\ per year (base model).}
+\end{frame}
+
+\begin{frame}{Step 3 --- what users do not perceive: external effects}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Health (WHO HEAT).} 100\,min/week of cycling: $-10$\,\% mortality; 168\,min of walking: $-11$\,\%.
+\begin{itemize}
+\item 1\,km cycled $=\HealthPerKmBike$\,\euro, 1\,km walked $=\HealthPerKmWalk$\,\euro\ (walking is slower, so more exercise per km).
+\item Half of the new cyclists would have walked $\Rightarrow$ \textbf{net health gain is small}.
+\end{itemize}
+\textbf{Cyclist safety (BAAC).} Casualties grow less than bike km (safety in numbers, $\theta=0.5$).
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Car trips replaced} ($\DivCar$\,\% of new trips):
+\begin{itemize}
+\item CO$_2$: 214\,g/km, $-3$\,\%/yr, carbon value 296\,\euro/t (2030) $\rightarrow$ 919 (2050).
+\item Air pollution 14\,\euro/100\,vkm, noise, crashes with cars.
+\end{itemize}
+\textbf{Costs.} 200--750\,\euro/m, maintenance 3\,\%/yr, $\times1.2$ (cost of public funds).\\
+\textbf{Rules.} 4.5\,\%, horizon 2070 + residual value, \euro$_{2023}$.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Step 4 --- how much, how fast}
+\small
+\begin{itemize}
+\item MLCC fixes the \textbf{order} of upgrades $\Rightarrow$ the state of the city is the money spent so far, $B$.
+\item Each year: spend $b\in[0,\text{cap}]$; the network opens the next year.
+\item \textbf{Dynamic programming} backwards from 2070:
+\[
+V_y(B)=d_y\,F_y(B)+\max_{0\le b\le \text{cap}}\bigl[V_{y+1}(B+b)-d_y\,1.2\,b\bigr]
+\]
+\item French rule for scarce funds: a euro is worth spending if its marginal BCR $>1.25$.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Result 1 --- what a budget is worth}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}\includegraphics[width=\linewidth]{fig03_components}\end{column}
+\begin{column}{0.46\textwidth}
+\small
+\begin{itemize}
+\item Complete network ($\BSat$\MEUR): \textbf{NPV $\NpvFull$\MEUR, BCR $\BcrFull$}.
+\item First million: BCR $\BcrOne$ (connects existing islands).
+\item User surplus $\ShareUser$\,\%, health $\ShareHealth$\,\% (vs $\geq$60\,\% in Copenhagen: walking substitution).
+\item $\PerKmBase$\MEUR\ per km per year $\approx$ 0.4 in Copenhagen (Fosgerau 2023).
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result 2 --- every demand model says: complete the network}
+\includegraphics[width=\linewidth]{fig04_npv_models}
+\small
+\begin{itemize}
+\item The demand model changes the NPV by $\times7$ (BCR from $\BcrFirstOrder$ to $\BcrRouteB$) \dots
+\item \dots but the marginal BCR stays \textbf{above 1.25 until the network is complete}, for every model.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Result 3 --- how fast: the budget cap, not welfare, is the limit}
+\includegraphics[width=\linewidth]{fig05_plans}
+\small
+\begin{itemize}
+\item Optimum = spend the whole cap every year. 2\MEUR/yr: done in $\LastYearCapTwo$, NPV $\NpvCapTwo$\MEUR;
+  4\MEUR/yr: +$\DelayCost$\MEUR.
+\item Backcasting to a 35\,\% share stops at $\TotalBackcast$\MEUR\ (NPV $\NpvBackcast$\MEUR): \textbf{a share target is not a welfare optimum}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Where and when (2\MEUR\ per year)}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}\includegraphics[width=\linewidth]{fig06_map}\end{column}
+\begin{column}{0.53\textwidth}
+\small
+\begin{itemize}
+\item First five years: $\KmFirstFive$\,km that connect the existing low-stress islands.
+\item Then the network grows outward.
+\item Last: the long radial axes, mostly car roads without any facility (750\,\euro/m).
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Uncertainty}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\includegraphics[width=\linewidth]{fig07_tornado}\end{column}
+\begin{column}{0.49\textwidth}\includegraphics[width=\linewidth]{fig08_monte_carlo}\end{column}
+\end{columns}
+\small
+\begin{itemize}
+\item Largest effects: discount rate and the elasticity that turns utility into money.
+\item 1000 joint draws: BCR median $\McMedian$ (90\,\%: $\McLow$--$\McHigh$); worst 5\,\%: $\McSymLow$ ($\alpha=0.17$), $\McFoLow$ (lane length).
+\item BCR $>1.25$ in $\McProbAll$\,\% of draws: \textbf{the size is uncertain, the decision is not}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and next steps}
+\small
+\begin{itemize}
+\item The share model is an \textbf{association} across cities; $\alpha$ only brackets causality.
+\item Logit independence may overstate the diversion from walking for longer trips.
+\item No route choice: route changes of existing cyclists and congestion relief are ignored.
+\item Police records under-report cyclist injuries (sensitivity $\times2$).
+\item Order of upgrades fixed by MLCC: next step, optimise \emph{which} street with the welfare objective
+  (as Paulsen \& Rich), and test robustness (as Steinacker et al.).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Reproducibility}
+\small
+\begin{verbatim}
+ITSC_2027/
+  data/              all inputs, one folder per source (README with links)
+  welfare/           the model: data.py, model.py, optimize.py, uncertainty.py
+  notebooks/         01 data | 02 demand & surplus | 03 value of a budget
+                     04 yearly plans & map | 05 uncertainty
+  results/  figures/ outputs (CSV, PDF/PNG)
+  paper/  slides/    LaTeX (numbers read from values.tex, written by the notebooks)
+  run_all.py         everything in ~10 min
+\end{verbatim}
+\end{frame}
+
+\end{document}

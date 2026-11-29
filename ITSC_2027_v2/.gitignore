@@ -1,0 +1,23 @@
+# large raw inputs (re-downloadable with tools/download_raw.sh, see data/README.md)
+data/raw_osm_pbf/
+data/raw_inegi/
+data/osm_features/objects_*
+results/predictions/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc
+*.synctex.gz
+*.spl
+__pycache__/
+.ipynb_checkpoints/
+# third-party papers (copyright of their publishers; references in the paper)
+Papers/
+# caches re-created by the data steps (geo.api answer > 100 MB, OSM admin layer, pre-pruning zones)
+data/France/geoapi_communes_raw.geojson
+data/France/zones_france_unpruned.gpkg
+data/Mexico/osm_admin_4_6_central_mexico.gpkg
+data/osm_features/objects_*_landuse.gpkg

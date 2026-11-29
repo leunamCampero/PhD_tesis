@@ -1,0 +1,12 @@
+﻿column,family,note,alpha,k_per_km,P_inf,cost_eur_per_m,P0_pct
+lts_mlcc_A_readjusted,LTS/MLCC,"step-3 logit x conversion all = 0.5946*(v*P2w)^1.0111, v = 0.9670",,,,,13.579414212333248
+lts_mlcc_B_refit,LTS/MLCC,"logit refit on all-purpose shares: alpha = -4.31180, beta = 5.24961, w_N = 0.4, cap 50 %",,,,,13.579414212333248
+lts_mlcc_harmonised_alpha_0.17,LTS/MLCC harmonised,"gain x alpha / alpha_LTS, alpha_LTS = 0.5106",0.17399657639878696,,,,13.579414212333248
+lts_mlcc_harmonised_alpha_0.21,LTS/MLCC harmonised,"gain x alpha / alpha_LTS, alpha_LTS = 0.5106",0.21,,,,13.579414212333248
+lts_mlcc_harmonised_alpha_0.25,LTS/MLCC harmonised,"gain x alpha / alpha_LTS, alpha_LTS = 0.5106",0.25,,,,13.579414212333248
+first_order_direct,first-order,direct 2017-2022; piste + bande per side; all-purpose share,0.17399657639878696,0.0013547143252015993,0.5,400.0,13.579414212333248
+first_order_strict_rho,first-order,"strict rho (11 % in 2019.4, 104 km); piste + bande per side; all-purpose share",0.17399657639878696,0.0011461918242474571,0.5,400.0,13.579414212333248
+first_order_gen_rho_official,first-order,"generalised rho, Paris official km; piste + bande per side; all-purpose share",0.17399657639878696,0.0011942676081540835,0.5,400.0,13.579414212333248
+first_order_gen_rho_osm,first-order,"generalised rho, Paris OSM km; piste + bande per side; all-purpose share",0.17399657639878696,0.0010449568444343132,0.5,400.0,13.579414212333248
+first_order_intermediate,first-order,scenario intermediate; piste + bande per side; all-purpose share,0.21,0.0026394394462426673,0.35,400.0,13.579414212333248
+first_order_optimistic,first-order,scenario optimistic; piste + bande per side; all-purpose share,0.25,0.0019538878618233953,0.5,350.0,13.579414212333248

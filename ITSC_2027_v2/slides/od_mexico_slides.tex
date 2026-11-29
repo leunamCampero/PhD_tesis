@@ -1,0 +1,204 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\graphicspath{{../figures/}}
+\input{values.tex}
+
+\definecolor{navy}{HTML}{1D3557}\definecolor{teal}{HTML}{2A9D8F}\definecolor{soft}{HTML}{5F6B73}
+\definecolor{ours}{HTML}{0072B2}\definecolor{warm}{HTML}{D55E00}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=navy}\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=navy}\setbeamercolor{structure}{fg=teal}
+\setbeamertemplate{itemize items}{\color{teal}$\blacktriangleright$}
+\setbeamertemplate{footline}{\hfill{\color{soft}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2mm}}
+\tikzset{box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=#1}, box/.default=white}
+\newcommand{\take}[1]{\begin{center}\colorbox{teal!12}{\parbox{0.92\linewidth}{\centering\small #1}}\end{center}}
+
+\title{Commuting OD matrices for Mexican cities\\ from OpenStreetMap and the census}
+\subtitle{A model trained where the data exist (France) and tested where they are scarce (Mexico)}
+\author{Manuel Campero Jurado}
+\date{}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+% ================================================================================================
+\begin{frame}{The problem}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+\item An \textbf{origin--destination (OD) matrix} says how many people living in zone $i$ work in zone $j$.
+  Every transport plan (transit lines, cycling networks, road investment) starts from it.
+\item In \textbf{Mexico} OD matrices are rare: one household travel survey for the Valle de M\'exico
+  (EOD 2017), reports for Guadalajara, almost nothing elsewhere.
+\item What every Mexican city \emph{does} have: the \textbf{census} (how many workers live in each zone)
+  and \textbf{OpenStreetMap} (streets, shops, schools, buildings\ldots).
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\scriptsize}]
+\foreach \x/\y/\n/\s in {0/0/A/0.35,2.2/0.5/B/0.25,1.0/1.8/C/0.3,2.6/2.2/D/0.2}{
+  \node[circle, fill=ours!70, minimum size=\s cm, text=white] (\n) at (\x,\y) {\n};}
+\draw[-{Stealth}, very thick, warm] (A) -- (B) node[midway, below] {1200};
+\draw[-{Stealth}, thick, warm] (A) -- (C) node[midway, left] {500};
+\draw[-{Stealth}, thick, warm] (C) -- (D) node[midway, above] {300};
+\draw[-{Stealth}, thin, warm] (B) -- (D) node[midway, right] {150};
+\end{tikzpicture}\\[2mm]
+{\scriptsize\color{soft} zones (points) and commuting flows (arrows)}
+\end{column}
+\end{columns}
+\take{\textbf{Question.} Can we \textbf{predict} the commuting OD matrix of a Mexican city from the census
+and OpenStreetMap only, with a model learned in cities where the matrix is known?}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{The idea in one picture}
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\small}]
+\node[box=blue!8, text width=33mm] (fr) {\textbf{France, 11 areas}\\ OD known (INSEE)\\ + census + OSM};
+\node[box=green!10, right=of fr, text width=33mm] (m) {\textbf{model}\\ learns how OSM + census\\ turn into flows};
+\node[box=orange!12, right=of m, text width=33mm] (mx) {\textbf{Mexico, 5 metros}\\ census + OSM only\\ $\Rightarrow$ predicted OD};
+\node[box=gray!10, below=9mm of mx, text width=33mm] (chk) {\textbf{check}: compare with\\ census 2020 commuting\\ and EOD 2017};
+\draw[-{Stealth}, thick] (fr) -- node[above]{\scriptsize train} (m);
+\draw[-{Stealth}, thick] (m) -- node[above]{\scriptsize apply} (mx);
+\draw[-{Stealth}, thick, dashed] (mx) -- (chk);
+\end{tikzpicture}
+\vspace{4mm}
+\begin{itemize}
+\item \textbf{Fair test:} the Mexican matrices are \emph{never} used to train or tune the model --- only to grade it.
+\item Mexico does have a hidden treasure for grading: the \textbf{2020 census} asks every sampled worker the
+  \emph{municipality where he or she works} $\Rightarrow$ a real commuting OD matrix for every metro.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Data: what we used and where it comes from}
+\scriptsize
+\begin{tabular}{L{2.1cm}L{4.6cm}L{4.3cm}L{2.6cm}}
+\toprule
+ & \textbf{Source} & \textbf{What it gives} & \textbf{Role}\\
+\midrule
+France OD & INSEE, \emph{base flux mobilit\'e domicile--travail} 2023 & workers commune $\to$ commune & truth (training)\\
+France zones & geo.api.gouv.fr (communes, arrondissements) & contours, population & zones\\
+Mexico OD & INEGI Census 2020, \emph{cuestionario ampliado} (microdata, 7 states) & workers municipality $\to$ municipality & truth (test)\\
+Mexico OD (2) & INEGI EOD 2017, Valle de M\'exico & trips home $\to$ work & second truth\\
+Metro areas & SEDATU--CONAPO--INEGI 2020 & official municipal lists & zones\\
+OpenStreetMap & Geofabrik extracts (7 French regions, Mexico) & POIs, buildings, land use, roads & features\\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\normalsize
+\begin{itemize}
+\item France: \FRzones{} communes in 11 areas, \FRworkers{} workers. Mexico: \MXzones{} municipalities in 5 metros,
+  \MXworkers{} workers.
+\item Same definition on both sides: \emph{employed residents, by place of residence and place of work, all modes}.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{The 16 study areas}
+\centering
+\includegraphics[width=0.82\textwidth]{fig02_study_areas.pdf}\\
+{\scriptsize\color{soft} each point is a zone (commune or municipality); its size is the number of workers living there}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Why it is hard: France and Mexico are different}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{1. Zones are much bigger in Mexico}
+\begin{itemize}
+\item a Mexican municipality has $\approx$\zoneSizeRatio$\times$ the population of a French commune (median);
+\item so \MXself{} of Mexican workers work in their own municipality vs.\ \FRself{} in France.
+\end{itemize}
+\vspace{2mm}
+\textbf{2. OpenStreetMap is much thinner in Mexico}
+\begin{itemize}
+\item per inhabitant, $\approx$\bldRatio$\times$ fewer buildings are mapped;
+\item shops, schools, transit stops: same story.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{fig03_osm_coverage.pdf}\\
+{\scriptsize\color{soft} per-capita OSM amount, Mexico / France. Only groups within $\times3$ are kept (blue).}
+\end{column}
+\end{columns}
+\take{A model that learned ``a zone with 5{,}000 shops attracts many workers'' in France is lost in a
+Mexican municipality with 300 mapped shops and 1 million inhabitants.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{State of the art (the papers in the folder) and what we change}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.9cm}L{3.9cm}L{2.7cm}L{3.9cm}}
+\toprule
+\textbf{Paper} & \textbf{Method} & \textbf{Data / where} & \textbf{Limit for Mexico}\\
+\midrule
+Deep Gravity (Simini et al., Nat.\ Commun.\ 2021) & neural net on OSM counts + distance, softmax per origin & England, Italy, New York & absolute counts: breaks when OSM coverage and zone size change\\
+Atwal et al.\ (Comput.\ Urban Sci.\ 2025) & GMEL (graph attention) + OSM building types & NYC, Fairfax County tracts (LODES) & building types: barely mapped in Mexico\\
+CI-SGNN (Erdol et al., ISC2 2025) & graph attention, zero-shot city transfer & bike share, NYC $\to$ DC & classes of demand, not counts; same country\\
+DeepMobility (PNAS Nexus 2025) & deep generative model of trajectories + flows & China, Senegal & needs mobile-phone data to train\\
+SEDAN (arXiv 2026) & conditional diffusion on city graphs & US cities & needs many training cities; code only as an anonymous review archive\\
+Poidpy (Discov.\ Civ.\ Eng.\ 2024) & clean OSM POIs for production/attraction & Belgium & inputs only, not an OD model\\
+\midrule
+\textbf{This work} & \textbf{scale-free destination choice}, multi-scale training, coverage check & \textbf{France $\to$ Mexico} & tested on census 2020 + EOD 2017\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Our model in four steps}
+\begin{enumerate}
+\item \textbf{Describe each zone relative to its own city} (share of the city's population, of its roads\ldots;
+  density relative to the city). A city that is uniformly less mapped looks the same.
+\item \textbf{Distance relative to the city size}, plus \emph{intervening opportunities}: how many people
+  live closer than the destination (the idea of the radiation model).
+\item \textbf{A destination choice}: each worker of zone $i$ picks a zone $j$ with probability
+  \[ p_{j\mid i}=\frac{e^{U_{ij}}}{\sum_k e^{U_{ik}}},\qquad
+     U_{ij}=\underbrace{a(z_j)}_{\text{attraction}}+\underbrace{f(\text{distance}, z_i)}_{\text{deterrence}}
+     +\underbrace{\mathbb 1_{i=j}\,s(z_i)}_{\text{stay in my zone}} ,\]
+  and $\widehat T_{ij}=O_i\,p_{j\mid i}$ (the census gives $O_i$).
+\item \textbf{Learn from two zonings of France}: communes \emph{and} big Mexico-like zones made by merging
+  communes, so the model has seen large zones before meeting Mexico. Drop OSM groups that are not
+  comparable (coverage check), average 3 trained copies.
+\end{enumerate}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{How we kept the comparison honest}
+\begin{itemize}
+\item Same inputs for every model: census workers $O_i$ and population, OSM features, distances.
+\item Baselines re-implemented from the papers: \textbf{Gravity}, \textbf{Radiation}, \textbf{Deep Gravity},
+  \textbf{GAT} (graph attention), \textbf{GBM} (gradient boosting, the tabular-ML benchmark).
+\item \textbf{Every design choice made in France}: leave-one-city-out (train on 10, predict the 11th), and the
+  same on a \emph{coarse} version of the held-out city that imitates Mexican zones.
+\item Mexico used only for the final grade. The multi-scale trick is also given to GBM and Deep Gravity, to
+  check that our gain is not just that trick.
+\item Score: \textbf{CPC} (common part of commuters) $=$ share of the flows that the prediction gets right;
+  1 = perfect. Also CPC \emph{between} zones only (harder in Mexico, where most people stay in their zone).
+\end{itemize}
+\end{frame}
+
+\input{results_slides.tex}
+
+% ================================================================================================
+\begin{frame}{Reproducibility}
+\small
+\begin{itemize}
+\item Folder \texttt{PhD\_tesis/ITSC\_2027\_v2/}: package \texttt{odmx/}, notebooks 01--04, \texttt{tools/run\_experiments.py}.
+\item \texttt{bash tools/download\_raw.sh} downloads the OSM extracts and INEGI microdata (3.5\,GB);
+  \texttt{data/README.md} lists every source, date and licence.
+\item All numbers in these slides are written by the notebooks into \texttt{values.tex}.
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,23 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\threadpoolctl.py:1226: RuntimeWarning: 
+Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
+the same time. Both libraries are known to be incompatible and this
+can cause random crashes or deadlocks on Linux when loaded in the
+same Python program.
+Using threadpoolctl may cause crashes or deadlocks. For more
+information and possible workarounds, please see
+    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
+
+  warnings.warn(msg, RuntimeWarning)
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_SCALE     v1 + multi-scale training    132s  Angers:0.895 Angers:0.939
+FR_SCALE     v1 + multi-scale training    111s  Annecy:0.861 Annecy:0.915
+FR_SCALE     v1 + multi-scale training    102s  Bordeaux:0.890 Bordeaux:0.919
+FR_SCALE     v1 + multi-scale training    138s  Chambery:0.842 Chambery:0.919
+FR_SCALE     v1 + multi-scale training    136s  Grenoble:0.854 Grenoble:0.917
+FR_SCALE     v1 + multi-scale training    150s  Lyon:0.828 Lyon:0.916
+FR_SCALE     v1 + multi-scale training    124s  Nantes:0.885 Nantes:0.943
+FR_SCALE     v1 + multi-scale training    102s  Paris:0.757 Paris:0.859
+FR_SCALE     v1 + multi-scale training    129s  Rennes:0.853 Rennes:0.923
+FR_SCALE     v1 + multi-scale training    149s  Strasbourg:0.852 Strasbourg:0.931
+FR_SCALE     v1 + multi-scale training    103s  Tours:0.876 Tours:0.955
+done in 23.2 min

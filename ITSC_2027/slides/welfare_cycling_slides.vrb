@@ -1,0 +1,12 @@
+\frametitle{Reproducibility}
+\small
+\begin{verbatim}
+ITSC_2027/
+  data/              all inputs, one folder per source (README with links)
+  welfare/           the model: data.py, model.py, optimize.py, uncertainty.py
+  notebooks/         01 data | 02 demand & surplus | 03 value of a budget
+                     04 yearly plans & map | 05 uncertainty
+  results/  figures/ outputs (CSV, PDF/PNG)
+  paper/  slides/    LaTeX (numbers read from values.tex, written by the notebooks)
+  run_all.py         everything in ~10 min
+\end{verbatim}

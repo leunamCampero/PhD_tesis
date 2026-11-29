@@ -1,0 +1,4532 @@
+o,d,flow,city
+09002,09002,114050.0,Valle de Mexico
+09002,09003,2575.0,Valle de Mexico
+09002,09004,2251.0,Valle de Mexico
+09002,09005,8193.0,Valle de Mexico
+09002,09006,678.0,Valle de Mexico
+09002,09007,1175.0,Valle de Mexico
+09002,09008,322.0,Valle de Mexico
+09002,09009,49.0,Valle de Mexico
+09002,09010,4557.0,Valle de Mexico
+09002,09011,190.0,Valle de Mexico
+09002,09012,2238.0,Valle de Mexico
+09002,09013,355.0,Valle de Mexico
+09002,09014,5840.0,Valle de Mexico
+09002,09015,17961.0,Valle de Mexico
+09002,09016,21474.0,Valle de Mexico
+09002,09017,1417.0,Valle de Mexico
+09002,13069,49.0,Valle de Mexico
+09002,15002,23.0,Valle de Mexico
+09002,15013,1112.0,Valle de Mexico
+09002,15015,23.0,Valle de Mexico
+09002,15020,186.0,Valle de Mexico
+09002,15024,590.0,Valle de Mexico
+09002,15031,96.0,Valle de Mexico
+09002,15033,693.0,Valle de Mexico
+09002,15035,24.0,Valle de Mexico
+09002,15037,431.0,Valle de Mexico
+09002,15039,50.0,Valle de Mexico
+09002,15057,7337.0,Valle de Mexico
+09002,15058,307.0,Valle de Mexico
+09002,15060,46.0,Valle de Mexico
+09002,15070,142.0,Valle de Mexico
+09002,15081,47.0,Valle de Mexico
+09002,15083,23.0,Valle de Mexico
+09002,15084,26.0,Valle de Mexico
+09002,15091,23.0,Valle de Mexico
+09002,15095,202.0,Valle de Mexico
+09002,15099,48.0,Valle de Mexico
+09002,15104,4673.0,Valle de Mexico
+09002,15108,24.0,Valle de Mexico
+09002,15109,464.0,Valle de Mexico
+09002,15112,44.0,Valle de Mexico
+09002,15120,72.0,Valle de Mexico
+09002,15121,482.0,Valle de Mexico
+09002,15125,26.0,Valle de Mexico
+09003,09002,1287.0,Valle de Mexico
+09003,09003,168923.0,Valle de Mexico
+09003,09004,2942.0,Valle de Mexico
+09003,09005,1882.0,Valle de Mexico
+09003,09006,2331.0,Valle de Mexico
+09003,09007,8217.0,Valle de Mexico
+09003,09008,1913.0,Valle de Mexico
+09003,09009,33.0,Valle de Mexico
+09003,09010,11613.0,Valle de Mexico
+09003,09011,1254.0,Valle de Mexico
+09003,09012,16364.0,Valle de Mexico
+09003,09013,3083.0,Valle de Mexico
+09003,09014,20016.0,Valle de Mexico
+09003,09015,18998.0,Valle de Mexico
+09003,09016,12473.0,Valle de Mexico
+09003,09017,3600.0,Valle de Mexico
+09003,15013,34.0,Valle de Mexico
+09003,15015,46.0,Valle de Mexico
+09003,15024,65.0,Valle de Mexico
+09003,15031,65.0,Valle de Mexico
+09003,15033,352.0,Valle de Mexico
+09003,15037,270.0,Valle de Mexico
+09003,15039,33.0,Valle de Mexico
+09003,15057,1080.0,Valle de Mexico
+09003,15058,436.0,Valle de Mexico
+09003,15070,69.0,Valle de Mexico
+09003,15084,34.0,Valle de Mexico
+09003,15095,34.0,Valle de Mexico
+09003,15099,101.0,Valle de Mexico
+09003,15104,757.0,Valle de Mexico
+09003,15108,66.0,Valle de Mexico
+09003,15109,66.0,Valle de Mexico
+09003,15120,34.0,Valle de Mexico
+09003,15121,178.0,Valle de Mexico
+09003,15122,136.0,Valle de Mexico
+09004,09002,529.0,Valle de Mexico
+09004,09003,710.0,Valle de Mexico
+09004,09004,80049.0,Valle de Mexico
+09004,09005,626.0,Valle de Mexico
+09004,09006,138.0,Valle de Mexico
+09004,09007,280.0,Valle de Mexico
+09004,09008,233.0,Valle de Mexico
+09004,09009,143.0,Valle de Mexico
+09004,09010,4797.0,Valle de Mexico
+09004,09011,4.0,Valle de Mexico
+09004,09012,607.0,Valle de Mexico
+09004,09013,109.0,Valle de Mexico
+09004,09014,1954.0,Valle de Mexico
+09004,09015,2178.0,Valle de Mexico
+09004,09016,6555.0,Valle de Mexico
+09004,09017,311.0,Valle de Mexico
+09004,15013,111.0,Valle de Mexico
+09004,15024,24.0,Valle de Mexico
+09004,15029,100.0,Valle de Mexico
+09004,15031,5.0,Valle de Mexico
+09004,15033,80.0,Valle de Mexico
+09004,15037,2535.0,Valle de Mexico
+09004,15057,353.0,Valle de Mexico
+09004,15065,34.0,Valle de Mexico
+09004,15070,13.0,Valle de Mexico
+09004,15075,50.0,Valle de Mexico
+09004,15099,34.0,Valle de Mexico
+09004,15104,148.0,Valle de Mexico
+09004,15121,21.0,Valle de Mexico
+09005,09002,20646.0,Valle de Mexico
+09005,09003,8645.0,Valle de Mexico
+09005,09004,4006.0,Valle de Mexico
+09005,09005,310870.0,Valle de Mexico
+09005,09006,4049.0,Valle de Mexico
+09005,09007,6027.0,Valle de Mexico
+09005,09008,535.0,Valle de Mexico
+09005,09009,115.0,Valle de Mexico
+09005,09010,9524.0,Valle de Mexico
+09005,09011,361.0,Valle de Mexico
+09005,09012,4019.0,Valle de Mexico
+09005,09013,1012.0,Valle de Mexico
+09005,09014,15359.0,Valle de Mexico
+09005,09015,55523.0,Valle de Mexico
+09005,09016,30625.0,Valle de Mexico
+09005,09017,17809.0,Valle de Mexico
+09005,13069,115.0,Valle de Mexico
+09005,15002,58.0,Valle de Mexico
+09005,15013,1233.0,Valle de Mexico
+09005,15020,550.0,Valle de Mexico
+09005,15024,1046.0,Valle de Mexico
+09005,15025,355.0,Valle de Mexico
+09005,15031,58.0,Valle de Mexico
+09005,15033,6241.0,Valle de Mexico
+09005,15035,116.0,Valle de Mexico
+09005,15037,185.0,Valle de Mexico
+09005,15039,120.0,Valle de Mexico
+09005,15057,5994.0,Valle de Mexico
+09005,15058,5105.0,Valle de Mexico
+09005,15070,182.0,Valle de Mexico
+09005,15075,62.0,Valle de Mexico
+09005,15081,478.0,Valle de Mexico
+09005,15092,249.0,Valle de Mexico
+09005,15095,185.0,Valle de Mexico
+09005,15099,245.0,Valle de Mexico
+09005,15100,58.0,Valle de Mexico
+09005,15104,11314.0,Valle de Mexico
+09005,15108,115.0,Valle de Mexico
+09005,15109,869.0,Valle de Mexico
+09005,15112,58.0,Valle de Mexico
+09005,15120,178.0,Valle de Mexico
+09005,15121,1059.0,Valle de Mexico
+09006,09002,1933.0,Valle de Mexico
+09006,09003,7190.0,Valle de Mexico
+09006,09004,1476.0,Valle de Mexico
+09006,09005,3658.0,Valle de Mexico
+09006,09006,84715.0,Valle de Mexico
+09006,09007,15204.0,Valle de Mexico
+09006,09008,665.0,Valle de Mexico
+09006,09009,41.0,Valle de Mexico
+09006,09010,5470.0,Valle de Mexico
+09006,09011,444.0,Valle de Mexico
+09006,09012,3452.0,Valle de Mexico
+09006,09013,848.0,Valle de Mexico
+09006,09014,12974.0,Valle de Mexico
+09006,09015,21652.0,Valle de Mexico
+09006,09016,10779.0,Valle de Mexico
+09006,09017,9322.0,Valle de Mexico
+09006,13069,21.0,Valle de Mexico
+09006,15013,83.0,Valle de Mexico
+09006,15020,20.0,Valle de Mexico
+09006,15024,106.0,Valle de Mexico
+09006,15025,193.0,Valle de Mexico
+09006,15029,65.0,Valle de Mexico
+09006,15030,21.0,Valle de Mexico
+09006,15031,174.0,Valle de Mexico
+09006,15033,504.0,Valle de Mexico
+09006,15034,22.0,Valle de Mexico
+09006,15037,154.0,Valle de Mexico
+09006,15039,289.0,Valle de Mexico
+09006,15057,1421.0,Valle de Mexico
+09006,15058,1877.0,Valle de Mexico
+09006,15065,72.0,Valle de Mexico
+09006,15070,283.0,Valle de Mexico
+09006,15081,41.0,Valle de Mexico
+09006,15084,48.0,Valle de Mexico
+09006,15095,19.0,Valle de Mexico
+09006,15099,186.0,Valle de Mexico
+09006,15100,23.0,Valle de Mexico
+09006,15104,574.0,Valle de Mexico
+09006,15108,20.0,Valle de Mexico
+09006,15109,147.0,Valle de Mexico
+09006,15120,42.0,Valle de Mexico
+09006,15121,68.0,Valle de Mexico
+09006,15122,48.0,Valle de Mexico
+09007,09002,6287.0,Valle de Mexico
+09007,09003,34893.0,Valle de Mexico
+09007,09004,4589.0,Valle de Mexico
+09007,09005,7965.0,Valle de Mexico
+09007,09006,23088.0,Valle de Mexico
+09007,09007,484774.0,Valle de Mexico
+09007,09008,1880.0,Valle de Mexico
+09007,09009,339.0,Valle de Mexico
+09007,09010,16584.0,Valle de Mexico
+09007,09011,9931.0,Valle de Mexico
+09007,09012,18160.0,Valle de Mexico
+09007,09013,4664.0,Valle de Mexico
+09007,09014,43856.0,Valle de Mexico
+09007,09015,61955.0,Valle de Mexico
+09007,09016,25957.0,Valle de Mexico
+09007,09017,18509.0,Valle de Mexico
+09007,15002,166.0,Valle de Mexico
+09007,15013,315.0,Valle de Mexico
+09007,15024,325.0,Valle de Mexico
+09007,15025,963.0,Valle de Mexico
+09007,15029,249.0,Valle de Mexico
+09007,15031,1557.0,Valle de Mexico
+09007,15033,2055.0,Valle de Mexico
+09007,15037,569.0,Valle de Mexico
+09007,15039,1785.0,Valle de Mexico
+09007,15057,3749.0,Valle de Mexico
+09007,15058,7058.0,Valle de Mexico
+09007,15070,2315.0,Valle de Mexico
+09007,15081,79.0,Valle de Mexico
+09007,15084,79.0,Valle de Mexico
+09007,15099,646.0,Valle de Mexico
+09007,15104,1403.0,Valle de Mexico
+09007,15109,84.0,Valle de Mexico
+09007,15121,161.0,Valle de Mexico
+09007,15122,1561.0,Valle de Mexico
+09008,09002,403.0,Valle de Mexico
+09008,09003,8514.0,Valle de Mexico
+09008,09004,2131.0,Valle de Mexico
+09008,09005,533.0,Valle de Mexico
+09008,09006,323.0,Valle de Mexico
+09008,09007,821.0,Valle de Mexico
+09008,09008,51441.0,Valle de Mexico
+09008,09009,53.0,Valle de Mexico
+09008,09010,15237.0,Valle de Mexico
+09008,09011,193.0,Valle de Mexico
+09008,09012,8130.0,Valle de Mexico
+09008,09013,509.0,Valle de Mexico
+09008,09014,5913.0,Valle de Mexico
+09008,09015,5140.0,Valle de Mexico
+09008,09016,4582.0,Valle de Mexico
+09008,09017,588.0,Valle de Mexico
+09008,13069,13.0,Valle de Mexico
+09008,15024,42.0,Valle de Mexico
+09008,15025,41.0,Valle de Mexico
+09008,15033,68.0,Valle de Mexico
+09008,15037,111.0,Valle de Mexico
+09008,15039,13.0,Valle de Mexico
+09008,15057,627.0,Valle de Mexico
+09008,15058,84.0,Valle de Mexico
+09008,15070,13.0,Valle de Mexico
+09008,15084,25.0,Valle de Mexico
+09008,15091,12.0,Valle de Mexico
+09008,15099,79.0,Valle de Mexico
+09008,15104,251.0,Valle de Mexico
+09008,15109,25.0,Valle de Mexico
+09008,15112,13.0,Valle de Mexico
+09008,15121,13.0,Valle de Mexico
+09008,15122,13.0,Valle de Mexico
+09009,09002,165.0,Valle de Mexico
+09009,09003,3436.0,Valle de Mexico
+09009,09004,146.0,Valle de Mexico
+09009,09005,442.0,Valle de Mexico
+09009,09006,387.0,Valle de Mexico
+09009,09007,3100.0,Valle de Mexico
+09009,09008,258.0,Valle de Mexico
+09009,09009,46431.0,Valle de Mexico
+09009,09010,742.0,Valle de Mexico
+09009,09011,2718.0,Valle de Mexico
+09009,09012,3116.0,Valle de Mexico
+09009,09013,5104.0,Valle de Mexico
+09009,09014,1238.0,Valle de Mexico
+09009,09015,1628.0,Valle de Mexico
+09009,09016,909.0,Valle de Mexico
+09009,09017,580.0,Valle de Mexico
+09009,13069,58.0,Valle de Mexico
+09009,15013,21.0,Valle de Mexico
+09009,15017,32.0,Valle de Mexico
+09009,15024,12.0,Valle de Mexico
+09009,15025,446.0,Valle de Mexico
+09009,15029,11.0,Valle de Mexico
+09009,15031,23.0,Valle de Mexico
+09009,15033,130.0,Valle de Mexico
+09009,15034,11.0,Valle de Mexico
+09009,15039,33.0,Valle de Mexico
+09009,15057,73.0,Valle de Mexico
+09009,15058,175.0,Valle de Mexico
+09009,15060,11.0,Valle de Mexico
+09009,15070,22.0,Valle de Mexico
+09009,15083,22.0,Valle de Mexico
+09009,15084,11.0,Valle de Mexico
+09009,15099,22.0,Valle de Mexico
+09009,15100,42.0,Valle de Mexico
+09009,15104,62.0,Valle de Mexico
+09009,15109,58.0,Valle de Mexico
+09009,15120,11.0,Valle de Mexico
+09009,15121,34.0,Valle de Mexico
+09009,15122,54.0,Valle de Mexico
+09010,09002,2495.0,Valle de Mexico
+09010,09003,11596.0,Valle de Mexico
+09010,09004,13732.0,Valle de Mexico
+09010,09005,2101.0,Valle de Mexico
+09010,09006,1278.0,Valle de Mexico
+09010,09007,3618.0,Valle de Mexico
+09010,09008,4425.0,Valle de Mexico
+09010,09010,217830.0,Valle de Mexico
+09010,09011,439.0,Valle de Mexico
+09010,09012,8089.0,Valle de Mexico
+09010,09013,1407.0,Valle de Mexico
+09010,09014,32362.0,Valle de Mexico
+09010,09015,23548.0,Valle de Mexico
+09010,09016,27728.0,Valle de Mexico
+09010,09017,2777.0,Valle de Mexico
+09010,15013,228.0,Valle de Mexico
+09010,15020,65.0,Valle de Mexico
+09010,15024,198.0,Valle de Mexico
+09010,15025,115.0,Valle de Mexico
+09010,15033,443.0,Valle de Mexico
+09010,15037,1339.0,Valle de Mexico
+09010,15057,2826.0,Valle de Mexico
+09010,15058,115.0,Valle de Mexico
+09010,15060,42.0,Valle de Mexico
+09010,15065,37.0,Valle de Mexico
+09010,15070,165.0,Valle de Mexico
+09010,15081,277.0,Valle de Mexico
+09010,15084,39.0,Valle de Mexico
+09010,15104,1057.0,Valle de Mexico
+09010,15109,269.0,Valle de Mexico
+09010,15121,114.0,Valle de Mexico
+09011,09002,1218.0,Valle de Mexico
+09011,09003,10115.0,Valle de Mexico
+09011,09004,1070.0,Valle de Mexico
+09011,09005,1533.0,Valle de Mexico
+09011,09006,2209.0,Valle de Mexico
+09011,09007,19704.0,Valle de Mexico
+09011,09008,699.0,Valle de Mexico
+09011,09009,1698.0,Valle de Mexico
+09011,09010,3616.0,Valle de Mexico
+09011,09011,92663.0,Valle de Mexico
+09011,09012,6765.0,Valle de Mexico
+09011,09013,4089.0,Valle de Mexico
+09011,09014,7329.0,Valle de Mexico
+09011,09015,10519.0,Valle de Mexico
+09011,09016,4681.0,Valle de Mexico
+09011,09017,1947.0,Valle de Mexico
+09011,15009,39.0,Valle de Mexico
+09011,15013,22.0,Valle de Mexico
+09011,15020,5.0,Valle de Mexico
+09011,15024,23.0,Valle de Mexico
+09011,15025,1210.0,Valle de Mexico
+09011,15029,45.0,Valle de Mexico
+09011,15031,5.0,Valle de Mexico
+09011,15033,195.0,Valle de Mexico
+09011,15037,56.0,Valle de Mexico
+09011,15039,255.0,Valle de Mexico
+09011,15046,16.0,Valle de Mexico
+09011,15057,552.0,Valle de Mexico
+09011,15058,581.0,Valle de Mexico
+09011,15068,39.0,Valle de Mexico
+09011,15070,248.0,Valle de Mexico
+09011,15084,3.0,Valle de Mexico
+09011,15091,24.0,Valle de Mexico
+09011,15099,96.0,Valle de Mexico
+09011,15100,22.0,Valle de Mexico
+09011,15104,360.0,Valle de Mexico
+09011,15109,23.0,Valle de Mexico
+09011,15121,33.0,Valle de Mexico
+09011,15122,516.0,Valle de Mexico
+09012,09002,1245.0,Valle de Mexico
+09012,09003,33532.0,Valle de Mexico
+09012,09004,4520.0,Valle de Mexico
+09012,09005,1624.0,Valle de Mexico
+09012,09006,2119.0,Valle de Mexico
+09012,09007,3980.0,Valle de Mexico
+09012,09008,7412.0,Valle de Mexico
+09012,09009,144.0,Valle de Mexico
+09012,09010,18007.0,Valle de Mexico
+09012,09011,965.0,Valle de Mexico
+09012,09012,206332.0,Valle de Mexico
+09012,09013,4768.0,Valle de Mexico
+09012,09014,16194.0,Valle de Mexico
+09012,09015,16042.0,Valle de Mexico
+09012,09016,8524.0,Valle de Mexico
+09012,09017,2002.0,Valle de Mexico
+09012,13069,12.0,Valle de Mexico
+09012,15013,102.0,Valle de Mexico
+09012,15020,52.0,Valle de Mexico
+09012,15024,94.0,Valle de Mexico
+09012,15025,82.0,Valle de Mexico
+09012,15031,43.0,Valle de Mexico
+09012,15033,358.0,Valle de Mexico
+09012,15035,54.0,Valle de Mexico
+09012,15037,258.0,Valle de Mexico
+09012,15039,64.0,Valle de Mexico
+09012,15057,783.0,Valle de Mexico
+09012,15058,316.0,Valle de Mexico
+09012,15070,118.0,Valle de Mexico
+09012,15081,11.0,Valle de Mexico
+09012,15092,41.0,Valle de Mexico
+09012,15095,50.0,Valle de Mexico
+09012,15099,190.0,Valle de Mexico
+09012,15104,581.0,Valle de Mexico
+09012,15109,106.0,Valle de Mexico
+09012,15122,11.0,Valle de Mexico
+09013,09002,790.0,Valle de Mexico
+09013,09003,14306.0,Valle de Mexico
+09013,09004,1239.0,Valle de Mexico
+09013,09005,1106.0,Valle de Mexico
+09013,09006,945.0,Valle de Mexico
+09013,09007,4935.0,Valle de Mexico
+09013,09008,911.0,Valle de Mexico
+09013,09009,1755.0,Valle de Mexico
+09013,09010,4560.0,Valle de Mexico
+09013,09011,2521.0,Valle de Mexico
+09013,09012,19206.0,Valle de Mexico
+09013,09013,121035.0,Valle de Mexico
+09013,09014,6099.0,Valle de Mexico
+09013,09015,8047.0,Valle de Mexico
+09013,09016,3433.0,Valle de Mexico
+09013,09017,1442.0,Valle de Mexico
+09013,15013,31.0,Valle de Mexico
+09013,15017,31.0,Valle de Mexico
+09013,15024,30.0,Valle de Mexico
+09013,15025,156.0,Valle de Mexico
+09013,15031,62.0,Valle de Mexico
+09013,15033,257.0,Valle de Mexico
+09013,15037,62.0,Valle de Mexico
+09013,15039,31.0,Valle de Mexico
+09013,15057,462.0,Valle de Mexico
+09013,15058,114.0,Valle de Mexico
+09013,15070,62.0,Valle de Mexico
+09013,15099,186.0,Valle de Mexico
+09013,15100,31.0,Valle de Mexico
+09013,15104,186.0,Valle de Mexico
+09013,15108,31.0,Valle de Mexico
+09013,15121,31.0,Valle de Mexico
+09013,15122,31.0,Valle de Mexico
+09014,09002,1739.0,Valle de Mexico
+09014,09003,11580.0,Valle de Mexico
+09014,09004,4894.0,Valle de Mexico
+09014,09005,2474.0,Valle de Mexico
+09014,09006,1999.0,Valle de Mexico
+09014,09007,4057.0,Valle de Mexico
+09014,09008,1189.0,Valle de Mexico
+09014,09009,190.0,Valle de Mexico
+09014,09010,12075.0,Valle de Mexico
+09014,09011,368.0,Valle de Mexico
+09014,09012,5703.0,Valle de Mexico
+09014,09013,971.0,Valle de Mexico
+09014,09014,124866.0,Valle de Mexico
+09014,09015,33772.0,Valle de Mexico
+09014,09016,22669.0,Valle de Mexico
+09014,09017,4134.0,Valle de Mexico
+09014,13069,33.0,Valle de Mexico
+09014,15013,258.0,Valle de Mexico
+09014,15024,31.0,Valle de Mexico
+09014,15025,69.0,Valle de Mexico
+09014,15033,323.0,Valle de Mexico
+09014,15037,505.0,Valle de Mexico
+09014,15039,129.0,Valle de Mexico
+09014,15057,1541.0,Valle de Mexico
+09014,15058,349.0,Valle de Mexico
+09014,15070,222.0,Valle de Mexico
+09014,15081,29.0,Valle de Mexico
+09014,15092,71.0,Valle de Mexico
+09014,15095,60.0,Valle de Mexico
+09014,15099,118.0,Valle de Mexico
+09014,15104,698.0,Valle de Mexico
+09014,15109,90.0,Valle de Mexico
+09014,15120,31.0,Valle de Mexico
+09014,15121,121.0,Valle de Mexico
+09015,09002,5247.0,Valle de Mexico
+09015,09003,6417.0,Valle de Mexico
+09015,09004,3500.0,Valle de Mexico
+09015,09005,5491.0,Valle de Mexico
+09015,09006,2130.0,Valle de Mexico
+09015,09007,2957.0,Valle de Mexico
+09015,09008,530.0,Valle de Mexico
+09015,09010,6295.0,Valle de Mexico
+09015,09011,357.0,Valle de Mexico
+09015,09012,2988.0,Valle de Mexico
+09015,09013,631.0,Valle de Mexico
+09015,09014,14487.0,Valle de Mexico
+09015,09015,203514.0,Valle de Mexico
+09015,09016,20337.0,Valle de Mexico
+09015,09017,5850.0,Valle de Mexico
+09015,15013,114.0,Valle de Mexico
+09015,15016,39.0,Valle de Mexico
+09015,15024,234.0,Valle de Mexico
+09015,15033,736.0,Valle de Mexico
+09015,15037,81.0,Valle de Mexico
+09015,15039,42.0,Valle de Mexico
+09015,15057,2169.0,Valle de Mexico
+09015,15058,650.0,Valle de Mexico
+09015,15059,76.0,Valle de Mexico
+09015,15070,42.0,Valle de Mexico
+09015,15081,86.0,Valle de Mexico
+09015,15095,39.0,Valle de Mexico
+09015,15099,116.0,Valle de Mexico
+09015,15103,43.0,Valle de Mexico
+09015,15104,1367.0,Valle de Mexico
+09015,15109,152.0,Valle de Mexico
+09015,15121,158.0,Valle de Mexico
+09015,15122,76.0,Valle de Mexico
+09016,09002,4798.0,Valle de Mexico
+09016,09003,3342.0,Valle de Mexico
+09016,09004,4184.0,Valle de Mexico
+09016,09005,2526.0,Valle de Mexico
+09016,09006,676.0,Valle de Mexico
+09016,09007,1511.0,Valle de Mexico
+09016,09008,475.0,Valle de Mexico
+09016,09010,8669.0,Valle de Mexico
+09016,09011,49.0,Valle de Mexico
+09016,09012,1958.0,Valle de Mexico
+09016,09013,215.0,Valle de Mexico
+09016,09014,9178.0,Valle de Mexico
+09016,09015,19127.0,Valle de Mexico
+09016,09016,141613.0,Valle de Mexico
+09016,09017,2190.0,Valle de Mexico
+09016,15011,23.0,Valle de Mexico
+09016,15013,439.0,Valle de Mexico
+09016,15015,30.0,Valle de Mexico
+09016,15020,24.0,Valle de Mexico
+09016,15024,284.0,Valle de Mexico
+09016,15025,97.0,Valle de Mexico
+09016,15029,46.0,Valle de Mexico
+09016,15031,27.0,Valle de Mexico
+09016,15033,349.0,Valle de Mexico
+09016,15037,936.0,Valle de Mexico
+09016,15039,38.0,Valle de Mexico
+09016,15057,3693.0,Valle de Mexico
+09016,15058,389.0,Valle de Mexico
+09016,15070,176.0,Valle de Mexico
+09016,15084,47.0,Valle de Mexico
+09016,15095,24.0,Valle de Mexico
+09016,15099,70.0,Valle de Mexico
+09016,15103,38.0,Valle de Mexico
+09016,15104,1571.0,Valle de Mexico
+09016,15109,259.0,Valle de Mexico
+09016,15120,26.0,Valle de Mexico
+09016,15121,222.0,Valle de Mexico
+09017,09002,2878.0,Valle de Mexico
+09017,09003,4303.0,Valle de Mexico
+09017,09004,1351.0,Valle de Mexico
+09017,09005,7651.0,Valle de Mexico
+09017,09006,3665.0,Valle de Mexico
+09017,09007,4235.0,Valle de Mexico
+09017,09008,211.0,Valle de Mexico
+09017,09009,54.0,Valle de Mexico
+09017,09010,3565.0,Valle de Mexico
+09017,09011,230.0,Valle de Mexico
+09017,09012,2671.0,Valle de Mexico
+09017,09013,391.0,Valle de Mexico
+09017,09014,7687.0,Valle de Mexico
+09017,09015,30929.0,Valle de Mexico
+09017,09016,9609.0,Valle de Mexico
+09017,09017,124996.0,Valle de Mexico
+09017,15013,52.0,Valle de Mexico
+09017,15020,76.0,Valle de Mexico
+09017,15023,25.0,Valle de Mexico
+09017,15024,55.0,Valle de Mexico
+09017,15025,130.0,Valle de Mexico
+09017,15029,52.0,Valle de Mexico
+09017,15031,25.0,Valle de Mexico
+09017,15033,1006.0,Valle de Mexico
+09017,15037,157.0,Valle de Mexico
+09017,15039,79.0,Valle de Mexico
+09017,15057,1225.0,Valle de Mexico
+09017,15058,1264.0,Valle de Mexico
+09017,15070,160.0,Valle de Mexico
+09017,15081,78.0,Valle de Mexico
+09017,15084,26.0,Valle de Mexico
+09017,15092,25.0,Valle de Mexico
+09017,15095,77.0,Valle de Mexico
+09017,15099,183.0,Valle de Mexico
+09017,15104,523.0,Valle de Mexico
+09017,15109,130.0,Valle de Mexico
+09017,15120,25.0,Valle de Mexico
+09017,15121,101.0,Valle de Mexico
+13069,09002,517.0,Valle de Mexico
+13069,09003,164.0,Valle de Mexico
+13069,09004,114.0,Valle de Mexico
+13069,09005,1337.0,Valle de Mexico
+13069,09006,106.0,Valle de Mexico
+13069,09007,314.0,Valle de Mexico
+13069,09008,14.0,Valle de Mexico
+13069,09010,435.0,Valle de Mexico
+13069,09011,171.0,Valle de Mexico
+13069,09012,321.0,Valle de Mexico
+13069,09013,13.0,Valle de Mexico
+13069,09014,485.0,Valle de Mexico
+13069,09015,1470.0,Valle de Mexico
+13069,09016,657.0,Valle de Mexico
+13069,09017,635.0,Valle de Mexico
+13069,13069,45966.0,Valle de Mexico
+13069,15002,43.0,Valle de Mexico
+13069,15010,14.0,Valle de Mexico
+13069,15013,163.0,Valle de Mexico
+13069,15017,26.0,Valle de Mexico
+13069,15020,127.0,Valle de Mexico
+13069,15024,144.0,Valle de Mexico
+13069,15025,47.0,Valle de Mexico
+13069,15033,2821.0,Valle de Mexico
+13069,15035,39.0,Valle de Mexico
+13069,15036,108.0,Valle de Mexico
+13069,15037,30.0,Valle de Mexico
+13069,15039,68.0,Valle de Mexico
+13069,15057,255.0,Valle de Mexico
+13069,15058,164.0,Valle de Mexico
+13069,15059,26.0,Valle de Mexico
+13069,15065,36.0,Valle de Mexico
+13069,15068,14.0,Valle de Mexico
+13069,15070,40.0,Valle de Mexico
+13069,15075,59.0,Valle de Mexico
+13069,15081,2336.0,Valle de Mexico
+13069,15084,240.0,Valle de Mexico
+13069,15092,47.0,Valle de Mexico
+13069,15095,82.0,Valle de Mexico
+13069,15099,60.0,Valle de Mexico
+13069,15100,34.0,Valle de Mexico
+13069,15103,35.0,Valle de Mexico
+13069,15104,430.0,Valle de Mexico
+13069,15108,77.0,Valle de Mexico
+13069,15109,80.0,Valle de Mexico
+13069,15112,16.0,Valle de Mexico
+13069,15120,730.0,Valle de Mexico
+13069,15121,68.0,Valle de Mexico
+13069,15125,33.0,Valle de Mexico
+15002,09002,463.0,Valle de Mexico
+15002,09003,170.0,Valle de Mexico
+15002,09004,54.0,Valle de Mexico
+15002,09005,1343.0,Valle de Mexico
+15002,09006,56.0,Valle de Mexico
+15002,09007,218.0,Valle de Mexico
+15002,09008,21.0,Valle de Mexico
+15002,09009,17.0,Valle de Mexico
+15002,09010,293.0,Valle de Mexico
+15002,09011,77.0,Valle de Mexico
+15002,09012,85.0,Valle de Mexico
+15002,09013,71.0,Valle de Mexico
+15002,09014,290.0,Valle de Mexico
+15002,09015,862.0,Valle de Mexico
+15002,09016,560.0,Valle de Mexico
+15002,09017,428.0,Valle de Mexico
+15002,13069,73.0,Valle de Mexico
+15002,15002,42451.0,Valle de Mexico
+15002,15010,34.0,Valle de Mexico
+15002,15011,116.0,Valle de Mexico
+15002,15013,36.0,Valle de Mexico
+15002,15015,19.0,Valle de Mexico
+15002,15016,88.0,Valle de Mexico
+15002,15020,389.0,Valle de Mexico
+15002,15024,176.0,Valle de Mexico
+15002,15025,38.0,Valle de Mexico
+15002,15029,27.0,Valle de Mexico
+15002,15030,74.0,Valle de Mexico
+15002,15031,10.0,Valle de Mexico
+15002,15033,7253.0,Valle de Mexico
+15002,15037,55.0,Valle de Mexico
+15002,15057,375.0,Valle de Mexico
+15002,15058,144.0,Valle de Mexico
+15002,15061,40.0,Valle de Mexico
+15002,15065,128.0,Valle de Mexico
+15002,15070,78.0,Valle de Mexico
+15002,15075,66.0,Valle de Mexico
+15002,15081,738.0,Valle de Mexico
+15002,15092,921.0,Valle de Mexico
+15002,15095,57.0,Valle de Mexico
+15002,15099,1310.0,Valle de Mexico
+15002,15100,453.0,Valle de Mexico
+15002,15104,309.0,Valle de Mexico
+15002,15108,36.0,Valle de Mexico
+15002,15109,174.0,Valle de Mexico
+15002,15120,160.0,Valle de Mexico
+15002,15121,150.0,Valle de Mexico
+15009,09002,14.0,Valle de Mexico
+15009,09003,27.0,Valle de Mexico
+15009,09004,4.0,Valle de Mexico
+15009,09005,31.0,Valle de Mexico
+15009,09006,24.0,Valle de Mexico
+15009,09007,90.0,Valle de Mexico
+15009,09008,8.0,Valle de Mexico
+15009,09009,12.0,Valle de Mexico
+15009,09010,35.0,Valle de Mexico
+15009,09011,36.0,Valle de Mexico
+15009,09012,37.0,Valle de Mexico
+15009,09013,21.0,Valle de Mexico
+15009,09014,47.0,Valle de Mexico
+15009,09015,26.0,Valle de Mexico
+15009,09016,19.0,Valle de Mexico
+15009,09017,27.0,Valle de Mexico
+15009,15009,14893.0,Valle de Mexico
+15009,15015,87.0,Valle de Mexico
+15009,15017,191.0,Valle de Mexico
+15009,15022,19.0,Valle de Mexico
+15009,15024,4.0,Valle de Mexico
+15009,15025,757.0,Valle de Mexico
+15009,15029,4.0,Valle de Mexico
+15009,15030,3.0,Valle de Mexico
+15009,15031,13.0,Valle de Mexico
+15009,15033,51.0,Valle de Mexico
+15009,15034,12.0,Valle de Mexico
+15009,15037,5.0,Valle de Mexico
+15009,15038,4.0,Valle de Mexico
+15009,15039,223.0,Valle de Mexico
+15009,15050,58.0,Valle de Mexico
+15009,15057,3.0,Valle de Mexico
+15009,15058,70.0,Valle de Mexico
+15009,15059,7.0,Valle de Mexico
+15009,15068,288.0,Valle de Mexico
+15009,15070,56.0,Valle de Mexico
+15009,15081,12.0,Valle de Mexico
+15009,15083,30.0,Valle de Mexico
+15009,15089,36.0,Valle de Mexico
+15009,15094,128.0,Valle de Mexico
+15009,15099,18.0,Valle de Mexico
+15009,15103,265.0,Valle de Mexico
+15009,15104,38.0,Valle de Mexico
+15009,15109,7.0,Valle de Mexico
+15009,15122,90.0,Valle de Mexico
+15010,09003,7.0,Valle de Mexico
+15010,09005,10.0,Valle de Mexico
+15010,09010,8.0,Valle de Mexico
+15010,09011,7.0,Valle de Mexico
+15010,09012,5.0,Valle de Mexico
+15010,09014,9.0,Valle de Mexico
+15010,09015,16.0,Valle de Mexico
+15010,09016,31.0,Valle de Mexico
+15010,09017,7.0,Valle de Mexico
+15010,13069,27.0,Valle de Mexico
+15010,15010,10562.0,Valle de Mexico
+15010,15016,6.0,Valle de Mexico
+15010,15020,4.0,Valle de Mexico
+15010,15024,29.0,Valle de Mexico
+15010,15033,11.0,Valle de Mexico
+15010,15035,244.0,Valle de Mexico
+15010,15036,9.0,Valle de Mexico
+15010,15044,5.0,Valle de Mexico
+15010,15046,3.0,Valle de Mexico
+15010,15053,15.0,Valle de Mexico
+15010,15057,10.0,Valle de Mexico
+15010,15058,6.0,Valle de Mexico
+15010,15059,6.0,Valle de Mexico
+15010,15081,10.0,Valle de Mexico
+15010,15084,3.0,Valle de Mexico
+15010,15091,7.0,Valle de Mexico
+15010,15095,8.0,Valle de Mexico
+15010,15096,303.0,Valle de Mexico
+15010,15099,5.0,Valle de Mexico
+15010,15104,44.0,Valle de Mexico
+15010,15108,12.0,Valle de Mexico
+15010,15109,19.0,Valle de Mexico
+15010,15120,194.0,Valle de Mexico
+15010,15121,35.0,Valle de Mexico
+15011,09002,155.0,Valle de Mexico
+15011,09003,84.0,Valle de Mexico
+15011,09004,30.0,Valle de Mexico
+15011,09005,339.0,Valle de Mexico
+15011,09006,73.0,Valle de Mexico
+15011,09007,181.0,Valle de Mexico
+15011,09008,25.0,Valle de Mexico
+15011,09010,99.0,Valle de Mexico
+15011,09011,12.0,Valle de Mexico
+15011,09012,24.0,Valle de Mexico
+15011,09013,4.0,Valle de Mexico
+15011,09014,110.0,Valle de Mexico
+15011,09015,329.0,Valle de Mexico
+15011,09016,168.0,Valle de Mexico
+15011,09017,154.0,Valle de Mexico
+15011,13069,54.0,Valle de Mexico
+15011,15002,868.0,Valle de Mexico
+15011,15011,17356.0,Valle de Mexico
+15011,15020,63.0,Valle de Mexico
+15011,15024,58.0,Valle de Mexico
+15011,15025,11.0,Valle de Mexico
+15011,15028,163.0,Valle de Mexico
+15011,15029,90.0,Valle de Mexico
+15011,15030,1221.0,Valle de Mexico
+15011,15031,63.0,Valle de Mexico
+15011,15033,2707.0,Valle de Mexico
+15011,15039,72.0,Valle de Mexico
+15011,15057,63.0,Valle de Mexico
+15011,15058,228.0,Valle de Mexico
+15011,15059,5.0,Valle de Mexico
+15011,15065,20.0,Valle de Mexico
+15011,15069,20.0,Valle de Mexico
+15011,15070,70.0,Valle de Mexico
+15011,15081,165.0,Valle de Mexico
+15011,15084,4.0,Valle de Mexico
+15011,15092,26.0,Valle de Mexico
+15011,15093,113.0,Valle de Mexico
+15011,15099,2438.0,Valle de Mexico
+15011,15100,446.0,Valle de Mexico
+15011,15104,152.0,Valle de Mexico
+15011,15109,28.0,Valle de Mexico
+15011,15120,8.0,Valle de Mexico
+15011,15121,8.0,Valle de Mexico
+15013,09002,3380.0,Valle de Mexico
+15013,09003,704.0,Valle de Mexico
+15013,09004,1296.0,Valle de Mexico
+15013,09005,1329.0,Valle de Mexico
+15013,09006,115.0,Valle de Mexico
+15013,09007,471.0,Valle de Mexico
+15013,09008,82.0,Valle de Mexico
+15013,09010,1483.0,Valle de Mexico
+15013,09011,109.0,Valle de Mexico
+15013,09012,829.0,Valle de Mexico
+15013,09013,55.0,Valle de Mexico
+15013,09014,631.0,Valle de Mexico
+15013,09015,2814.0,Valle de Mexico
+15013,09016,5762.0,Valle de Mexico
+15013,09017,438.0,Valle de Mexico
+15013,15013,138572.0,Valle de Mexico
+15013,15020,590.0,Valle de Mexico
+15013,15023,25.0,Valle de Mexico
+15013,15024,2117.0,Valle de Mexico
+15013,15033,741.0,Valle de Mexico
+15013,15035,165.0,Valle de Mexico
+15013,15037,968.0,Valle de Mexico
+15013,15039,27.0,Valle de Mexico
+15013,15046,259.0,Valle de Mexico
+15013,15053,26.0,Valle de Mexico
+15013,15057,14474.0,Valle de Mexico
+15013,15058,79.0,Valle de Mexico
+15013,15060,2143.0,Valle de Mexico
+15013,15070,140.0,Valle de Mexico
+15013,15081,60.0,Valle de Mexico
+15013,15091,131.0,Valle de Mexico
+15013,15092,27.0,Valle de Mexico
+15013,15095,411.0,Valle de Mexico
+15013,15099,170.0,Valle de Mexico
+15013,15104,20014.0,Valle de Mexico
+15013,15108,27.0,Valle de Mexico
+15013,15109,1374.0,Valle de Mexico
+15013,15112,104.0,Valle de Mexico
+15013,15120,105.0,Valle de Mexico
+15013,15121,5064.0,Valle de Mexico
+15013,15122,26.0,Valle de Mexico
+15015,09002,16.0,Valle de Mexico
+15015,09003,22.0,Valle de Mexico
+15015,09004,7.0,Valle de Mexico
+15015,09005,13.0,Valle de Mexico
+15015,09006,33.0,Valle de Mexico
+15015,09007,114.0,Valle de Mexico
+15015,09009,8.0,Valle de Mexico
+15015,09010,50.0,Valle de Mexico
+15015,09011,35.0,Valle de Mexico
+15015,09012,16.0,Valle de Mexico
+15015,09013,34.0,Valle de Mexico
+15015,09014,24.0,Valle de Mexico
+15015,09015,53.0,Valle de Mexico
+15015,09016,26.0,Valle de Mexico
+15015,09017,92.0,Valle de Mexico
+15015,15002,6.0,Valle de Mexico
+15015,15009,529.0,Valle de Mexico
+15015,15013,4.0,Valle de Mexico
+15015,15015,8043.0,Valle de Mexico
+15015,15017,47.0,Valle de Mexico
+15015,15022,4.0,Valle de Mexico
+15015,15025,280.0,Valle de Mexico
+15015,15029,4.0,Valle de Mexico
+15015,15033,11.0,Valle de Mexico
+15015,15034,43.0,Valle de Mexico
+15015,15039,67.0,Valle de Mexico
+15015,15050,37.0,Valle de Mexico
+15015,15057,4.0,Valle de Mexico
+15015,15058,34.0,Valle de Mexico
+15015,15068,845.0,Valle de Mexico
+15015,15070,53.0,Valle de Mexico
+15015,15089,5.0,Valle de Mexico
+15015,15094,126.0,Valle de Mexico
+15015,15099,9.0,Valle de Mexico
+15015,15103,39.0,Valle de Mexico
+15015,15104,5.0,Valle de Mexico
+15015,15121,4.0,Valle de Mexico
+15015,15122,8.0,Valle de Mexico
+15016,09002,28.0,Valle de Mexico
+15016,09003,16.0,Valle de Mexico
+15016,09004,3.0,Valle de Mexico
+15016,09005,39.0,Valle de Mexico
+15016,09006,8.0,Valle de Mexico
+15016,09007,69.0,Valle de Mexico
+15016,09010,17.0,Valle de Mexico
+15016,09012,10.0,Valle de Mexico
+15016,09014,11.0,Valle de Mexico
+15016,09015,40.0,Valle de Mexico
+15016,09016,30.0,Valle de Mexico
+15016,09017,19.0,Valle de Mexico
+15016,13069,66.0,Valle de Mexico
+15016,15002,43.0,Valle de Mexico
+15016,15011,5.0,Valle de Mexico
+15016,15013,11.0,Valle de Mexico
+15016,15016,7568.0,Valle de Mexico
+15016,15020,27.0,Valle de Mexico
+15016,15024,51.0,Valle de Mexico
+15016,15031,9.0,Valle de Mexico
+15016,15033,149.0,Valle de Mexico
+15016,15057,24.0,Valle de Mexico
+15016,15058,9.0,Valle de Mexico
+15016,15061,163.0,Valle de Mexico
+15016,15065,503.0,Valle de Mexico
+15016,15075,59.0,Valle de Mexico
+15016,15081,45.0,Valle de Mexico
+15016,15084,43.0,Valle de Mexico
+15016,15092,93.0,Valle de Mexico
+15016,15095,6.0,Valle de Mexico
+15016,15099,41.0,Valle de Mexico
+15016,15100,5.0,Valle de Mexico
+15016,15104,12.0,Valle de Mexico
+15016,15108,5.0,Valle de Mexico
+15016,15109,47.0,Valle de Mexico
+15016,15112,3.0,Valle de Mexico
+15016,15120,59.0,Valle de Mexico
+15016,15121,44.0,Valle de Mexico
+15017,09002,3.0,Valle de Mexico
+15017,09003,8.0,Valle de Mexico
+15017,09004,6.0,Valle de Mexico
+15017,09005,21.0,Valle de Mexico
+15017,09006,8.0,Valle de Mexico
+15017,09007,40.0,Valle de Mexico
+15017,09008,3.0,Valle de Mexico
+15017,09010,22.0,Valle de Mexico
+15017,09011,17.0,Valle de Mexico
+15017,09012,10.0,Valle de Mexico
+15017,09013,3.0,Valle de Mexico
+15017,09014,7.0,Valle de Mexico
+15017,09015,40.0,Valle de Mexico
+15017,09016,29.0,Valle de Mexico
+15017,09017,6.0,Valle de Mexico
+15017,15009,335.0,Valle de Mexico
+15017,15015,11.0,Valle de Mexico
+15017,15017,2517.0,Valle de Mexico
+15017,15020,2.0,Valle de Mexico
+15017,15022,7.0,Valle de Mexico
+15017,15025,145.0,Valle de Mexico
+15017,15033,8.0,Valle de Mexico
+15017,15034,2.0,Valle de Mexico
+15017,15039,52.0,Valle de Mexico
+15017,15050,12.0,Valle de Mexico
+15017,15057,4.0,Valle de Mexico
+15017,15058,13.0,Valle de Mexico
+15017,15059,6.0,Valle de Mexico
+15017,15068,39.0,Valle de Mexico
+15017,15070,5.0,Valle de Mexico
+15017,15081,3.0,Valle de Mexico
+15017,15083,9.0,Valle de Mexico
+15017,15089,6.0,Valle de Mexico
+15017,15094,23.0,Valle de Mexico
+15017,15095,2.0,Valle de Mexico
+15017,15103,37.0,Valle de Mexico
+15017,15104,15.0,Valle de Mexico
+15017,15120,2.0,Valle de Mexico
+15017,15122,47.0,Valle de Mexico
+15020,09002,1840.0,Valle de Mexico
+15020,09003,567.0,Valle de Mexico
+15020,09004,703.0,Valle de Mexico
+15020,09005,2355.0,Valle de Mexico
+15020,09006,174.0,Valle de Mexico
+15020,09007,409.0,Valle de Mexico
+15020,09008,52.0,Valle de Mexico
+15020,09009,17.0,Valle de Mexico
+15020,09010,1051.0,Valle de Mexico
+15020,09011,148.0,Valle de Mexico
+15020,09012,254.0,Valle de Mexico
+15020,09013,87.0,Valle de Mexico
+15020,09014,1028.0,Valle de Mexico
+15020,09015,2494.0,Valle de Mexico
+15020,09016,2435.0,Valle de Mexico
+15020,09017,514.0,Valle de Mexico
+15020,13069,50.0,Valle de Mexico
+15020,15002,101.0,Valle de Mexico
+15020,15013,1068.0,Valle de Mexico
+15020,15017,16.0,Valle de Mexico
+15020,15020,65695.0,Valle de Mexico
+15020,15024,3377.0,Valle de Mexico
+15020,15025,16.0,Valle de Mexico
+15020,15031,72.0,Valle de Mexico
+15020,15033,5672.0,Valle de Mexico
+15020,15035,86.0,Valle de Mexico
+15020,15037,321.0,Valle de Mexico
+15020,15044,117.0,Valle de Mexico
+15020,15053,68.0,Valle de Mexico
+15020,15057,5118.0,Valle de Mexico
+15020,15058,262.0,Valle de Mexico
+15020,15059,101.0,Valle de Mexico
+15020,15060,17.0,Valle de Mexico
+15020,15070,16.0,Valle de Mexico
+15020,15081,609.0,Valle de Mexico
+15020,15091,83.0,Valle de Mexico
+15020,15095,586.0,Valle de Mexico
+15020,15099,212.0,Valle de Mexico
+15020,15104,6353.0,Valle de Mexico
+15020,15108,1424.0,Valle de Mexico
+15020,15109,8853.0,Valle de Mexico
+15020,15120,207.0,Valle de Mexico
+15020,15121,1538.0,Valle de Mexico
+15020,15122,16.0,Valle de Mexico
+15022,09002,18.0,Valle de Mexico
+15022,09003,14.0,Valle de Mexico
+15022,09004,9.0,Valle de Mexico
+15022,09005,24.0,Valle de Mexico
+15022,09006,37.0,Valle de Mexico
+15022,09007,86.0,Valle de Mexico
+15022,09009,10.0,Valle de Mexico
+15022,09010,12.0,Valle de Mexico
+15022,09011,49.0,Valle de Mexico
+15022,09012,3.0,Valle de Mexico
+15022,09013,5.0,Valle de Mexico
+15022,09014,21.0,Valle de Mexico
+15022,09015,70.0,Valle de Mexico
+15022,09016,27.0,Valle de Mexico
+15022,09017,44.0,Valle de Mexico
+15022,15009,56.0,Valle de Mexico
+15022,15011,4.0,Valle de Mexico
+15022,15013,4.0,Valle de Mexico
+15022,15017,7.0,Valle de Mexico
+15022,15022,2353.0,Valle de Mexico
+15022,15024,2.0,Valle de Mexico
+15022,15025,1075.0,Valle de Mexico
+15022,15029,4.0,Valle de Mexico
+15022,15030,3.0,Valle de Mexico
+15022,15031,4.0,Valle de Mexico
+15022,15033,12.0,Valle de Mexico
+15022,15034,4.0,Valle de Mexico
+15022,15037,4.0,Valle de Mexico
+15022,15039,177.0,Valle de Mexico
+15022,15050,28.0,Valle de Mexico
+15022,15057,11.0,Valle de Mexico
+15022,15058,43.0,Valle de Mexico
+15022,15068,36.0,Valle de Mexico
+15022,15070,53.0,Valle de Mexico
+15022,15075,3.0,Valle de Mexico
+15022,15083,108.0,Valle de Mexico
+15022,15089,19.0,Valle de Mexico
+15022,15094,20.0,Valle de Mexico
+15022,15099,25.0,Valle de Mexico
+15022,15100,4.0,Valle de Mexico
+15022,15103,54.0,Valle de Mexico
+15022,15104,16.0,Valle de Mexico
+15022,15109,10.0,Valle de Mexico
+15022,15122,137.0,Valle de Mexico
+15023,09002,72.0,Valle de Mexico
+15023,09003,5.0,Valle de Mexico
+15023,09005,6.0,Valle de Mexico
+15023,09010,28.0,Valle de Mexico
+15023,09015,6.0,Valle de Mexico
+15023,09016,33.0,Valle de Mexico
+15023,09017,5.0,Valle de Mexico
+15023,15013,55.0,Valle de Mexico
+15023,15016,5.0,Valle de Mexico
+15023,15020,38.0,Valle de Mexico
+15023,15023,8823.0,Valle de Mexico
+15023,15024,928.0,Valle de Mexico
+15023,15033,17.0,Valle de Mexico
+15023,15035,544.0,Valle de Mexico
+15023,15037,12.0,Valle de Mexico
+15023,15053,11.0,Valle de Mexico
+15023,15057,197.0,Valle de Mexico
+15023,15058,10.0,Valle de Mexico
+15023,15065,11.0,Valle de Mexico
+15023,15081,12.0,Valle de Mexico
+15023,15091,611.0,Valle de Mexico
+15023,15095,1516.0,Valle de Mexico
+15023,15096,5.0,Valle de Mexico
+15023,15100,28.0,Valle de Mexico
+15023,15104,328.0,Valle de Mexico
+15023,15108,7.0,Valle de Mexico
+15023,15109,132.0,Valle de Mexico
+15023,15120,88.0,Valle de Mexico
+15023,15121,1813.0,Valle de Mexico
+15024,09002,1151.0,Valle de Mexico
+15024,09003,293.0,Valle de Mexico
+15024,09004,431.0,Valle de Mexico
+15024,09005,360.0,Valle de Mexico
+15024,09006,39.0,Valle de Mexico
+15024,09007,163.0,Valle de Mexico
+15024,09008,39.0,Valle de Mexico
+15024,09010,485.0,Valle de Mexico
+15024,09011,64.0,Valle de Mexico
+15024,09012,129.0,Valle de Mexico
+15024,09013,14.0,Valle de Mexico
+15024,09014,450.0,Valle de Mexico
+15024,09015,1465.0,Valle de Mexico
+15024,09016,1571.0,Valle de Mexico
+15024,09017,133.0,Valle de Mexico
+15024,13069,34.0,Valle de Mexico
+15024,15002,19.0,Valle de Mexico
+15024,15009,39.0,Valle de Mexico
+15024,15013,1136.0,Valle de Mexico
+15024,15020,415.0,Valle de Mexico
+15024,15023,80.0,Valle de Mexico
+15024,15024,44268.0,Valle de Mexico
+15024,15025,18.0,Valle de Mexico
+15024,15033,431.0,Valle de Mexico
+15024,15035,165.0,Valle de Mexico
+15024,15037,155.0,Valle de Mexico
+15024,15053,850.0,Valle de Mexico
+15024,15057,2465.0,Valle de Mexico
+15024,15058,71.0,Valle de Mexico
+15024,15059,35.0,Valle de Mexico
+15024,15060,89.0,Valle de Mexico
+15024,15070,15.0,Valle de Mexico
+15024,15075,36.0,Valle de Mexico
+15024,15081,19.0,Valle de Mexico
+15024,15089,37.0,Valle de Mexico
+15024,15091,679.0,Valle de Mexico
+15024,15095,1658.0,Valle de Mexico
+15024,15099,111.0,Valle de Mexico
+15024,15100,196.0,Valle de Mexico
+15024,15104,3187.0,Valle de Mexico
+15024,15108,986.0,Valle de Mexico
+15024,15109,3647.0,Valle de Mexico
+15024,15120,336.0,Valle de Mexico
+15024,15121,8567.0,Valle de Mexico
+15024,15122,19.0,Valle de Mexico
+15025,09002,623.0,Valle de Mexico
+15025,09003,2450.0,Valle de Mexico
+15025,09004,381.0,Valle de Mexico
+15025,09005,777.0,Valle de Mexico
+15025,09006,1639.0,Valle de Mexico
+15025,09007,6964.0,Valle de Mexico
+15025,09008,189.0,Valle de Mexico
+15025,09009,311.0,Valle de Mexico
+15025,09010,1015.0,Valle de Mexico
+15025,09011,2112.0,Valle de Mexico
+15025,09012,934.0,Valle de Mexico
+15025,09013,682.0,Valle de Mexico
+15025,09014,2018.0,Valle de Mexico
+15025,09015,3605.0,Valle de Mexico
+15025,09016,1743.0,Valle de Mexico
+15025,09017,2081.0,Valle de Mexico
+15025,15009,527.0,Valle de Mexico
+15025,15013,68.0,Valle de Mexico
+15025,15022,139.0,Valle de Mexico
+15025,15024,5.0,Valle de Mexico
+15025,15025,106210.0,Valle de Mexico
+15025,15028,17.0,Valle de Mexico
+15025,15029,107.0,Valle de Mexico
+15025,15031,154.0,Valle de Mexico
+15025,15033,322.0,Valle de Mexico
+15025,15035,19.0,Valle de Mexico
+15025,15037,44.0,Valle de Mexico
+15025,15039,3433.0,Valle de Mexico
+15025,15050,200.0,Valle de Mexico
+15025,15057,471.0,Valle de Mexico
+15025,15058,842.0,Valle de Mexico
+15025,15061,23.0,Valle de Mexico
+15025,15068,23.0,Valle de Mexico
+15025,15070,679.0,Valle de Mexico
+15025,15075,15.0,Valle de Mexico
+15025,15083,134.0,Valle de Mexico
+15025,15094,42.0,Valle de Mexico
+15025,15099,425.0,Valle de Mexico
+15025,15103,206.0,Valle de Mexico
+15025,15104,344.0,Valle de Mexico
+15025,15108,38.0,Valle de Mexico
+15025,15109,44.0,Valle de Mexico
+15025,15120,23.0,Valle de Mexico
+15025,15121,45.0,Valle de Mexico
+15025,15122,1743.0,Valle de Mexico
+15028,09002,17.0,Valle de Mexico
+15028,09003,20.0,Valle de Mexico
+15028,09004,6.0,Valle de Mexico
+15028,09005,79.0,Valle de Mexico
+15028,09006,18.0,Valle de Mexico
+15028,09007,49.0,Valle de Mexico
+15028,09008,5.0,Valle de Mexico
+15028,09010,36.0,Valle de Mexico
+15028,09011,10.0,Valle de Mexico
+15028,09012,6.0,Valle de Mexico
+15028,09013,9.0,Valle de Mexico
+15028,09014,31.0,Valle de Mexico
+15028,09015,85.0,Valle de Mexico
+15028,09016,64.0,Valle de Mexico
+15028,09017,39.0,Valle de Mexico
+15028,15002,127.0,Valle de Mexico
+15028,15011,141.0,Valle de Mexico
+15028,15020,43.0,Valle de Mexico
+15028,15023,9.0,Valle de Mexico
+15028,15024,9.0,Valle de Mexico
+15028,15025,6.0,Valle de Mexico
+15028,15028,7102.0,Valle de Mexico
+15028,15029,36.0,Valle de Mexico
+15028,15030,1221.0,Valle de Mexico
+15028,15031,37.0,Valle de Mexico
+15028,15033,233.0,Valle de Mexico
+15028,15035,5.0,Valle de Mexico
+15028,15037,6.0,Valle de Mexico
+15028,15039,26.0,Valle de Mexico
+15028,15057,8.0,Valle de Mexico
+15028,15058,25.0,Valle de Mexico
+15028,15060,5.0,Valle de Mexico
+15028,15065,7.0,Valle de Mexico
+15028,15069,88.0,Valle de Mexico
+15028,15070,20.0,Valle de Mexico
+15028,15075,12.0,Valle de Mexico
+15028,15081,58.0,Valle de Mexico
+15028,15092,28.0,Valle de Mexico
+15028,15093,90.0,Valle de Mexico
+15028,15095,11.0,Valle de Mexico
+15028,15099,1612.0,Valle de Mexico
+15028,15100,169.0,Valle de Mexico
+15028,15104,38.0,Valle de Mexico
+15028,15109,8.0,Valle de Mexico
+15028,15120,7.0,Valle de Mexico
+15028,15121,6.0,Valle de Mexico
+15029,09002,291.0,Valle de Mexico
+15029,09003,837.0,Valle de Mexico
+15029,09004,316.0,Valle de Mexico
+15029,09005,530.0,Valle de Mexico
+15029,09006,1248.0,Valle de Mexico
+15029,09007,4402.0,Valle de Mexico
+15029,09008,188.0,Valle de Mexico
+15029,09009,36.0,Valle de Mexico
+15029,09010,971.0,Valle de Mexico
+15029,09011,593.0,Valle de Mexico
+15029,09012,507.0,Valle de Mexico
+15029,09013,56.0,Valle de Mexico
+15029,09014,897.0,Valle de Mexico
+15029,09015,3307.0,Valle de Mexico
+15029,09016,1360.0,Valle de Mexico
+15029,09017,1458.0,Valle de Mexico
+15029,15002,52.0,Valle de Mexico
+15029,15011,2.0,Valle de Mexico
+15029,15013,2.0,Valle de Mexico
+15029,15024,38.0,Valle de Mexico
+15029,15025,365.0,Valle de Mexico
+15029,15029,44707.0,Valle de Mexico
+15029,15030,33.0,Valle de Mexico
+15029,15031,2073.0,Valle de Mexico
+15029,15033,396.0,Valle de Mexico
+15029,15035,2.0,Valle de Mexico
+15029,15037,62.0,Valle de Mexico
+15029,15039,451.0,Valle de Mexico
+15029,15046,68.0,Valle de Mexico
+15029,15057,334.0,Valle de Mexico
+15029,15058,1484.0,Valle de Mexico
+15029,15070,2017.0,Valle de Mexico
+15029,15081,66.0,Valle de Mexico
+15029,15092,38.0,Valle de Mexico
+15029,15099,3328.0,Valle de Mexico
+15029,15100,48.0,Valle de Mexico
+15029,15103,2.0,Valle de Mexico
+15029,15104,401.0,Valle de Mexico
+15029,15108,3.0,Valle de Mexico
+15029,15109,29.0,Valle de Mexico
+15029,15120,75.0,Valle de Mexico
+15029,15121,29.0,Valle de Mexico
+15029,15122,259.0,Valle de Mexico
+15029,15125,29.0,Valle de Mexico
+15030,09002,5.0,Valle de Mexico
+15030,09003,42.0,Valle de Mexico
+15030,09004,6.0,Valle de Mexico
+15030,09005,40.0,Valle de Mexico
+15030,09006,8.0,Valle de Mexico
+15030,09007,25.0,Valle de Mexico
+15030,09010,19.0,Valle de Mexico
+15030,09012,4.0,Valle de Mexico
+15030,09013,13.0,Valle de Mexico
+15030,09014,39.0,Valle de Mexico
+15030,09015,91.0,Valle de Mexico
+15030,09016,28.0,Valle de Mexico
+15030,09017,32.0,Valle de Mexico
+15030,13069,5.0,Valle de Mexico
+15030,15002,65.0,Valle de Mexico
+15030,15011,219.0,Valle de Mexico
+15030,15020,5.0,Valle de Mexico
+15030,15024,9.0,Valle de Mexico
+15030,15025,4.0,Valle de Mexico
+15030,15028,152.0,Valle de Mexico
+15030,15029,16.0,Valle de Mexico
+15030,15030,10250.0,Valle de Mexico
+15030,15031,59.0,Valle de Mexico
+15030,15033,124.0,Valle de Mexico
+15030,15039,10.0,Valle de Mexico
+15030,15057,21.0,Valle de Mexico
+15030,15058,32.0,Valle de Mexico
+15030,15065,1.0,Valle de Mexico
+15030,15069,16.0,Valle de Mexico
+15030,15070,18.0,Valle de Mexico
+15030,15075,5.0,Valle de Mexico
+15030,15081,20.0,Valle de Mexico
+15030,15092,15.0,Valle de Mexico
+15030,15093,55.0,Valle de Mexico
+15030,15095,10.0,Valle de Mexico
+15030,15099,704.0,Valle de Mexico
+15030,15100,74.0,Valle de Mexico
+15030,15104,15.0,Valle de Mexico
+15030,15108,8.0,Valle de Mexico
+15030,15109,11.0,Valle de Mexico
+15030,15120,9.0,Valle de Mexico
+15030,15121,10.0,Valle de Mexico
+15031,09002,982.0,Valle de Mexico
+15031,09003,1935.0,Valle de Mexico
+15031,09004,230.0,Valle de Mexico
+15031,09005,1515.0,Valle de Mexico
+15031,09006,3034.0,Valle de Mexico
+15031,09007,7528.0,Valle de Mexico
+15031,09008,56.0,Valle de Mexico
+15031,09009,28.0,Valle de Mexico
+15031,09010,1837.0,Valle de Mexico
+15031,09011,503.0,Valle de Mexico
+15031,09012,1503.0,Valle de Mexico
+15031,09013,293.0,Valle de Mexico
+15031,09014,2624.0,Valle de Mexico
+15031,09015,6909.0,Valle de Mexico
+15031,09016,3194.0,Valle de Mexico
+15031,09017,3424.0,Valle de Mexico
+15031,13069,1.0,Valle de Mexico
+15031,15002,28.0,Valle de Mexico
+15031,15009,29.0,Valle de Mexico
+15031,15013,85.0,Valle de Mexico
+15031,15015,31.0,Valle de Mexico
+15031,15020,28.0,Valle de Mexico
+15031,15024,36.0,Valle de Mexico
+15031,15025,986.0,Valle de Mexico
+15031,15029,1760.0,Valle de Mexico
+15031,15030,58.0,Valle de Mexico
+15031,15031,153625.0,Valle de Mexico
+15031,15033,1106.0,Valle de Mexico
+15031,15037,179.0,Valle de Mexico
+15031,15039,724.0,Valle de Mexico
+15031,15053,29.0,Valle de Mexico
+15031,15057,662.0,Valle de Mexico
+15031,15058,16660.0,Valle de Mexico
+15031,15068,29.0,Valle de Mexico
+15031,15070,2055.0,Valle de Mexico
+15031,15081,62.0,Valle de Mexico
+15031,15095,28.0,Valle de Mexico
+15031,15099,2493.0,Valle de Mexico
+15031,15104,455.0,Valle de Mexico
+15031,15109,89.0,Valle de Mexico
+15031,15120,115.0,Valle de Mexico
+15031,15121,117.0,Valle de Mexico
+15031,15122,172.0,Valle de Mexico
+15033,09002,11195.0,Valle de Mexico
+15033,09003,5192.0,Valle de Mexico
+15033,09004,2002.0,Valle de Mexico
+15033,09005,36887.0,Valle de Mexico
+15033,09006,3249.0,Valle de Mexico
+15033,09007,4975.0,Valle de Mexico
+15033,09008,535.0,Valle de Mexico
+15033,09009,1.0,Valle de Mexico
+15033,09010,6106.0,Valle de Mexico
+15033,09011,768.0,Valle de Mexico
+15033,09012,2981.0,Valle de Mexico
+15033,09013,725.0,Valle de Mexico
+15033,09014,12695.0,Valle de Mexico
+15033,09015,39937.0,Valle de Mexico
+15033,09016,18544.0,Valle de Mexico
+15033,09017,14422.0,Valle de Mexico
+15033,13069,688.0,Valle de Mexico
+15033,15002,1247.0,Valle de Mexico
+15033,15011,74.0,Valle de Mexico
+15033,15013,682.0,Valle de Mexico
+15033,15016,159.0,Valle de Mexico
+15033,15020,4823.0,Valle de Mexico
+15033,15024,1876.0,Valle de Mexico
+15033,15025,236.0,Valle de Mexico
+15033,15029,148.0,Valle de Mexico
+15033,15030,156.0,Valle de Mexico
+15033,15031,301.0,Valle de Mexico
+15033,15033,437324.0,Valle de Mexico
+15033,15037,310.0,Valle de Mexico
+15033,15039,247.0,Valle de Mexico
+15033,15044,73.0,Valle de Mexico
+15033,15053,75.0,Valle de Mexico
+15033,15057,5611.0,Valle de Mexico
+15033,15058,5290.0,Valle de Mexico
+15033,15059,1.0,Valle de Mexico
+15033,15060,80.0,Valle de Mexico
+15033,15065,76.0,Valle de Mexico
+15033,15070,149.0,Valle de Mexico
+15033,15075,1.0,Valle de Mexico
+15033,15081,6115.0,Valle de Mexico
+15033,15091,78.0,Valle de Mexico
+15033,15092,151.0,Valle de Mexico
+15033,15093,74.0,Valle de Mexico
+15033,15095,543.0,Valle de Mexico
+15033,15099,1893.0,Valle de Mexico
+15033,15100,232.0,Valle de Mexico
+15033,15104,7297.0,Valle de Mexico
+15033,15108,456.0,Valle de Mexico
+15033,15109,4321.0,Valle de Mexico
+15033,15120,1159.0,Valle de Mexico
+15033,15121,756.0,Valle de Mexico
+15034,09002,1.0,Valle de Mexico
+15034,09003,14.0,Valle de Mexico
+15034,09004,1.0,Valle de Mexico
+15034,09006,16.0,Valle de Mexico
+15034,09007,77.0,Valle de Mexico
+15034,09009,2.0,Valle de Mexico
+15034,09010,5.0,Valle de Mexico
+15034,09011,3.0,Valle de Mexico
+15034,09012,18.0,Valle de Mexico
+15034,09013,4.0,Valle de Mexico
+15034,09014,16.0,Valle de Mexico
+15034,09015,37.0,Valle de Mexico
+15034,09016,24.0,Valle de Mexico
+15034,09017,17.0,Valle de Mexico
+15034,15009,79.0,Valle de Mexico
+15034,15013,4.0,Valle de Mexico
+15034,15015,68.0,Valle de Mexico
+15034,15017,2.0,Valle de Mexico
+15034,15025,55.0,Valle de Mexico
+15034,15031,4.0,Valle de Mexico
+15034,15033,12.0,Valle de Mexico
+15034,15034,2701.0,Valle de Mexico
+15034,15037,2.0,Valle de Mexico
+15034,15039,30.0,Valle de Mexico
+15034,15050,6.0,Valle de Mexico
+15034,15057,10.0,Valle de Mexico
+15034,15058,28.0,Valle de Mexico
+15034,15068,237.0,Valle de Mexico
+15034,15070,4.0,Valle de Mexico
+15034,15081,6.0,Valle de Mexico
+15034,15083,9.0,Valle de Mexico
+15034,15089,2.0,Valle de Mexico
+15034,15094,68.0,Valle de Mexico
+15034,15095,4.0,Valle de Mexico
+15034,15099,4.0,Valle de Mexico
+15034,15103,8.0,Valle de Mexico
+15034,15104,4.0,Valle de Mexico
+15034,15109,1.0,Valle de Mexico
+15034,15120,2.0,Valle de Mexico
+15034,15122,16.0,Valle de Mexico
+15035,09002,456.0,Valle de Mexico
+15035,09003,49.0,Valle de Mexico
+15035,09004,74.0,Valle de Mexico
+15035,09005,315.0,Valle de Mexico
+15035,09006,13.0,Valle de Mexico
+15035,09007,118.0,Valle de Mexico
+15035,09008,12.0,Valle de Mexico
+15035,09010,182.0,Valle de Mexico
+15035,09012,119.0,Valle de Mexico
+15035,09014,233.0,Valle de Mexico
+15035,09015,271.0,Valle de Mexico
+15035,09016,718.0,Valle de Mexico
+15035,09017,12.0,Valle de Mexico
+15035,13069,13.0,Valle de Mexico
+15035,15010,54.0,Valle de Mexico
+15035,15013,301.0,Valle de Mexico
+15035,15016,79.0,Valle de Mexico
+15035,15020,189.0,Valle de Mexico
+15035,15023,252.0,Valle de Mexico
+15035,15024,2605.0,Valle de Mexico
+15035,15025,13.0,Valle de Mexico
+15035,15033,181.0,Valle de Mexico
+15035,15035,41957.0,Valle de Mexico
+15035,15037,37.0,Valle de Mexico
+15035,15057,1417.0,Valle de Mexico
+15035,15058,26.0,Valle de Mexico
+15035,15059,30.0,Valle de Mexico
+15035,15060,41.0,Valle de Mexico
+15035,15070,14.0,Valle de Mexico
+15035,15081,133.0,Valle de Mexico
+15035,15091,652.0,Valle de Mexico
+15035,15095,4404.0,Valle de Mexico
+15035,15096,27.0,Valle de Mexico
+15035,15099,12.0,Valle de Mexico
+15035,15100,53.0,Valle de Mexico
+15035,15104,1630.0,Valle de Mexico
+15035,15108,25.0,Valle de Mexico
+15035,15109,500.0,Valle de Mexico
+15035,15112,13.0,Valle de Mexico
+15035,15120,674.0,Valle de Mexico
+15035,15121,3080.0,Valle de Mexico
+15036,09002,35.0,Valle de Mexico
+15036,09003,41.0,Valle de Mexico
+15036,09004,14.0,Valle de Mexico
+15036,09005,184.0,Valle de Mexico
+15036,09006,12.0,Valle de Mexico
+15036,09007,113.0,Valle de Mexico
+15036,09008,8.0,Valle de Mexico
+15036,09010,56.0,Valle de Mexico
+15036,09012,27.0,Valle de Mexico
+15036,09014,103.0,Valle de Mexico
+15036,09015,116.0,Valle de Mexico
+15036,09016,87.0,Valle de Mexico
+15036,09017,6.0,Valle de Mexico
+15036,13069,2291.0,Valle de Mexico
+15036,15002,8.0,Valle de Mexico
+15036,15010,86.0,Valle de Mexico
+15036,15013,11.0,Valle de Mexico
+15036,15016,7.0,Valle de Mexico
+15036,15023,7.0,Valle de Mexico
+15036,15024,170.0,Valle de Mexico
+15036,15025,13.0,Valle de Mexico
+15036,15030,5.0,Valle de Mexico
+15036,15033,335.0,Valle de Mexico
+15036,15035,24.0,Valle de Mexico
+15036,15036,11374.0,Valle de Mexico
+15036,15037,13.0,Valle de Mexico
+15036,15053,7.0,Valle de Mexico
+15036,15057,70.0,Valle de Mexico
+15036,15058,13.0,Valle de Mexico
+15036,15059,14.0,Valle de Mexico
+15036,15070,6.0,Valle de Mexico
+15036,15081,610.0,Valle de Mexico
+15036,15091,50.0,Valle de Mexico
+15036,15092,21.0,Valle de Mexico
+15036,15095,30.0,Valle de Mexico
+15036,15096,106.0,Valle de Mexico
+15036,15099,51.0,Valle de Mexico
+15036,15104,86.0,Valle de Mexico
+15036,15108,33.0,Valle de Mexico
+15036,15109,65.0,Valle de Mexico
+15036,15120,938.0,Valle de Mexico
+15036,15121,40.0,Valle de Mexico
+15037,09002,527.0,Valle de Mexico
+15037,09003,450.0,Valle de Mexico
+15037,09004,3813.0,Valle de Mexico
+15037,09005,256.0,Valle de Mexico
+15037,09006,108.0,Valle de Mexico
+15037,09007,152.0,Valle de Mexico
+15037,09008,69.0,Valle de Mexico
+15037,09009,12.0,Valle de Mexico
+15037,09010,1890.0,Valle de Mexico
+15037,09011,204.0,Valle de Mexico
+15037,09012,188.0,Valle de Mexico
+15037,09013,12.0,Valle de Mexico
+15037,09014,656.0,Valle de Mexico
+15037,09015,1466.0,Valle de Mexico
+15037,09016,7317.0,Valle de Mexico
+15037,09017,27.0,Valle de Mexico
+15037,15013,303.0,Valle de Mexico
+15037,15020,23.0,Valle de Mexico
+15037,15033,195.0,Valle de Mexico
+15037,15035,12.0,Valle de Mexico
+15037,15037,86149.0,Valle de Mexico
+15037,15057,6832.0,Valle de Mexico
+15037,15058,38.0,Valle de Mexico
+15037,15070,101.0,Valle de Mexico
+15037,15081,43.0,Valle de Mexico
+15037,15099,12.0,Valle de Mexico
+15037,15104,599.0,Valle de Mexico
+15037,15120,11.0,Valle de Mexico
+15037,15121,47.0,Valle de Mexico
+15038,09002,63.0,Valle de Mexico
+15038,09003,10.0,Valle de Mexico
+15038,09004,2.0,Valle de Mexico
+15038,09005,14.0,Valle de Mexico
+15038,09006,2.0,Valle de Mexico
+15038,09007,7.0,Valle de Mexico
+15038,09008,3.0,Valle de Mexico
+15038,09010,19.0,Valle de Mexico
+15038,09011,4.0,Valle de Mexico
+15038,09012,16.0,Valle de Mexico
+15038,09014,4.0,Valle de Mexico
+15038,09015,10.0,Valle de Mexico
+15038,09016,41.0,Valle de Mexico
+15038,09017,6.0,Valle de Mexico
+15038,13069,2.0,Valle de Mexico
+15038,15010,2.0,Valle de Mexico
+15038,15013,474.0,Valle de Mexico
+15038,15020,2.0,Valle de Mexico
+15038,15023,5.0,Valle de Mexico
+15038,15024,32.0,Valle de Mexico
+15038,15033,7.0,Valle de Mexico
+15038,15037,15.0,Valle de Mexico
+15038,15038,2360.0,Valle de Mexico
+15038,15046,82.0,Valle de Mexico
+15038,15057,251.0,Valle de Mexico
+15038,15058,2.0,Valle de Mexico
+15038,15059,34.0,Valle de Mexico
+15038,15060,597.0,Valle de Mexico
+15038,15092,6.0,Valle de Mexico
+15038,15095,10.0,Valle de Mexico
+15038,15099,2.0,Valle de Mexico
+15038,15104,301.0,Valle de Mexico
+15038,15108,3.0,Valle de Mexico
+15038,15109,21.0,Valle de Mexico
+15038,15112,2.0,Valle de Mexico
+15038,15121,15.0,Valle de Mexico
+15039,09002,1419.0,Valle de Mexico
+15039,09003,2611.0,Valle de Mexico
+15039,09004,500.0,Valle de Mexico
+15039,09005,2623.0,Valle de Mexico
+15039,09006,3812.0,Valle de Mexico
+15039,09007,10472.0,Valle de Mexico
+15039,09008,314.0,Valle de Mexico
+15039,09009,77.0,Valle de Mexico
+15039,09010,2344.0,Valle de Mexico
+15039,09011,1618.0,Valle de Mexico
+15039,09012,1541.0,Valle de Mexico
+15039,09013,489.0,Valle de Mexico
+15039,09014,3965.0,Valle de Mexico
+15039,09015,9866.0,Valle de Mexico
+15039,09016,4451.0,Valle de Mexico
+15039,09017,4983.0,Valle de Mexico
+15039,13069,25.0,Valle de Mexico
+15039,15002,13.0,Valle de Mexico
+15039,15009,235.0,Valle de Mexico
+15039,15010,27.0,Valle de Mexico
+15039,15013,52.0,Valle de Mexico
+15039,15015,23.0,Valle de Mexico
+15039,15020,38.0,Valle de Mexico
+15039,15022,75.0,Valle de Mexico
+15039,15024,45.0,Valle de Mexico
+15039,15025,5346.0,Valle de Mexico
+15039,15029,411.0,Valle de Mexico
+15039,15030,117.0,Valle de Mexico
+15039,15031,1054.0,Valle de Mexico
+15039,15033,748.0,Valle de Mexico
+15039,15035,73.0,Valle de Mexico
+15039,15037,276.0,Valle de Mexico
+15039,15039,129136.0,Valle de Mexico
+15039,15050,22.0,Valle de Mexico
+15039,15053,26.0,Valle de Mexico
+15039,15057,797.0,Valle de Mexico
+15039,15058,3787.0,Valle de Mexico
+15039,15068,89.0,Valle de Mexico
+15039,15070,3051.0,Valle de Mexico
+15039,15081,25.0,Valle de Mexico
+15039,15083,104.0,Valle de Mexico
+15039,15091,7.0,Valle de Mexico
+15039,15092,96.0,Valle de Mexico
+15039,15093,28.0,Valle de Mexico
+15039,15095,24.0,Valle de Mexico
+15039,15099,1024.0,Valle de Mexico
+15039,15100,24.0,Valle de Mexico
+15039,15103,54.0,Valle de Mexico
+15039,15104,465.0,Valle de Mexico
+15039,15109,148.0,Valle de Mexico
+15039,15120,31.0,Valle de Mexico
+15039,15121,172.0,Valle de Mexico
+15039,15122,1487.0,Valle de Mexico
+15044,09002,126.0,Valle de Mexico
+15044,09003,47.0,Valle de Mexico
+15044,09004,18.0,Valle de Mexico
+15044,09005,156.0,Valle de Mexico
+15044,09006,15.0,Valle de Mexico
+15044,09007,36.0,Valle de Mexico
+15044,09008,8.0,Valle de Mexico
+15044,09010,100.0,Valle de Mexico
+15044,09011,5.0,Valle de Mexico
+15044,09012,27.0,Valle de Mexico
+15044,09013,14.0,Valle de Mexico
+15044,09014,103.0,Valle de Mexico
+15044,09015,310.0,Valle de Mexico
+15044,09016,148.0,Valle de Mexico
+15044,09017,73.0,Valle de Mexico
+15044,13069,33.0,Valle de Mexico
+15044,15002,4.0,Valle de Mexico
+15044,15010,5.0,Valle de Mexico
+15044,15013,92.0,Valle de Mexico
+15044,15020,452.0,Valle de Mexico
+15044,15024,289.0,Valle de Mexico
+15044,15025,4.0,Valle de Mexico
+15044,15033,554.0,Valle de Mexico
+15044,15035,16.0,Valle de Mexico
+15044,15036,11.0,Valle de Mexico
+15044,15037,24.0,Valle de Mexico
+15044,15044,5793.0,Valle de Mexico
+15044,15053,17.0,Valle de Mexico
+15044,15057,212.0,Valle de Mexico
+15044,15058,20.0,Valle de Mexico
+15044,15059,355.0,Valle de Mexico
+15044,15070,4.0,Valle de Mexico
+15044,15081,194.0,Valle de Mexico
+15044,15091,85.0,Valle de Mexico
+15044,15095,110.0,Valle de Mexico
+15044,15096,10.0,Valle de Mexico
+15044,15099,8.0,Valle de Mexico
+15044,15104,320.0,Valle de Mexico
+15044,15108,55.0,Valle de Mexico
+15044,15109,759.0,Valle de Mexico
+15044,15120,292.0,Valle de Mexico
+15044,15121,117.0,Valle de Mexico
+15044,15125,23.0,Valle de Mexico
+15046,09002,71.0,Valle de Mexico
+15046,09003,10.0,Valle de Mexico
+15046,09004,20.0,Valle de Mexico
+15046,09005,15.0,Valle de Mexico
+15046,09007,3.0,Valle de Mexico
+15046,09008,3.0,Valle de Mexico
+15046,09010,20.0,Valle de Mexico
+15046,09011,6.0,Valle de Mexico
+15046,09012,5.0,Valle de Mexico
+15046,09014,8.0,Valle de Mexico
+15046,09015,10.0,Valle de Mexico
+15046,09016,82.0,Valle de Mexico
+15046,15002,3.0,Valle de Mexico
+15046,15013,204.0,Valle de Mexico
+15046,15020,9.0,Valle de Mexico
+15046,15024,26.0,Valle de Mexico
+15046,15033,20.0,Valle de Mexico
+15046,15037,74.0,Valle de Mexico
+15046,15038,24.0,Valle de Mexico
+15046,15046,4535.0,Valle de Mexico
+15046,15057,2137.0,Valle de Mexico
+15046,15058,13.0,Valle de Mexico
+15046,15060,23.0,Valle de Mexico
+15046,15095,21.0,Valle de Mexico
+15046,15104,168.0,Valle de Mexico
+15046,15108,6.0,Valle de Mexico
+15046,15109,25.0,Valle de Mexico
+15046,15112,3.0,Valle de Mexico
+15046,15121,15.0,Valle de Mexico
+15050,09003,3.0,Valle de Mexico
+15050,09004,5.0,Valle de Mexico
+15050,09005,9.0,Valle de Mexico
+15050,09006,10.0,Valle de Mexico
+15050,09007,25.0,Valle de Mexico
+15050,09008,2.0,Valle de Mexico
+15050,09009,31.0,Valle de Mexico
+15050,09010,3.0,Valle de Mexico
+15050,09011,21.0,Valle de Mexico
+15050,09012,25.0,Valle de Mexico
+15050,09013,11.0,Valle de Mexico
+15050,09014,8.0,Valle de Mexico
+15050,09015,21.0,Valle de Mexico
+15050,09016,16.0,Valle de Mexico
+15050,09017,9.0,Valle de Mexico
+15050,15002,6.0,Valle de Mexico
+15050,15009,98.0,Valle de Mexico
+15050,15015,10.0,Valle de Mexico
+15050,15017,9.0,Valle de Mexico
+15050,15022,8.0,Valle de Mexico
+15050,15025,491.0,Valle de Mexico
+15050,15031,7.0,Valle de Mexico
+15050,15033,15.0,Valle de Mexico
+15050,15034,16.0,Valle de Mexico
+15050,15035,2.0,Valle de Mexico
+15050,15039,111.0,Valle de Mexico
+15050,15050,7458.0,Valle de Mexico
+15050,15058,18.0,Valle de Mexico
+15050,15068,85.0,Valle de Mexico
+15050,15070,4.0,Valle de Mexico
+15050,15075,3.0,Valle de Mexico
+15050,15083,100.0,Valle de Mexico
+15050,15089,62.0,Valle de Mexico
+15050,15094,45.0,Valle de Mexico
+15050,15099,14.0,Valle de Mexico
+15050,15103,18.0,Valle de Mexico
+15050,15104,6.0,Valle de Mexico
+15050,15109,6.0,Valle de Mexico
+15050,15120,3.0,Valle de Mexico
+15050,15121,2.0,Valle de Mexico
+15050,15122,19.0,Valle de Mexico
+15053,09002,87.0,Valle de Mexico
+15053,09003,13.0,Valle de Mexico
+15053,09004,13.0,Valle de Mexico
+15053,09005,66.0,Valle de Mexico
+15053,09006,14.0,Valle de Mexico
+15053,09007,15.0,Valle de Mexico
+15053,09010,43.0,Valle de Mexico
+15053,09012,7.0,Valle de Mexico
+15053,09013,7.0,Valle de Mexico
+15053,09014,10.0,Valle de Mexico
+15053,09015,120.0,Valle de Mexico
+15053,09016,133.0,Valle de Mexico
+15053,09017,23.0,Valle de Mexico
+15053,13069,7.0,Valle de Mexico
+15053,15002,6.0,Valle de Mexico
+15053,15010,10.0,Valle de Mexico
+15053,15013,193.0,Valle de Mexico
+15053,15016,14.0,Valle de Mexico
+15053,15020,214.0,Valle de Mexico
+15053,15023,15.0,Valle de Mexico
+15053,15024,3775.0,Valle de Mexico
+15053,15025,8.0,Valle de Mexico
+15053,15033,112.0,Valle de Mexico
+15053,15035,127.0,Valle de Mexico
+15053,15036,14.0,Valle de Mexico
+15053,15037,21.0,Valle de Mexico
+15053,15044,15.0,Valle de Mexico
+15053,15053,12539.0,Valle de Mexico
+15053,15057,385.0,Valle de Mexico
+15053,15058,20.0,Valle de Mexico
+15053,15059,57.0,Valle de Mexico
+15053,15060,21.0,Valle de Mexico
+15053,15081,52.0,Valle de Mexico
+15053,15091,155.0,Valle de Mexico
+15053,15095,367.0,Valle de Mexico
+15053,15099,8.0,Valle de Mexico
+15053,15100,9.0,Valle de Mexico
+15053,15104,727.0,Valle de Mexico
+15053,15108,1074.0,Valle de Mexico
+15053,15109,997.0,Valle de Mexico
+15053,15120,332.0,Valle de Mexico
+15053,15121,2213.0,Valle de Mexico
+15057,09002,5160.0,Valle de Mexico
+15057,09003,1743.0,Valle de Mexico
+15057,09004,3788.0,Valle de Mexico
+15057,09005,1873.0,Valle de Mexico
+15057,09006,309.0,Valle de Mexico
+15057,09007,743.0,Valle de Mexico
+15057,09008,333.0,Valle de Mexico
+15057,09010,3373.0,Valle de Mexico
+15057,09011,235.0,Valle de Mexico
+15057,09012,1864.0,Valle de Mexico
+15057,09013,496.0,Valle de Mexico
+15057,09014,3429.0,Valle de Mexico
+15057,09015,10550.0,Valle de Mexico
+15057,09016,25858.0,Valle de Mexico
+15057,09017,500.0,Valle de Mexico
+15057,13069,11.0,Valle de Mexico
+15057,15013,4800.0,Valle de Mexico
+15057,15020,256.0,Valle de Mexico
+15057,15023,60.0,Valle de Mexico
+15057,15024,1152.0,Valle de Mexico
+15057,15031,179.0,Valle de Mexico
+15057,15033,474.0,Valle de Mexico
+15057,15035,64.0,Valle de Mexico
+15057,15037,4989.0,Valle de Mexico
+15057,15046,38.0,Valle de Mexico
+15057,15057,267343.0,Valle de Mexico
+15057,15060,38.0,Valle de Mexico
+15057,15070,82.0,Valle de Mexico
+15057,15081,11.0,Valle de Mexico
+15057,15092,11.0,Valle de Mexico
+15057,15095,343.0,Valle de Mexico
+15057,15099,68.0,Valle de Mexico
+15057,15104,8980.0,Valle de Mexico
+15057,15108,62.0,Valle de Mexico
+15057,15109,1337.0,Valle de Mexico
+15057,15120,13.0,Valle de Mexico
+15057,15121,786.0,Valle de Mexico
+15058,09002,3877.0,Valle de Mexico
+15058,09003,5752.0,Valle de Mexico
+15058,09004,2248.0,Valle de Mexico
+15058,09005,10828.0,Valle de Mexico
+15058,09006,8168.0,Valle de Mexico
+15058,09007,20143.0,Valle de Mexico
+15058,09008,174.0,Valle de Mexico
+15058,09009,125.0,Valle de Mexico
+15058,09010,6382.0,Valle de Mexico
+15058,09011,1245.0,Valle de Mexico
+15058,09012,4032.0,Valle de Mexico
+15058,09013,876.0,Valle de Mexico
+15058,09014,9602.0,Valle de Mexico
+15058,09015,29865.0,Valle de Mexico
+15058,09016,13972.0,Valle de Mexico
+15058,09017,15626.0,Valle de Mexico
+15058,13069,56.0,Valle de Mexico
+15058,15002,57.0,Valle de Mexico
+15058,15010,57.0,Valle de Mexico
+15058,15013,115.0,Valle de Mexico
+15058,15015,56.0,Valle de Mexico
+15058,15020,60.0,Valle de Mexico
+15058,15024,235.0,Valle de Mexico
+15058,15025,1897.0,Valle de Mexico
+15058,15029,468.0,Valle de Mexico
+15058,15031,4585.0,Valle de Mexico
+15058,15033,5228.0,Valle de Mexico
+15058,15037,471.0,Valle de Mexico
+15058,15039,883.0,Valle de Mexico
+15058,15050,56.0,Valle de Mexico
+15058,15057,3277.0,Valle de Mexico
+15058,15058,238088.0,Valle de Mexico
+15058,15070,3174.0,Valle de Mexico
+15058,15075,60.0,Valle de Mexico
+15058,15081,716.0,Valle de Mexico
+15058,15092,114.0,Valle de Mexico
+15058,15095,58.0,Valle de Mexico
+15058,15099,1348.0,Valle de Mexico
+15058,15104,1639.0,Valle de Mexico
+15058,15108,57.0,Valle de Mexico
+15058,15120,63.0,Valle de Mexico
+15058,15121,536.0,Valle de Mexico
+15058,15122,469.0,Valle de Mexico
+15059,09002,202.0,Valle de Mexico
+15059,09003,75.0,Valle de Mexico
+15059,09004,56.0,Valle de Mexico
+15059,09005,222.0,Valle de Mexico
+15059,09006,6.0,Valle de Mexico
+15059,09007,79.0,Valle de Mexico
+15059,09008,12.0,Valle de Mexico
+15059,09009,1.0,Valle de Mexico
+15059,09010,77.0,Valle de Mexico
+15059,09011,14.0,Valle de Mexico
+15059,09012,9.0,Valle de Mexico
+15059,09013,2.0,Valle de Mexico
+15059,09014,122.0,Valle de Mexico
+15059,09015,262.0,Valle de Mexico
+15059,09016,211.0,Valle de Mexico
+15059,09017,144.0,Valle de Mexico
+15059,13069,25.0,Valle de Mexico
+15059,15002,4.0,Valle de Mexico
+15059,15010,18.0,Valle de Mexico
+15059,15011,1.0,Valle de Mexico
+15059,15013,85.0,Valle de Mexico
+15059,15020,421.0,Valle de Mexico
+15059,15024,768.0,Valle de Mexico
+15059,15025,18.0,Valle de Mexico
+15059,15029,1.0,Valle de Mexico
+15059,15033,548.0,Valle de Mexico
+15059,15035,45.0,Valle de Mexico
+15059,15037,24.0,Valle de Mexico
+15059,15039,9.0,Valle de Mexico
+15059,15044,118.0,Valle de Mexico
+15059,15053,52.0,Valle de Mexico
+15059,15057,242.0,Valle de Mexico
+15059,15058,47.0,Valle de Mexico
+15059,15059,14674.0,Valle de Mexico
+15059,15060,10.0,Valle de Mexico
+15059,15070,28.0,Valle de Mexico
+15059,15075,1.0,Valle de Mexico
+15059,15081,496.0,Valle de Mexico
+15059,15084,6.0,Valle de Mexico
+15059,15089,3.0,Valle de Mexico
+15059,15091,110.0,Valle de Mexico
+15059,15092,9.0,Valle de Mexico
+15059,15095,135.0,Valle de Mexico
+15059,15096,9.0,Valle de Mexico
+15059,15099,11.0,Valle de Mexico
+15059,15100,2.0,Valle de Mexico
+15059,15104,614.0,Valle de Mexico
+15059,15108,264.0,Valle de Mexico
+15059,15109,1177.0,Valle de Mexico
+15059,15120,484.0,Valle de Mexico
+15059,15121,240.0,Valle de Mexico
+15059,15125,92.0,Valle de Mexico
+15060,09002,2902.0,Valle de Mexico
+15060,09003,208.0,Valle de Mexico
+15060,09004,343.0,Valle de Mexico
+15060,09005,1181.0,Valle de Mexico
+15060,09006,145.0,Valle de Mexico
+15060,09007,156.0,Valle de Mexico
+15060,09008,28.0,Valle de Mexico
+15060,09009,46.0,Valle de Mexico
+15060,09010,1069.0,Valle de Mexico
+15060,09011,159.0,Valle de Mexico
+15060,09012,239.0,Valle de Mexico
+15060,09013,81.0,Valle de Mexico
+15060,09014,726.0,Valle de Mexico
+15060,09015,1618.0,Valle de Mexico
+15060,09016,3601.0,Valle de Mexico
+15060,09017,329.0,Valle de Mexico
+15060,13069,25.0,Valle de Mexico
+15060,15002,36.0,Valle de Mexico
+15060,15009,27.0,Valle de Mexico
+15060,15013,22896.0,Valle de Mexico
+15060,15020,83.0,Valle de Mexico
+15060,15024,2457.0,Valle de Mexico
+15060,15025,23.0,Valle de Mexico
+15060,15030,27.0,Valle de Mexico
+15060,15033,455.0,Valle de Mexico
+15060,15035,108.0,Valle de Mexico
+15060,15037,603.0,Valle de Mexico
+15060,15038,128.0,Valle de Mexico
+15060,15039,23.0,Valle de Mexico
+15060,15046,83.0,Valle de Mexico
+15060,15053,24.0,Valle de Mexico
+15060,15057,15628.0,Valle de Mexico
+15060,15058,89.0,Valle de Mexico
+15060,15059,28.0,Valle de Mexico
+15060,15060,94695.0,Valle de Mexico
+15060,15070,25.0,Valle de Mexico
+15060,15081,146.0,Valle de Mexico
+15060,15084,58.0,Valle de Mexico
+15060,15091,130.0,Valle de Mexico
+15060,15092,47.0,Valle de Mexico
+15060,15095,2608.0,Valle de Mexico
+15060,15099,97.0,Valle de Mexico
+15060,15104,18757.0,Valle de Mexico
+15060,15108,129.0,Valle de Mexico
+15060,15109,1195.0,Valle de Mexico
+15060,15112,120.0,Valle de Mexico
+15060,15120,57.0,Valle de Mexico
+15060,15121,4250.0,Valle de Mexico
+15061,09002,6.0,Valle de Mexico
+15061,09003,3.0,Valle de Mexico
+15061,09005,12.0,Valle de Mexico
+15061,09007,8.0,Valle de Mexico
+15061,09010,6.0,Valle de Mexico
+15061,09013,3.0,Valle de Mexico
+15061,09014,4.0,Valle de Mexico
+15061,09015,13.0,Valle de Mexico
+15061,09016,11.0,Valle de Mexico
+15061,13069,13.0,Valle de Mexico
+15061,15002,23.0,Valle de Mexico
+15061,15015,6.0,Valle de Mexico
+15061,15016,119.0,Valle de Mexico
+15061,15020,7.0,Valle de Mexico
+15061,15024,9.0,Valle de Mexico
+15061,15030,3.0,Valle de Mexico
+15061,15033,43.0,Valle de Mexico
+15061,15036,3.0,Valle de Mexico
+15061,15057,6.0,Valle de Mexico
+15061,15061,3335.0,Valle de Mexico
+15061,15065,189.0,Valle de Mexico
+15061,15075,32.0,Valle de Mexico
+15061,15081,8.0,Valle de Mexico
+15061,15084,5.0,Valle de Mexico
+15061,15092,64.0,Valle de Mexico
+15061,15095,2.0,Valle de Mexico
+15061,15099,18.0,Valle de Mexico
+15061,15104,3.0,Valle de Mexico
+15061,15120,23.0,Valle de Mexico
+15065,09002,6.0,Valle de Mexico
+15065,09003,18.0,Valle de Mexico
+15065,09005,65.0,Valle de Mexico
+15065,09007,18.0,Valle de Mexico
+15065,09010,6.0,Valle de Mexico
+15065,09015,4.0,Valle de Mexico
+15065,09016,17.0,Valle de Mexico
+15065,13069,10.0,Valle de Mexico
+15065,15002,99.0,Valle de Mexico
+15065,15011,12.0,Valle de Mexico
+15065,15016,218.0,Valle de Mexico
+15065,15020,90.0,Valle de Mexico
+15065,15024,18.0,Valle de Mexico
+15065,15025,5.0,Valle de Mexico
+15065,15030,8.0,Valle de Mexico
+15065,15031,4.0,Valle de Mexico
+15065,15033,226.0,Valle de Mexico
+15065,15035,6.0,Valle de Mexico
+15065,15053,4.0,Valle de Mexico
+15065,15057,6.0,Valle de Mexico
+15065,15058,6.0,Valle de Mexico
+15065,15061,53.0,Valle de Mexico
+15065,15065,10505.0,Valle de Mexico
+15065,15075,139.0,Valle de Mexico
+15065,15081,118.0,Valle de Mexico
+15065,15084,35.0,Valle de Mexico
+15065,15092,251.0,Valle de Mexico
+15065,15093,4.0,Valle de Mexico
+15065,15099,121.0,Valle de Mexico
+15065,15100,21.0,Valle de Mexico
+15065,15104,15.0,Valle de Mexico
+15065,15108,12.0,Valle de Mexico
+15065,15109,37.0,Valle de Mexico
+15065,15120,81.0,Valle de Mexico
+15065,15121,18.0,Valle de Mexico
+15068,09002,22.0,Valle de Mexico
+15068,09003,16.0,Valle de Mexico
+15068,09004,3.0,Valle de Mexico
+15068,09005,31.0,Valle de Mexico
+15068,09006,24.0,Valle de Mexico
+15068,09007,35.0,Valle de Mexico
+15068,09009,4.0,Valle de Mexico
+15068,09010,5.0,Valle de Mexico
+15068,09011,2.0,Valle de Mexico
+15068,09012,11.0,Valle de Mexico
+15068,09013,20.0,Valle de Mexico
+15068,09014,17.0,Valle de Mexico
+15068,09015,18.0,Valle de Mexico
+15068,09016,28.0,Valle de Mexico
+15068,09017,29.0,Valle de Mexico
+15068,15002,4.0,Valle de Mexico
+15068,15009,332.0,Valle de Mexico
+15068,15015,189.0,Valle de Mexico
+15068,15017,6.0,Valle de Mexico
+15068,15022,14.0,Valle de Mexico
+15068,15025,284.0,Valle de Mexico
+15068,15031,15.0,Valle de Mexico
+15068,15033,19.0,Valle de Mexico
+15068,15034,53.0,Valle de Mexico
+15068,15039,100.0,Valle de Mexico
+15068,15050,93.0,Valle de Mexico
+15068,15057,16.0,Valle de Mexico
+15068,15058,32.0,Valle de Mexico
+15068,15059,3.0,Valle de Mexico
+15068,15068,10085.0,Valle de Mexico
+15068,15070,15.0,Valle de Mexico
+15068,15083,5.0,Valle de Mexico
+15068,15089,11.0,Valle de Mexico
+15068,15094,272.0,Valle de Mexico
+15068,15095,3.0,Valle de Mexico
+15068,15099,5.0,Valle de Mexico
+15068,15103,48.0,Valle de Mexico
+15068,15104,7.0,Valle de Mexico
+15068,15120,2.0,Valle de Mexico
+15068,15122,20.0,Valle de Mexico
+15069,09002,3.0,Valle de Mexico
+15069,09003,5.0,Valle de Mexico
+15069,09004,3.0,Valle de Mexico
+15069,09005,5.0,Valle de Mexico
+15069,09006,2.0,Valle de Mexico
+15069,09007,5.0,Valle de Mexico
+15069,09010,5.0,Valle de Mexico
+15069,09011,1.0,Valle de Mexico
+15069,09012,7.0,Valle de Mexico
+15069,09013,1.0,Valle de Mexico
+15069,09014,6.0,Valle de Mexico
+15069,09015,17.0,Valle de Mexico
+15069,09016,2.0,Valle de Mexico
+15069,09017,2.0,Valle de Mexico
+15069,15002,8.0,Valle de Mexico
+15069,15011,18.0,Valle de Mexico
+15069,15013,1.0,Valle de Mexico
+15069,15025,2.0,Valle de Mexico
+15069,15028,112.0,Valle de Mexico
+15069,15029,8.0,Valle de Mexico
+15069,15030,139.0,Valle de Mexico
+15069,15031,8.0,Valle de Mexico
+15069,15033,20.0,Valle de Mexico
+15069,15039,4.0,Valle de Mexico
+15069,15057,6.0,Valle de Mexico
+15069,15058,9.0,Valle de Mexico
+15069,15065,3.0,Valle de Mexico
+15069,15069,1059.0,Valle de Mexico
+15069,15070,7.0,Valle de Mexico
+15069,15081,2.0,Valle de Mexico
+15069,15092,7.0,Valle de Mexico
+15069,15093,108.0,Valle de Mexico
+15069,15099,421.0,Valle de Mexico
+15069,15100,14.0,Valle de Mexico
+15069,15104,4.0,Valle de Mexico
+15069,15109,3.0,Valle de Mexico
+15069,15120,4.0,Valle de Mexico
+15069,15121,2.0,Valle de Mexico
+15070,09002,826.0,Valle de Mexico
+15070,09003,1547.0,Valle de Mexico
+15070,09004,436.0,Valle de Mexico
+15070,09005,1255.0,Valle de Mexico
+15070,09006,2472.0,Valle de Mexico
+15070,09007,8556.0,Valle de Mexico
+15070,09008,121.0,Valle de Mexico
+15070,09009,97.0,Valle de Mexico
+15070,09010,1531.0,Valle de Mexico
+15070,09011,708.0,Valle de Mexico
+15070,09012,950.0,Valle de Mexico
+15070,09013,348.0,Valle de Mexico
+15070,09014,2072.0,Valle de Mexico
+15070,09015,6987.0,Valle de Mexico
+15070,09016,3024.0,Valle de Mexico
+15070,09017,3497.0,Valle de Mexico
+15070,13069,15.0,Valle de Mexico
+15070,15002,110.0,Valle de Mexico
+15070,15009,16.0,Valle de Mexico
+15070,15011,18.0,Valle de Mexico
+15070,15013,62.0,Valle de Mexico
+15070,15024,65.0,Valle de Mexico
+15070,15025,861.0,Valle de Mexico
+15070,15029,388.0,Valle de Mexico
+15070,15031,1440.0,Valle de Mexico
+15070,15033,523.0,Valle de Mexico
+15070,15037,116.0,Valle de Mexico
+15070,15039,1000.0,Valle de Mexico
+15070,15053,4.0,Valle de Mexico
+15070,15057,874.0,Valle de Mexico
+15070,15058,4368.0,Valle de Mexico
+15070,15059,13.0,Valle de Mexico
+15070,15068,166.0,Valle de Mexico
+15070,15070,70737.0,Valle de Mexico
+15070,15081,25.0,Valle de Mexico
+15070,15083,4.0,Valle de Mexico
+15070,15092,17.0,Valle de Mexico
+15070,15093,17.0,Valle de Mexico
+15070,15099,1241.0,Valle de Mexico
+15070,15104,401.0,Valle de Mexico
+15070,15109,119.0,Valle de Mexico
+15070,15120,41.0,Valle de Mexico
+15070,15121,74.0,Valle de Mexico
+15070,15122,449.0,Valle de Mexico
+15075,09003,16.0,Valle de Mexico
+15075,09005,18.0,Valle de Mexico
+15075,09007,17.0,Valle de Mexico
+15075,09010,33.0,Valle de Mexico
+15075,09012,5.0,Valle de Mexico
+15075,09013,8.0,Valle de Mexico
+15075,09015,40.0,Valle de Mexico
+15075,09016,54.0,Valle de Mexico
+15075,09017,12.0,Valle de Mexico
+15075,13069,14.0,Valle de Mexico
+15075,15002,115.0,Valle de Mexico
+15075,15011,5.0,Valle de Mexico
+15075,15013,4.0,Valle de Mexico
+15075,15016,41.0,Valle de Mexico
+15075,15020,5.0,Valle de Mexico
+15075,15025,4.0,Valle de Mexico
+15075,15028,5.0,Valle de Mexico
+15075,15029,5.0,Valle de Mexico
+15075,15030,10.0,Valle de Mexico
+15075,15033,120.0,Valle de Mexico
+15075,15037,5.0,Valle de Mexico
+15075,15057,5.0,Valle de Mexico
+15075,15058,6.0,Valle de Mexico
+15075,15061,15.0,Valle de Mexico
+15075,15065,336.0,Valle de Mexico
+15075,15069,4.0,Valle de Mexico
+15075,15070,9.0,Valle de Mexico
+15075,15075,8954.0,Valle de Mexico
+15075,15081,145.0,Valle de Mexico
+15075,15084,84.0,Valle de Mexico
+15075,15092,722.0,Valle de Mexico
+15075,15093,4.0,Valle de Mexico
+15075,15099,78.0,Valle de Mexico
+15075,15100,5.0,Valle de Mexico
+15075,15104,14.0,Valle de Mexico
+15075,15109,11.0,Valle de Mexico
+15075,15120,77.0,Valle de Mexico
+15075,15121,12.0,Valle de Mexico
+15081,09002,3459.0,Valle de Mexico
+15081,09003,1920.0,Valle de Mexico
+15081,09004,588.0,Valle de Mexico
+15081,09005,10963.0,Valle de Mexico
+15081,09006,762.0,Valle de Mexico
+15081,09007,1138.0,Valle de Mexico
+15081,09008,217.0,Valle de Mexico
+15081,09010,1634.0,Valle de Mexico
+15081,09011,363.0,Valle de Mexico
+15081,09012,1311.0,Valle de Mexico
+15081,09013,76.0,Valle de Mexico
+15081,09014,2489.0,Valle de Mexico
+15081,09015,10663.0,Valle de Mexico
+15081,09016,4712.0,Valle de Mexico
+15081,09017,2609.0,Valle de Mexico
+15081,13069,1690.0,Valle de Mexico
+15081,15002,511.0,Valle de Mexico
+15081,15009,20.0,Valle de Mexico
+15081,15011,20.0,Valle de Mexico
+15081,15013,261.0,Valle de Mexico
+15081,15020,1291.0,Valle de Mexico
+15081,15024,372.0,Valle de Mexico
+15081,15025,110.0,Valle de Mexico
+15081,15030,5.0,Valle de Mexico
+15081,15031,41.0,Valle de Mexico
+15081,15033,15833.0,Valle de Mexico
+15081,15036,40.0,Valle de Mexico
+15081,15037,106.0,Valle de Mexico
+15081,15039,86.0,Valle de Mexico
+15081,15053,20.0,Valle de Mexico
+15081,15057,1325.0,Valle de Mexico
+15081,15058,1148.0,Valle de Mexico
+15081,15059,40.0,Valle de Mexico
+15081,15061,19.0,Valle de Mexico
+15081,15070,75.0,Valle de Mexico
+15081,15075,52.0,Valle de Mexico
+15081,15081,142687.0,Valle de Mexico
+15081,15084,177.0,Valle de Mexico
+15081,15091,73.0,Valle de Mexico
+15081,15092,311.0,Valle de Mexico
+15081,15095,206.0,Valle de Mexico
+15081,15099,268.0,Valle de Mexico
+15081,15100,34.0,Valle de Mexico
+15081,15104,2358.0,Valle de Mexico
+15081,15108,89.0,Valle de Mexico
+15081,15109,914.0,Valle de Mexico
+15081,15120,672.0,Valle de Mexico
+15081,15121,403.0,Valle de Mexico
+15081,15122,110.0,Valle de Mexico
+15081,15125,85.0,Valle de Mexico
+15083,09002,2.0,Valle de Mexico
+15083,09003,6.0,Valle de Mexico
+15083,09005,1.0,Valle de Mexico
+15083,09006,6.0,Valle de Mexico
+15083,09007,35.0,Valle de Mexico
+15083,09008,6.0,Valle de Mexico
+15083,09009,3.0,Valle de Mexico
+15083,09010,12.0,Valle de Mexico
+15083,09011,28.0,Valle de Mexico
+15083,09012,6.0,Valle de Mexico
+15083,09013,8.0,Valle de Mexico
+15083,09015,20.0,Valle de Mexico
+15083,09016,3.0,Valle de Mexico
+15083,09017,8.0,Valle de Mexico
+15083,15009,29.0,Valle de Mexico
+15083,15022,31.0,Valle de Mexico
+15083,15025,596.0,Valle de Mexico
+15083,15033,3.0,Valle de Mexico
+15083,15037,2.0,Valle de Mexico
+15083,15039,80.0,Valle de Mexico
+15083,15050,9.0,Valle de Mexico
+15083,15053,2.0,Valle de Mexico
+15083,15057,3.0,Valle de Mexico
+15083,15058,22.0,Valle de Mexico
+15083,15068,3.0,Valle de Mexico
+15083,15070,5.0,Valle de Mexico
+15083,15075,3.0,Valle de Mexico
+15083,15081,2.0,Valle de Mexico
+15083,15083,3401.0,Valle de Mexico
+15083,15089,13.0,Valle de Mexico
+15083,15094,1.0,Valle de Mexico
+15083,15099,3.0,Valle de Mexico
+15083,15103,12.0,Valle de Mexico
+15083,15104,2.0,Valle de Mexico
+15083,15109,7.0,Valle de Mexico
+15083,15120,3.0,Valle de Mexico
+15083,15122,27.0,Valle de Mexico
+15084,09002,54.0,Valle de Mexico
+15084,09003,20.0,Valle de Mexico
+15084,09005,75.0,Valle de Mexico
+15084,09006,5.0,Valle de Mexico
+15084,09007,17.0,Valle de Mexico
+15084,09010,31.0,Valle de Mexico
+15084,09011,7.0,Valle de Mexico
+15084,09012,8.0,Valle de Mexico
+15084,09014,5.0,Valle de Mexico
+15084,09015,118.0,Valle de Mexico
+15084,09016,64.0,Valle de Mexico
+15084,09017,29.0,Valle de Mexico
+15084,13069,1381.0,Valle de Mexico
+15084,15002,20.0,Valle de Mexico
+15084,15011,12.0,Valle de Mexico
+15084,15013,15.0,Valle de Mexico
+15084,15016,9.0,Valle de Mexico
+15084,15020,33.0,Valle de Mexico
+15084,15024,5.0,Valle de Mexico
+15084,15033,456.0,Valle de Mexico
+15084,15035,7.0,Valle de Mexico
+15084,15039,34.0,Valle de Mexico
+15084,15057,8.0,Valle de Mexico
+15084,15058,23.0,Valle de Mexico
+15084,15059,23.0,Valle de Mexico
+15084,15061,7.0,Valle de Mexico
+15084,15065,14.0,Valle de Mexico
+15084,15070,7.0,Valle de Mexico
+15084,15075,211.0,Valle de Mexico
+15084,15081,1308.0,Valle de Mexico
+15084,15084,10210.0,Valle de Mexico
+15084,15092,90.0,Valle de Mexico
+15084,15095,12.0,Valle de Mexico
+15084,15099,45.0,Valle de Mexico
+15084,15104,67.0,Valle de Mexico
+15084,15108,7.0,Valle de Mexico
+15084,15109,22.0,Valle de Mexico
+15084,15120,125.0,Valle de Mexico
+15084,15121,19.0,Valle de Mexico
+15089,09002,5.0,Valle de Mexico
+15089,09003,11.0,Valle de Mexico
+15089,09004,3.0,Valle de Mexico
+15089,09005,12.0,Valle de Mexico
+15089,09006,21.0,Valle de Mexico
+15089,09007,57.0,Valle de Mexico
+15089,09008,1.0,Valle de Mexico
+15089,09009,10.0,Valle de Mexico
+15089,09010,14.0,Valle de Mexico
+15089,09011,17.0,Valle de Mexico
+15089,09012,11.0,Valle de Mexico
+15089,09013,3.0,Valle de Mexico
+15089,09014,25.0,Valle de Mexico
+15089,09015,14.0,Valle de Mexico
+15089,09016,16.0,Valle de Mexico
+15089,09017,19.0,Valle de Mexico
+15089,15009,84.0,Valle de Mexico
+15089,15013,2.0,Valle de Mexico
+15089,15015,5.0,Valle de Mexico
+15089,15017,32.0,Valle de Mexico
+15089,15020,1.0,Valle de Mexico
+15089,15022,17.0,Valle de Mexico
+15089,15024,2.0,Valle de Mexico
+15089,15025,308.0,Valle de Mexico
+15089,15031,1.0,Valle de Mexico
+15089,15033,2.0,Valle de Mexico
+15089,15034,5.0,Valle de Mexico
+15089,15039,65.0,Valle de Mexico
+15089,15050,65.0,Valle de Mexico
+15089,15057,6.0,Valle de Mexico
+15089,15058,19.0,Valle de Mexico
+15089,15065,1.0,Valle de Mexico
+15089,15068,24.0,Valle de Mexico
+15089,15070,14.0,Valle de Mexico
+15089,15081,2.0,Valle de Mexico
+15089,15083,126.0,Valle de Mexico
+15089,15089,2578.0,Valle de Mexico
+15089,15094,6.0,Valle de Mexico
+15089,15099,2.0,Valle de Mexico
+15089,15103,18.0,Valle de Mexico
+15089,15104,5.0,Valle de Mexico
+15089,15120,1.0,Valle de Mexico
+15089,15122,33.0,Valle de Mexico
+15091,09002,94.0,Valle de Mexico
+15091,09003,21.0,Valle de Mexico
+15091,09004,9.0,Valle de Mexico
+15091,09005,18.0,Valle de Mexico
+15091,09006,9.0,Valle de Mexico
+15091,09007,36.0,Valle de Mexico
+15091,09010,13.0,Valle de Mexico
+15091,09011,24.0,Valle de Mexico
+15091,09013,7.0,Valle de Mexico
+15091,09014,12.0,Valle de Mexico
+15091,09015,22.0,Valle de Mexico
+15091,09016,62.0,Valle de Mexico
+15091,09017,6.0,Valle de Mexico
+15091,13069,6.0,Valle de Mexico
+15091,15010,6.0,Valle de Mexico
+15091,15013,153.0,Valle de Mexico
+15091,15016,12.0,Valle de Mexico
+15091,15020,57.0,Valle de Mexico
+15091,15023,262.0,Valle de Mexico
+15091,15024,2158.0,Valle de Mexico
+15091,15025,6.0,Valle de Mexico
+15091,15033,54.0,Valle de Mexico
+15091,15035,569.0,Valle de Mexico
+15091,15037,14.0,Valle de Mexico
+15091,15053,124.0,Valle de Mexico
+15091,15057,332.0,Valle de Mexico
+15091,15058,21.0,Valle de Mexico
+15091,15059,18.0,Valle de Mexico
+15091,15060,27.0,Valle de Mexico
+15091,15070,6.0,Valle de Mexico
+15091,15081,52.0,Valle de Mexico
+15091,15091,14247.0,Valle de Mexico
+15091,15092,6.0,Valle de Mexico
+15091,15095,1764.0,Valle de Mexico
+15091,15096,15.0,Valle de Mexico
+15091,15099,22.0,Valle de Mexico
+15091,15100,6.0,Valle de Mexico
+15091,15104,454.0,Valle de Mexico
+15091,15108,84.0,Valle de Mexico
+15091,15109,298.0,Valle de Mexico
+15091,15120,276.0,Valle de Mexico
+15091,15121,3578.0,Valle de Mexico
+15092,09002,8.0,Valle de Mexico
+15092,09003,10.0,Valle de Mexico
+15092,09004,5.0,Valle de Mexico
+15092,09005,51.0,Valle de Mexico
+15092,09006,4.0,Valle de Mexico
+15092,09007,21.0,Valle de Mexico
+15092,09010,25.0,Valle de Mexico
+15092,09012,16.0,Valle de Mexico
+15092,09013,15.0,Valle de Mexico
+15092,09014,10.0,Valle de Mexico
+15092,09015,77.0,Valle de Mexico
+15092,09016,85.0,Valle de Mexico
+15092,09017,5.0,Valle de Mexico
+15092,13069,18.0,Valle de Mexico
+15092,15002,629.0,Valle de Mexico
+15092,15011,5.0,Valle de Mexico
+15092,15013,10.0,Valle de Mexico
+15092,15016,99.0,Valle de Mexico
+15092,15020,43.0,Valle de Mexico
+15092,15024,28.0,Valle de Mexico
+15092,15025,15.0,Valle de Mexico
+15092,15030,9.0,Valle de Mexico
+15092,15031,4.0,Valle de Mexico
+15092,15033,589.0,Valle de Mexico
+15092,15035,5.0,Valle de Mexico
+15092,15037,15.0,Valle de Mexico
+15092,15039,5.0,Valle de Mexico
+15092,15057,24.0,Valle de Mexico
+15092,15058,9.0,Valle de Mexico
+15092,15060,4.0,Valle de Mexico
+15092,15061,5.0,Valle de Mexico
+15092,15065,301.0,Valle de Mexico
+15092,15070,9.0,Valle de Mexico
+15092,15075,249.0,Valle de Mexico
+15092,15081,490.0,Valle de Mexico
+15092,15084,31.0,Valle de Mexico
+15092,15092,17198.0,Valle de Mexico
+15092,15095,5.0,Valle de Mexico
+15092,15099,240.0,Valle de Mexico
+15092,15100,40.0,Valle de Mexico
+15092,15104,56.0,Valle de Mexico
+15092,15108,5.0,Valle de Mexico
+15092,15109,4.0,Valle de Mexico
+15092,15120,76.0,Valle de Mexico
+15092,15125,5.0,Valle de Mexico
+15093,09002,15.0,Valle de Mexico
+15093,09003,27.0,Valle de Mexico
+15093,09004,4.0,Valle de Mexico
+15093,09005,17.0,Valle de Mexico
+15093,09006,27.0,Valle de Mexico
+15093,09007,52.0,Valle de Mexico
+15093,09010,61.0,Valle de Mexico
+15093,09012,13.0,Valle de Mexico
+15093,09014,16.0,Valle de Mexico
+15093,09015,80.0,Valle de Mexico
+15093,09016,22.0,Valle de Mexico
+15093,09017,32.0,Valle de Mexico
+15093,15002,36.0,Valle de Mexico
+15093,15009,4.0,Valle de Mexico
+15093,15011,63.0,Valle de Mexico
+15093,15013,8.0,Valle de Mexico
+15093,15020,9.0,Valle de Mexico
+15093,15024,4.0,Valle de Mexico
+15093,15025,19.0,Valle de Mexico
+15093,15028,358.0,Valle de Mexico
+15093,15029,56.0,Valle de Mexico
+15093,15030,357.0,Valle de Mexico
+15093,15031,59.0,Valle de Mexico
+15093,15033,84.0,Valle de Mexico
+15093,15039,12.0,Valle de Mexico
+15093,15057,30.0,Valle de Mexico
+15093,15058,46.0,Valle de Mexico
+15093,15065,62.0,Valle de Mexico
+15093,15069,208.0,Valle de Mexico
+15093,15070,26.0,Valle de Mexico
+15093,15081,17.0,Valle de Mexico
+15093,15084,4.0,Valle de Mexico
+15093,15092,16.0,Valle de Mexico
+15093,15093,7873.0,Valle de Mexico
+15093,15094,4.0,Valle de Mexico
+15093,15099,2352.0,Valle de Mexico
+15093,15100,29.0,Valle de Mexico
+15093,15104,16.0,Valle de Mexico
+15093,15108,9.0,Valle de Mexico
+15093,15109,5.0,Valle de Mexico
+15093,15120,8.0,Valle de Mexico
+15093,15122,4.0,Valle de Mexico
+15094,09003,12.0,Valle de Mexico
+15094,09004,3.0,Valle de Mexico
+15094,09005,4.0,Valle de Mexico
+15094,09006,7.0,Valle de Mexico
+15094,09007,29.0,Valle de Mexico
+15094,09011,8.0,Valle de Mexico
+15094,09012,7.0,Valle de Mexico
+15094,09013,4.0,Valle de Mexico
+15094,09014,8.0,Valle de Mexico
+15094,09015,4.0,Valle de Mexico
+15094,09017,12.0,Valle de Mexico
+15094,15009,208.0,Valle de Mexico
+15094,15015,73.0,Valle de Mexico
+15094,15017,6.0,Valle de Mexico
+15094,15020,3.0,Valle de Mexico
+15094,15022,7.0,Valle de Mexico
+15094,15025,121.0,Valle de Mexico
+15094,15031,17.0,Valle de Mexico
+15094,15033,11.0,Valle de Mexico
+15094,15034,15.0,Valle de Mexico
+15094,15039,59.0,Valle de Mexico
+15094,15050,71.0,Valle de Mexico
+15094,15057,8.0,Valle de Mexico
+15094,15058,7.0,Valle de Mexico
+15094,15059,3.0,Valle de Mexico
+15094,15068,403.0,Valle de Mexico
+15094,15070,15.0,Valle de Mexico
+15094,15081,3.0,Valle de Mexico
+15094,15083,18.0,Valle de Mexico
+15094,15089,4.0,Valle de Mexico
+15094,15092,4.0,Valle de Mexico
+15094,15094,5773.0,Valle de Mexico
+15094,15099,6.0,Valle de Mexico
+15094,15103,30.0,Valle de Mexico
+15094,15104,4.0,Valle de Mexico
+15094,15122,31.0,Valle de Mexico
+15095,09002,181.0,Valle de Mexico
+15095,09003,42.0,Valle de Mexico
+15095,09004,18.0,Valle de Mexico
+15095,09005,134.0,Valle de Mexico
+15095,09006,8.0,Valle de Mexico
+15095,09007,9.0,Valle de Mexico
+15095,09010,165.0,Valle de Mexico
+15095,09011,9.0,Valle de Mexico
+15095,09012,16.0,Valle de Mexico
+15095,09013,8.0,Valle de Mexico
+15095,09014,124.0,Valle de Mexico
+15095,09015,115.0,Valle de Mexico
+15095,09016,103.0,Valle de Mexico
+15095,09017,57.0,Valle de Mexico
+15095,13069,8.0,Valle de Mexico
+15095,15009,7.0,Valle de Mexico
+15095,15010,9.0,Valle de Mexico
+15095,15013,304.0,Valle de Mexico
+15095,15015,10.0,Valle de Mexico
+15095,15020,106.0,Valle de Mexico
+15095,15023,111.0,Valle de Mexico
+15095,15024,1471.0,Valle de Mexico
+15095,15025,15.0,Valle de Mexico
+15095,15033,90.0,Valle de Mexico
+15095,15035,406.0,Valle de Mexico
+15095,15037,58.0,Valle de Mexico
+15095,15039,11.0,Valle de Mexico
+15095,15053,8.0,Valle de Mexico
+15095,15057,652.0,Valle de Mexico
+15095,15058,10.0,Valle de Mexico
+15095,15060,207.0,Valle de Mexico
+15095,15089,20.0,Valle de Mexico
+15095,15091,359.0,Valle de Mexico
+15095,15095,30776.0,Valle de Mexico
+15095,15099,10.0,Valle de Mexico
+15095,15100,37.0,Valle de Mexico
+15095,15104,934.0,Valle de Mexico
+15095,15108,60.0,Valle de Mexico
+15095,15109,595.0,Valle de Mexico
+15095,15120,103.0,Valle de Mexico
+15095,15121,5961.0,Valle de Mexico
+15096,09002,19.0,Valle de Mexico
+15096,09003,2.0,Valle de Mexico
+15096,09004,10.0,Valle de Mexico
+15096,09005,41.0,Valle de Mexico
+15096,09007,17.0,Valle de Mexico
+15096,09010,24.0,Valle de Mexico
+15096,09012,8.0,Valle de Mexico
+15096,09014,21.0,Valle de Mexico
+15096,09015,34.0,Valle de Mexico
+15096,09016,34.0,Valle de Mexico
+15096,09017,8.0,Valle de Mexico
+15096,13069,249.0,Valle de Mexico
+15096,15002,12.0,Valle de Mexico
+15096,15010,801.0,Valle de Mexico
+15096,15013,18.0,Valle de Mexico
+15096,15020,21.0,Valle de Mexico
+15096,15023,12.0,Valle de Mexico
+15096,15024,132.0,Valle de Mexico
+15096,15025,4.0,Valle de Mexico
+15096,15033,68.0,Valle de Mexico
+15096,15035,177.0,Valle de Mexico
+15096,15036,124.0,Valle de Mexico
+15096,15044,17.0,Valle de Mexico
+15096,15046,3.0,Valle de Mexico
+15096,15053,45.0,Valle de Mexico
+15096,15057,47.0,Valle de Mexico
+15096,15058,8.0,Valle de Mexico
+15096,15059,29.0,Valle de Mexico
+15096,15060,4.0,Valle de Mexico
+15096,15065,5.0,Valle de Mexico
+15096,15075,4.0,Valle de Mexico
+15096,15081,166.0,Valle de Mexico
+15096,15084,4.0,Valle de Mexico
+15096,15091,88.0,Valle de Mexico
+15096,15092,12.0,Valle de Mexico
+15096,15095,19.0,Valle de Mexico
+15096,15096,12676.0,Valle de Mexico
+15096,15104,113.0,Valle de Mexico
+15096,15108,12.0,Valle de Mexico
+15096,15109,40.0,Valle de Mexico
+15096,15120,859.0,Valle de Mexico
+15096,15121,90.0,Valle de Mexico
+15096,15125,3.0,Valle de Mexico
+15099,09002,190.0,Valle de Mexico
+15099,09003,855.0,Valle de Mexico
+15099,09004,15.0,Valle de Mexico
+15099,09005,605.0,Valle de Mexico
+15099,09006,682.0,Valle de Mexico
+15099,09007,1776.0,Valle de Mexico
+15099,09008,25.0,Valle de Mexico
+15099,09010,364.0,Valle de Mexico
+15099,09011,314.0,Valle de Mexico
+15099,09012,199.0,Valle de Mexico
+15099,09013,13.0,Valle de Mexico
+15099,09014,541.0,Valle de Mexico
+15099,09015,1749.0,Valle de Mexico
+15099,09016,821.0,Valle de Mexico
+15099,09017,758.0,Valle de Mexico
+15099,15002,339.0,Valle de Mexico
+15099,15009,76.0,Valle de Mexico
+15099,15011,460.0,Valle de Mexico
+15099,15020,76.0,Valle de Mexico
+15099,15024,15.0,Valle de Mexico
+15099,15025,126.0,Valle de Mexico
+15099,15028,465.0,Valle de Mexico
+15099,15029,934.0,Valle de Mexico
+15099,15030,1210.0,Valle de Mexico
+15099,15031,895.0,Valle de Mexico
+15099,15033,856.0,Valle de Mexico
+15099,15039,212.0,Valle de Mexico
+15099,15057,291.0,Valle de Mexico
+15099,15058,2168.0,Valle de Mexico
+15099,15060,43.0,Valle de Mexico
+15099,15065,62.0,Valle de Mexico
+15099,15069,98.0,Valle de Mexico
+15099,15070,720.0,Valle de Mexico
+15099,15081,233.0,Valle de Mexico
+15099,15083,5.0,Valle de Mexico
+15099,15092,30.0,Valle de Mexico
+15099,15093,321.0,Valle de Mexico
+15099,15095,19.0,Valle de Mexico
+15099,15099,85311.0,Valle de Mexico
+15099,15100,119.0,Valle de Mexico
+15099,15104,423.0,Valle de Mexico
+15099,15108,19.0,Valle de Mexico
+15099,15109,40.0,Valle de Mexico
+15099,15122,52.0,Valle de Mexico
+15100,09002,111.0,Valle de Mexico
+15100,09003,15.0,Valle de Mexico
+15100,09004,6.0,Valle de Mexico
+15100,09005,202.0,Valle de Mexico
+15100,09006,31.0,Valle de Mexico
+15100,09007,19.0,Valle de Mexico
+15100,09008,5.0,Valle de Mexico
+15100,09010,68.0,Valle de Mexico
+15100,09011,4.0,Valle de Mexico
+15100,09012,4.0,Valle de Mexico
+15100,09013,21.0,Valle de Mexico
+15100,09014,40.0,Valle de Mexico
+15100,09015,160.0,Valle de Mexico
+15100,09016,68.0,Valle de Mexico
+15100,09017,72.0,Valle de Mexico
+15100,13069,2.0,Valle de Mexico
+15100,15002,864.0,Valle de Mexico
+15100,15011,415.0,Valle de Mexico
+15100,15013,25.0,Valle de Mexico
+15100,15020,104.0,Valle de Mexico
+15100,15024,29.0,Valle de Mexico
+15100,15025,4.0,Valle de Mexico
+15100,15028,123.0,Valle de Mexico
+15100,15029,27.0,Valle de Mexico
+15100,15030,249.0,Valle de Mexico
+15100,15031,11.0,Valle de Mexico
+15100,15033,1507.0,Valle de Mexico
+15100,15037,3.0,Valle de Mexico
+15100,15039,17.0,Valle de Mexico
+15100,15057,19.0,Valle de Mexico
+15100,15058,115.0,Valle de Mexico
+15100,15065,50.0,Valle de Mexico
+15100,15070,44.0,Valle de Mexico
+15100,15075,8.0,Valle de Mexico
+15100,15081,159.0,Valle de Mexico
+15100,15084,1.0,Valle de Mexico
+15100,15092,87.0,Valle de Mexico
+15100,15093,61.0,Valle de Mexico
+15100,15099,1109.0,Valle de Mexico
+15100,15100,9838.0,Valle de Mexico
+15100,15104,94.0,Valle de Mexico
+15100,15108,2.0,Valle de Mexico
+15100,15109,49.0,Valle de Mexico
+15100,15120,63.0,Valle de Mexico
+15100,15121,2.0,Valle de Mexico
+15103,09002,16.0,Valle de Mexico
+15103,09003,88.0,Valle de Mexico
+15103,09004,26.0,Valle de Mexico
+15103,09005,76.0,Valle de Mexico
+15103,09006,62.0,Valle de Mexico
+15103,09007,190.0,Valle de Mexico
+15103,09008,13.0,Valle de Mexico
+15103,09009,38.0,Valle de Mexico
+15103,09010,162.0,Valle de Mexico
+15103,09011,69.0,Valle de Mexico
+15103,09012,109.0,Valle de Mexico
+15103,09013,4.0,Valle de Mexico
+15103,09014,229.0,Valle de Mexico
+15103,09015,256.0,Valle de Mexico
+15103,09016,148.0,Valle de Mexico
+15103,09017,237.0,Valle de Mexico
+15103,15009,553.0,Valle de Mexico
+15103,15013,8.0,Valle de Mexico
+15103,15015,10.0,Valle de Mexico
+15103,15017,3.0,Valle de Mexico
+15103,15020,8.0,Valle de Mexico
+15103,15022,109.0,Valle de Mexico
+15103,15024,3.0,Valle de Mexico
+15103,15025,3036.0,Valle de Mexico
+15103,15031,82.0,Valle de Mexico
+15103,15033,30.0,Valle de Mexico
+15103,15035,4.0,Valle de Mexico
+15103,15037,16.0,Valle de Mexico
+15103,15039,507.0,Valle de Mexico
+15103,15050,19.0,Valle de Mexico
+15103,15057,57.0,Valle de Mexico
+15103,15058,110.0,Valle de Mexico
+15103,15059,4.0,Valle de Mexico
+15103,15068,99.0,Valle de Mexico
+15103,15070,158.0,Valle de Mexico
+15103,15083,50.0,Valle de Mexico
+15103,15089,18.0,Valle de Mexico
+15103,15094,39.0,Valle de Mexico
+15103,15095,4.0,Valle de Mexico
+15103,15099,4.0,Valle de Mexico
+15103,15103,9794.0,Valle de Mexico
+15103,15104,29.0,Valle de Mexico
+15103,15109,4.0,Valle de Mexico
+15103,15121,9.0,Valle de Mexico
+15103,15122,122.0,Valle de Mexico
+15104,09002,13401.0,Valle de Mexico
+15104,09003,1072.0,Valle de Mexico
+15104,09004,1869.0,Valle de Mexico
+15104,09005,13372.0,Valle de Mexico
+15104,09006,337.0,Valle de Mexico
+15104,09007,1145.0,Valle de Mexico
+15104,09008,48.0,Valle de Mexico
+15104,09010,3089.0,Valle de Mexico
+15104,09011,389.0,Valle de Mexico
+15104,09012,1181.0,Valle de Mexico
+15104,09013,337.0,Valle de Mexico
+15104,09014,4716.0,Valle de Mexico
+15104,09015,12696.0,Valle de Mexico
+15104,09016,8909.0,Valle de Mexico
+15104,09017,1377.0,Valle de Mexico
+15104,13069,48.0,Valle de Mexico
+15104,15013,4663.0,Valle de Mexico
+15104,15020,331.0,Valle de Mexico
+15104,15024,2488.0,Valle de Mexico
+15104,15025,9.0,Valle de Mexico
+15104,15033,1606.0,Valle de Mexico
+15104,15035,91.0,Valle de Mexico
+15104,15037,741.0,Valle de Mexico
+15104,15039,64.0,Valle de Mexico
+15104,15057,10836.0,Valle de Mexico
+15104,15058,382.0,Valle de Mexico
+15104,15060,526.0,Valle de Mexico
+15104,15070,53.0,Valle de Mexico
+15104,15081,57.0,Valle de Mexico
+15104,15089,47.0,Valle de Mexico
+15104,15094,47.0,Valle de Mexico
+15104,15095,468.0,Valle de Mexico
+15104,15099,95.0,Valle de Mexico
+15104,15104,168012.0,Valle de Mexico
+15104,15108,94.0,Valle de Mexico
+15104,15109,2715.0,Valle de Mexico
+15104,15112,45.0,Valle de Mexico
+15104,15120,102.0,Valle de Mexico
+15104,15121,2626.0,Valle de Mexico
+15108,09002,945.0,Valle de Mexico
+15108,09003,189.0,Valle de Mexico
+15108,09004,152.0,Valle de Mexico
+15108,09005,525.0,Valle de Mexico
+15108,09006,95.0,Valle de Mexico
+15108,09007,102.0,Valle de Mexico
+15108,09008,11.0,Valle de Mexico
+15108,09009,7.0,Valle de Mexico
+15108,09010,312.0,Valle de Mexico
+15108,09011,49.0,Valle de Mexico
+15108,09012,212.0,Valle de Mexico
+15108,09013,46.0,Valle de Mexico
+15108,09014,282.0,Valle de Mexico
+15108,09015,780.0,Valle de Mexico
+15108,09016,1023.0,Valle de Mexico
+15108,09017,217.0,Valle de Mexico
+15108,13069,21.0,Valle de Mexico
+15108,15002,50.0,Valle de Mexico
+15108,15013,562.0,Valle de Mexico
+15108,15016,22.0,Valle de Mexico
+15108,15020,2720.0,Valle de Mexico
+15108,15023,11.0,Valle de Mexico
+15108,15024,5633.0,Valle de Mexico
+15108,15031,12.0,Valle de Mexico
+15108,15033,1035.0,Valle de Mexico
+15108,15035,156.0,Valle de Mexico
+15108,15037,103.0,Valle de Mexico
+15108,15038,13.0,Valle de Mexico
+15108,15044,36.0,Valle de Mexico
+15108,15053,475.0,Valle de Mexico
+15108,15057,1943.0,Valle de Mexico
+15108,15058,95.0,Valle de Mexico
+15108,15059,75.0,Valle de Mexico
+15108,15060,49.0,Valle de Mexico
+15108,15065,11.0,Valle de Mexico
+15108,15075,11.0,Valle de Mexico
+15108,15081,167.0,Valle de Mexico
+15108,15083,10.0,Valle de Mexico
+15108,15091,93.0,Valle de Mexico
+15108,15092,11.0,Valle de Mexico
+15108,15095,635.0,Valle de Mexico
+15108,15096,6.0,Valle de Mexico
+15108,15099,56.0,Valle de Mexico
+15108,15100,54.0,Valle de Mexico
+15108,15104,2856.0,Valle de Mexico
+15108,15108,34469.0,Valle de Mexico
+15108,15109,4753.0,Valle de Mexico
+15108,15112,12.0,Valle de Mexico
+15108,15120,221.0,Valle de Mexico
+15108,15121,2800.0,Valle de Mexico
+15108,15125,17.0,Valle de Mexico
+15109,09002,2921.0,Valle de Mexico
+15109,09003,595.0,Valle de Mexico
+15109,09004,384.0,Valle de Mexico
+15109,09005,2400.0,Valle de Mexico
+15109,09006,319.0,Valle de Mexico
+15109,09007,422.0,Valle de Mexico
+15109,09008,54.0,Valle de Mexico
+15109,09010,944.0,Valle de Mexico
+15109,09011,153.0,Valle de Mexico
+15109,09012,255.0,Valle de Mexico
+15109,09013,136.0,Valle de Mexico
+15109,09014,1200.0,Valle de Mexico
+15109,09015,1995.0,Valle de Mexico
+15109,09016,3288.0,Valle de Mexico
+15109,09017,614.0,Valle de Mexico
+15109,13069,88.0,Valle de Mexico
+15109,15002,86.0,Valle de Mexico
+15109,15009,16.0,Valle de Mexico
+15109,15013,2101.0,Valle de Mexico
+15109,15020,5312.0,Valle de Mexico
+15109,15024,6947.0,Valle de Mexico
+15109,15025,73.0,Valle de Mexico
+15109,15033,3366.0,Valle de Mexico
+15109,15035,192.0,Valle de Mexico
+15109,15037,470.0,Valle de Mexico
+15109,15039,31.0,Valle de Mexico
+15109,15044,183.0,Valle de Mexico
+15109,15053,102.0,Valle de Mexico
+15109,15057,6862.0,Valle de Mexico
+15109,15058,195.0,Valle de Mexico
+15109,15059,71.0,Valle de Mexico
+15109,15060,115.0,Valle de Mexico
+15109,15065,16.0,Valle de Mexico
+15109,15070,67.0,Valle de Mexico
+15109,15081,591.0,Valle de Mexico
+15109,15091,126.0,Valle de Mexico
+15109,15092,24.0,Valle de Mexico
+15109,15095,1422.0,Valle de Mexico
+15109,15096,17.0,Valle de Mexico
+15109,15099,219.0,Valle de Mexico
+15109,15104,15126.0,Valle de Mexico
+15109,15108,1254.0,Valle de Mexico
+15109,15109,133536.0,Valle de Mexico
+15109,15112,16.0,Valle de Mexico
+15109,15120,262.0,Valle de Mexico
+15109,15121,4514.0,Valle de Mexico
+15109,15122,17.0,Valle de Mexico
+15109,15125,17.0,Valle de Mexico
+15112,09002,130.0,Valle de Mexico
+15112,09003,7.0,Valle de Mexico
+15112,09005,83.0,Valle de Mexico
+15112,09006,32.0,Valle de Mexico
+15112,09007,69.0,Valle de Mexico
+15112,09010,37.0,Valle de Mexico
+15112,09011,36.0,Valle de Mexico
+15112,09012,21.0,Valle de Mexico
+15112,09013,12.0,Valle de Mexico
+15112,09015,59.0,Valle de Mexico
+15112,09016,49.0,Valle de Mexico
+15112,09017,20.0,Valle de Mexico
+15112,15009,6.0,Valle de Mexico
+15112,15013,986.0,Valle de Mexico
+15112,15020,6.0,Valle de Mexico
+15112,15023,6.0,Valle de Mexico
+15112,15024,126.0,Valle de Mexico
+15112,15033,38.0,Valle de Mexico
+15112,15035,12.0,Valle de Mexico
+15112,15037,55.0,Valle de Mexico
+15112,15053,12.0,Valle de Mexico
+15112,15057,347.0,Valle de Mexico
+15112,15058,20.0,Valle de Mexico
+15112,15060,499.0,Valle de Mexico
+15112,15065,6.0,Valle de Mexico
+15112,15091,7.0,Valle de Mexico
+15112,15095,141.0,Valle de Mexico
+15112,15099,19.0,Valle de Mexico
+15112,15104,335.0,Valle de Mexico
+15112,15108,29.0,Valle de Mexico
+15112,15109,33.0,Valle de Mexico
+15112,15112,13472.0,Valle de Mexico
+15112,15120,47.0,Valle de Mexico
+15112,15121,112.0,Valle de Mexico
+15120,09002,1194.0,Valle de Mexico
+15120,09003,489.0,Valle de Mexico
+15120,09004,176.0,Valle de Mexico
+15120,09005,1955.0,Valle de Mexico
+15120,09006,457.0,Valle de Mexico
+15120,09007,684.0,Valle de Mexico
+15120,09008,52.0,Valle de Mexico
+15120,09009,18.0,Valle de Mexico
+15120,09010,717.0,Valle de Mexico
+15120,09011,64.0,Valle de Mexico
+15120,09012,445.0,Valle de Mexico
+15120,09013,5.0,Valle de Mexico
+15120,09014,787.0,Valle de Mexico
+15120,09015,1375.0,Valle de Mexico
+15120,09016,1132.0,Valle de Mexico
+15120,09017,696.0,Valle de Mexico
+15120,13069,2310.0,Valle de Mexico
+15120,15002,50.0,Valle de Mexico
+15120,15009,9.0,Valle de Mexico
+15120,15010,238.0,Valle de Mexico
+15120,15013,282.0,Valle de Mexico
+15120,15015,42.0,Valle de Mexico
+15120,15016,84.0,Valle de Mexico
+15120,15020,378.0,Valle de Mexico
+15120,15023,138.0,Valle de Mexico
+15120,15024,3278.0,Valle de Mexico
+15120,15025,58.0,Valle de Mexico
+15120,15033,3420.0,Valle de Mexico
+15120,15035,895.0,Valle de Mexico
+15120,15036,207.0,Valle de Mexico
+15120,15037,104.0,Valle de Mexico
+15120,15044,337.0,Valle de Mexico
+15120,15046,22.0,Valle de Mexico
+15120,15053,273.0,Valle de Mexico
+15120,15057,817.0,Valle de Mexico
+15120,15058,84.0,Valle de Mexico
+15120,15059,1167.0,Valle de Mexico
+15120,15060,20.0,Valle de Mexico
+15120,15061,42.0,Valle de Mexico
+15120,15065,13.0,Valle de Mexico
+15120,15070,36.0,Valle de Mexico
+15120,15075,67.0,Valle de Mexico
+15120,15081,3669.0,Valle de Mexico
+15120,15084,61.0,Valle de Mexico
+15120,15091,1344.0,Valle de Mexico
+15120,15092,77.0,Valle de Mexico
+15120,15095,1283.0,Valle de Mexico
+15120,15096,438.0,Valle de Mexico
+15120,15099,215.0,Valle de Mexico
+15120,15100,8.0,Valle de Mexico
+15120,15104,1515.0,Valle de Mexico
+15120,15108,376.0,Valle de Mexico
+15120,15109,1060.0,Valle de Mexico
+15120,15120,69159.0,Valle de Mexico
+15120,15121,1311.0,Valle de Mexico
+15120,15125,42.0,Valle de Mexico
+15121,09002,3397.0,Valle de Mexico
+15121,09003,937.0,Valle de Mexico
+15121,09004,991.0,Valle de Mexico
+15121,09005,2849.0,Valle de Mexico
+15121,09006,127.0,Valle de Mexico
+15121,09007,458.0,Valle de Mexico
+15121,09008,40.0,Valle de Mexico
+15121,09010,1792.0,Valle de Mexico
+15121,09011,98.0,Valle de Mexico
+15121,09012,530.0,Valle de Mexico
+15121,09013,82.0,Valle de Mexico
+15121,09014,1999.0,Valle de Mexico
+15121,09015,2372.0,Valle de Mexico
+15121,09016,5841.0,Valle de Mexico
+15121,09017,442.0,Valle de Mexico
+15121,15013,5005.0,Valle de Mexico
+15121,15020,861.0,Valle de Mexico
+15121,15023,121.0,Valle de Mexico
+15121,15024,4569.0,Valle de Mexico
+15121,15031,41.0,Valle de Mexico
+15121,15033,1232.0,Valle de Mexico
+15121,15035,496.0,Valle de Mexico
+15121,15037,366.0,Valle de Mexico
+15121,15039,56.0,Valle de Mexico
+15121,15044,77.0,Valle de Mexico
+15121,15053,279.0,Valle de Mexico
+15121,15057,8464.0,Valle de Mexico
+15121,15058,155.0,Valle de Mexico
+15121,15060,391.0,Valle de Mexico
+15121,15070,37.0,Valle de Mexico
+15121,15081,121.0,Valle de Mexico
+15121,15089,3.0,Valle de Mexico
+15121,15091,869.0,Valle de Mexico
+15121,15092,2.0,Valle de Mexico
+15121,15095,5615.0,Valle de Mexico
+15121,15099,135.0,Valle de Mexico
+15121,15100,39.0,Valle de Mexico
+15121,15104,12389.0,Valle de Mexico
+15121,15108,420.0,Valle de Mexico
+15121,15109,5277.0,Valle de Mexico
+15121,15112,7.0,Valle de Mexico
+15121,15120,379.0,Valle de Mexico
+15121,15121,161443.0,Valle de Mexico
+15122,09002,802.0,Valle de Mexico
+15122,09003,3648.0,Valle de Mexico
+15122,09004,415.0,Valle de Mexico
+15122,09005,1140.0,Valle de Mexico
+15122,09006,2828.0,Valle de Mexico
+15122,09007,12835.0,Valle de Mexico
+15122,09008,235.0,Valle de Mexico
+15122,09009,192.0,Valle de Mexico
+15122,09010,1922.0,Valle de Mexico
+15122,09011,5707.0,Valle de Mexico
+15122,09012,1483.0,Valle de Mexico
+15122,09013,940.0,Valle de Mexico
+15122,09014,3627.0,Valle de Mexico
+15122,09015,6862.0,Valle de Mexico
+15122,09016,3364.0,Valle de Mexico
+15122,09017,3752.0,Valle de Mexico
+15122,13069,21.0,Valle de Mexico
+15122,15009,261.0,Valle de Mexico
+15122,15013,85.0,Valle de Mexico
+15122,15020,18.0,Valle de Mexico
+15122,15022,89.0,Valle de Mexico
+15122,15024,38.0,Valle de Mexico
+15122,15025,4295.0,Valle de Mexico
+15122,15029,73.0,Valle de Mexico
+15122,15030,17.0,Valle de Mexico
+15122,15031,342.0,Valle de Mexico
+15122,15033,488.0,Valle de Mexico
+15122,15037,97.0,Valle de Mexico
+15122,15039,2272.0,Valle de Mexico
+15122,15057,650.0,Valle de Mexico
+15122,15058,2684.0,Valle de Mexico
+15122,15068,39.0,Valle de Mexico
+15122,15070,1277.0,Valle de Mexico
+15122,15081,118.0,Valle de Mexico
+15122,15083,95.0,Valle de Mexico
+15122,15092,43.0,Valle de Mexico
+15122,15094,39.0,Valle de Mexico
+15122,15099,435.0,Valle de Mexico
+15122,15103,83.0,Valle de Mexico
+15122,15104,167.0,Valle de Mexico
+15122,15108,37.0,Valle de Mexico
+15122,15109,42.0,Valle de Mexico
+15122,15121,105.0,Valle de Mexico
+15122,15122,84644.0,Valle de Mexico
+15125,09002,56.0,Valle de Mexico
+15125,09003,25.0,Valle de Mexico
+15125,09004,8.0,Valle de Mexico
+15125,09005,101.0,Valle de Mexico
+15125,09006,11.0,Valle de Mexico
+15125,09007,14.0,Valle de Mexico
+15125,09008,3.0,Valle de Mexico
+15125,09009,1.0,Valle de Mexico
+15125,09010,26.0,Valle de Mexico
+15125,09011,4.0,Valle de Mexico
+15125,09012,14.0,Valle de Mexico
+15125,09013,3.0,Valle de Mexico
+15125,09014,41.0,Valle de Mexico
+15125,09015,117.0,Valle de Mexico
+15125,09016,80.0,Valle de Mexico
+15125,09017,21.0,Valle de Mexico
+15125,13069,7.0,Valle de Mexico
+15125,15002,7.0,Valle de Mexico
+15125,15013,7.0,Valle de Mexico
+15125,15020,60.0,Valle de Mexico
+15125,15023,4.0,Valle de Mexico
+15125,15024,58.0,Valle de Mexico
+15125,15025,1.0,Valle de Mexico
+15125,15031,8.0,Valle de Mexico
+15125,15033,484.0,Valle de Mexico
+15125,15035,5.0,Valle de Mexico
+15125,15044,14.0,Valle de Mexico
+15125,15046,3.0,Valle de Mexico
+15125,15053,4.0,Valle de Mexico
+15125,15057,47.0,Valle de Mexico
+15125,15058,38.0,Valle de Mexico
+15125,15059,107.0,Valle de Mexico
+15125,15060,1.0,Valle de Mexico
+15125,15065,4.0,Valle de Mexico
+15125,15081,675.0,Valle de Mexico
+15125,15091,14.0,Valle de Mexico
+15125,15092,10.0,Valle de Mexico
+15125,15095,11.0,Valle de Mexico
+15125,15099,7.0,Valle de Mexico
+15125,15100,1.0,Valle de Mexico
+15125,15104,76.0,Valle de Mexico
+15125,15108,34.0,Valle de Mexico
+15125,15109,149.0,Valle de Mexico
+15125,15120,77.0,Valle de Mexico
+15125,15121,21.0,Valle de Mexico
+15125,15125,3383.0,Valle de Mexico
+14002,14002,6754.0,Guadalajara
+14002,14039,850.0,Guadalajara
+14002,14051,4.0,Guadalajara
+14002,14070,5.0,Guadalajara
+14002,14097,881.0,Guadalajara
+14002,14098,98.0,Guadalajara
+14002,14101,13.0,Guadalajara
+14002,14120,157.0,Guadalajara
+14039,14002,69.0,Guadalajara
+14039,14039,553774.0,Guadalajara
+14039,14044,140.0,Guadalajara
+14039,14051,69.0,Guadalajara
+14039,14070,3884.0,Guadalajara
+14039,14097,6889.0,Guadalajara
+14039,14098,12205.0,Guadalajara
+14039,14101,7155.0,Guadalajara
+14039,14120,47257.0,Guadalajara
+14039,14124,218.0,Guadalajara
+14044,14039,3337.0,Guadalajara
+14044,14044,16498.0,Guadalajara
+14044,14051,22.0,Guadalajara
+14044,14070,2212.0,Guadalajara
+14044,14097,1683.0,Guadalajara
+14044,14098,526.0,Guadalajara
+14044,14101,205.0,Guadalajara
+14044,14120,885.0,Guadalajara
+14044,14124,20.0,Guadalajara
+14051,14039,1958.0,Guadalajara
+14051,14044,40.0,Guadalajara
+14051,14051,5505.0,Guadalajara
+14051,14070,2393.0,Guadalajara
+14051,14097,359.0,Guadalajara
+14051,14098,278.0,Guadalajara
+14051,14101,560.0,Guadalajara
+14051,14120,346.0,Guadalajara
+14051,14124,784.0,Guadalajara
+14070,14002,25.0,Guadalajara
+14070,14039,10970.0,Guadalajara
+14070,14044,97.0,Guadalajara
+14070,14051,618.0,Guadalajara
+14070,14070,69896.0,Guadalajara
+14070,14097,3979.0,Guadalajara
+14070,14098,3786.0,Guadalajara
+14070,14101,1001.0,Guadalajara
+14070,14120,5091.0,Guadalajara
+14070,14124,106.0,Guadalajara
+14097,14002,298.0,Guadalajara
+14097,14039,49184.0,Guadalajara
+14097,14044,576.0,Guadalajara
+14097,14051,24.0,Guadalajara
+14097,14070,5476.0,Guadalajara
+14097,14097,189909.0,Guadalajara
+14097,14098,24952.0,Guadalajara
+14097,14101,1888.0,Guadalajara
+14097,14120,44859.0,Guadalajara
+14097,14124,182.0,Guadalajara
+14098,14002,46.0,Guadalajara
+14098,14039,49441.0,Guadalajara
+14098,14044,185.0,Guadalajara
+14098,14051,7.0,Guadalajara
+14098,14070,6221.0,Guadalajara
+14098,14097,9632.0,Guadalajara
+14098,14098,207400.0,Guadalajara
+14098,14101,3253.0,Guadalajara
+14098,14120,31483.0,Guadalajara
+14098,14124,335.0,Guadalajara
+14101,14039,55757.0,Guadalajara
+14101,14044,26.0,Guadalajara
+14101,14051,70.0,Guadalajara
+14101,14070,3718.0,Guadalajara
+14101,14097,3644.0,Guadalajara
+14101,14098,12133.0,Guadalajara
+14101,14101,151946.0,Guadalajara
+14101,14120,22699.0,Guadalajara
+14101,14124,1202.0,Guadalajara
+14120,14002,27.0,Guadalajara
+14120,14039,86733.0,Guadalajara
+14120,14070,4775.0,Guadalajara
+14120,14097,14643.0,Guadalajara
+14120,14098,11555.0,Guadalajara
+14120,14101,2501.0,Guadalajara
+14120,14120,559264.0,Guadalajara
+14120,14124,126.0,Guadalajara
+14124,14039,459.0,Guadalajara
+14124,14044,6.0,Guadalajara
+14124,14051,46.0,Guadalajara
+14124,14070,58.0,Guadalajara
+14124,14097,37.0,Guadalajara
+14124,14098,30.0,Guadalajara
+14124,14101,92.0,Guadalajara
+14124,14120,53.0,Guadalajara
+14124,14124,27829.0,Guadalajara
+19001,19001,429.0,Monterrey
+19001,19006,28.0,Monterrey
+19001,19010,217.0,Monterrey
+19001,19012,30.0,Monterrey
+19001,19018,6.0,Monterrey
+19001,19019,8.0,Monterrey
+19001,19021,135.0,Monterrey
+19001,19025,5.0,Monterrey
+19001,19026,2.0,Monterrey
+19001,19031,1.0,Monterrey
+19001,19039,64.0,Monterrey
+19001,19041,4.0,Monterrey
+19001,19045,54.0,Monterrey
+19001,19046,36.0,Monterrey
+19001,19047,45.0,Monterrey
+19001,19048,1.0,Monterrey
+19006,19006,175196.0,Monterrey
+19006,19009,37.0,Monterrey
+19006,19010,470.0,Monterrey
+19006,19012,4030.0,Monterrey
+19006,19018,1748.0,Monterrey
+19006,19019,8618.0,Monterrey
+19006,19021,10642.0,Monterrey
+19006,19025,564.0,Monterrey
+19006,19026,15759.0,Monterrey
+19006,19031,1342.0,Monterrey
+19006,19039,41273.0,Monterrey
+19006,19041,6780.0,Monterrey
+19006,19045,1646.0,Monterrey
+19006,19046,30506.0,Monterrey
+19006,19047,38.0,Monterrey
+19006,19048,2140.0,Monterrey
+19006,19049,435.0,Monterrey
+19009,19006,1353.0,Monterrey
+19009,19009,37095.0,Monterrey
+19009,19012,70.0,Monterrey
+19009,19018,24.0,Monterrey
+19009,19019,464.0,Monterrey
+19009,19021,183.0,Monterrey
+19009,19026,2730.0,Monterrey
+19009,19031,1281.0,Monterrey
+19009,19039,1922.0,Monterrey
+19009,19041,799.0,Monterrey
+19009,19045,14.0,Monterrey
+19009,19046,610.0,Monterrey
+19009,19048,188.0,Monterrey
+19009,19049,434.0,Monterrey
+19010,19001,75.0,Monterrey
+19010,19006,1659.0,Monterrey
+19010,19009,5.0,Monterrey
+19010,19010,15851.0,Monterrey
+19010,19012,1135.0,Monterrey
+19010,19018,672.0,Monterrey
+19010,19019,1048.0,Monterrey
+19010,19021,7731.0,Monterrey
+19010,19025,52.0,Monterrey
+19010,19026,421.0,Monterrey
+19010,19031,46.0,Monterrey
+19010,19039,5612.0,Monterrey
+19010,19041,197.0,Monterrey
+19010,19045,1426.0,Monterrey
+19010,19046,3438.0,Monterrey
+19010,19047,191.0,Monterrey
+19010,19048,291.0,Monterrey
+19010,19049,15.0,Monterrey
+19012,19006,2184.0,Monterrey
+19012,19010,26.0,Monterrey
+19012,19012,19341.0,Monterrey
+19012,19018,79.0,Monterrey
+19012,19019,192.0,Monterrey
+19012,19021,1469.0,Monterrey
+19012,19025,423.0,Monterrey
+19012,19026,283.0,Monterrey
+19012,19031,29.0,Monterrey
+19012,19039,2200.0,Monterrey
+19012,19041,245.0,Monterrey
+19012,19045,895.0,Monterrey
+19012,19046,1462.0,Monterrey
+19012,19047,25.0,Monterrey
+19012,19048,58.0,Monterrey
+19012,19049,29.0,Monterrey
+19018,19001,42.0,Monterrey
+19018,19006,1643.0,Monterrey
+19018,19009,15.0,Monterrey
+19018,19010,136.0,Monterrey
+19018,19012,590.0,Monterrey
+19018,19018,80658.0,Monterrey
+19018,19019,11197.0,Monterrey
+19018,19021,4248.0,Monterrey
+19018,19025,113.0,Monterrey
+19018,19026,2020.0,Monterrey
+19018,19031,162.0,Monterrey
+19018,19039,31626.0,Monterrey
+19018,19041,288.0,Monterrey
+19018,19045,366.0,Monterrey
+19018,19046,3074.0,Monterrey
+19018,19047,20.0,Monterrey
+19018,19048,27932.0,Monterrey
+19018,19049,151.0,Monterrey
+19019,19006,1149.0,Monterrey
+19019,19009,28.0,Monterrey
+19019,19012,194.0,Monterrey
+19019,19018,441.0,Monterrey
+19019,19019,37441.0,Monterrey
+19019,19021,273.0,Monterrey
+19019,19026,865.0,Monterrey
+19019,19031,55.0,Monterrey
+19019,19039,11877.0,Monterrey
+19019,19041,119.0,Monterrey
+19019,19045,55.0,Monterrey
+19019,19046,1033.0,Monterrey
+19019,19047,21.0,Monterrey
+19019,19048,3087.0,Monterrey
+19019,19049,158.0,Monterrey
+19021,19001,58.0,Monterrey
+19021,19006,10645.0,Monterrey
+19021,19009,316.0,Monterrey
+19021,19010,1433.0,Monterrey
+19021,19012,4439.0,Monterrey
+19021,19018,4429.0,Monterrey
+19021,19019,7273.0,Monterrey
+19021,19021,91071.0,Monterrey
+19021,19025,343.0,Monterrey
+19021,19026,3893.0,Monterrey
+19021,19031,314.0,Monterrey
+19021,19039,44801.0,Monterrey
+19021,19041,801.0,Monterrey
+19021,19045,2106.0,Monterrey
+19021,19046,20310.0,Monterrey
+19021,19047,146.0,Monterrey
+19021,19048,2660.0,Monterrey
+19021,19049,207.0,Monterrey
+19025,19006,9045.0,Monterrey
+19025,19009,5.0,Monterrey
+19025,19010,106.0,Monterrey
+19025,19012,3624.0,Monterrey
+19025,19018,180.0,Monterrey
+19025,19019,336.0,Monterrey
+19025,19021,2716.0,Monterrey
+19025,19025,16635.0,Monterrey
+19025,19026,455.0,Monterrey
+19025,19031,16.0,Monterrey
+19025,19039,2881.0,Monterrey
+19025,19041,1149.0,Monterrey
+19025,19045,1007.0,Monterrey
+19025,19046,2467.0,Monterrey
+19025,19047,8.0,Monterrey
+19025,19048,76.0,Monterrey
+19025,19049,14.0,Monterrey
+19026,19006,13488.0,Monterrey
+19026,19009,1625.0,Monterrey
+19026,19010,45.0,Monterrey
+19026,19012,344.0,Monterrey
+19026,19018,1481.0,Monterrey
+19026,19019,13865.0,Monterrey
+19026,19021,2007.0,Monterrey
+19026,19025,130.0,Monterrey
+19026,19026,163797.0,Monterrey
+19026,19031,6496.0,Monterrey
+19026,19039,60045.0,Monterrey
+19026,19041,1620.0,Monterrey
+19026,19045,281.0,Monterrey
+19026,19046,10740.0,Monterrey
+19026,19047,44.0,Monterrey
+19026,19048,2962.0,Monterrey
+19026,19049,185.0,Monterrey
+19031,19006,17002.0,Monterrey
+19031,19009,1561.0,Monterrey
+19031,19010,65.0,Monterrey
+19031,19012,368.0,Monterrey
+19031,19018,1213.0,Monterrey
+19031,19019,6467.0,Monterrey
+19031,19021,1744.0,Monterrey
+19031,19025,154.0,Monterrey
+19031,19026,47490.0,Monterrey
+19031,19031,79440.0,Monterrey
+19031,19039,33465.0,Monterrey
+19031,19041,2306.0,Monterrey
+19031,19045,115.0,Monterrey
+19031,19046,6844.0,Monterrey
+19031,19047,24.0,Monterrey
+19031,19048,1110.0,Monterrey
+19031,19049,511.0,Monterrey
+19039,19006,8147.0,Monterrey
+19039,19009,126.0,Monterrey
+19039,19010,434.0,Monterrey
+19039,19012,677.0,Monterrey
+19039,19018,5623.0,Monterrey
+19039,19019,22484.0,Monterrey
+19039,19021,5440.0,Monterrey
+19039,19025,124.0,Monterrey
+19039,19026,8959.0,Monterrey
+19039,19031,437.0,Monterrey
+19039,19039,418616.0,Monterrey
+19039,19041,702.0,Monterrey
+19039,19045,564.0,Monterrey
+19039,19046,10867.0,Monterrey
+19039,19048,5564.0,Monterrey
+19039,19049,1047.0,Monterrey
+19041,19006,25478.0,Monterrey
+19041,19009,23.0,Monterrey
+19041,19012,94.0,Monterrey
+19041,19018,188.0,Monterrey
+19041,19019,727.0,Monterrey
+19041,19021,591.0,Monterrey
+19041,19025,61.0,Monterrey
+19041,19026,4743.0,Monterrey
+19041,19031,502.0,Monterrey
+19041,19039,3514.0,Monterrey
+19041,19041,27528.0,Monterrey
+19041,19045,37.0,Monterrey
+19041,19046,3496.0,Monterrey
+19041,19048,260.0,Monterrey
+19041,19049,23.0,Monterrey
+19045,19006,2151.0,Monterrey
+19045,19010,493.0,Monterrey
+19045,19012,3778.0,Monterrey
+19045,19018,167.0,Monterrey
+19045,19019,386.0,Monterrey
+19045,19021,2294.0,Monterrey
+19045,19025,46.0,Monterrey
+19045,19026,159.0,Monterrey
+19045,19031,14.0,Monterrey
+19045,19039,2431.0,Monterrey
+19045,19041,176.0,Monterrey
+19045,19045,21636.0,Monterrey
+19045,19046,2538.0,Monterrey
+19045,19047,32.0,Monterrey
+19045,19048,76.0,Monterrey
+19045,19049,15.0,Monterrey
+19046,19006,15450.0,Monterrey
+19046,19009,22.0,Monterrey
+19046,19010,206.0,Monterrey
+19046,19012,1218.0,Monterrey
+19046,19018,749.0,Monterrey
+19046,19019,7265.0,Monterrey
+19046,19021,5028.0,Monterrey
+19046,19025,368.0,Monterrey
+19046,19026,8168.0,Monterrey
+19046,19031,475.0,Monterrey
+19046,19039,36418.0,Monterrey
+19046,19041,1281.0,Monterrey
+19046,19045,665.0,Monterrey
+19046,19046,90509.0,Monterrey
+19046,19047,22.0,Monterrey
+19046,19048,1792.0,Monterrey
+19046,19049,138.0,Monterrey
+19047,19001,163.0,Monterrey
+19047,19006,120.0,Monterrey
+19047,19010,928.0,Monterrey
+19047,19012,140.0,Monterrey
+19047,19018,16.0,Monterrey
+19047,19019,18.0,Monterrey
+19047,19021,637.0,Monterrey
+19047,19025,6.0,Monterrey
+19047,19026,20.0,Monterrey
+19047,19039,203.0,Monterrey
+19047,19045,190.0,Monterrey
+19047,19046,112.0,Monterrey
+19047,19047,3105.0,Monterrey
+19047,19048,3.0,Monterrey
+19048,19006,1204.0,Monterrey
+19048,19010,30.0,Monterrey
+19048,19012,129.0,Monterrey
+19048,19018,5304.0,Monterrey
+19048,19019,24619.0,Monterrey
+19048,19021,930.0,Monterrey
+19048,19026,1223.0,Monterrey
+19048,19031,76.0,Monterrey
+19048,19039,21595.0,Monterrey
+19048,19041,103.0,Monterrey
+19048,19045,86.0,Monterrey
+19048,19046,1399.0,Monterrey
+19048,19048,78817.0,Monterrey
+19048,19049,45.0,Monterrey
+19049,19006,125.0,Monterrey
+19049,19009,8.0,Monterrey
+19049,19012,30.0,Monterrey
+19049,19018,20.0,Monterrey
+19049,19019,401.0,Monterrey
+19049,19021,48.0,Monterrey
+19049,19026,285.0,Monterrey
+19049,19031,29.0,Monterrey
+19049,19039,2607.0,Monterrey
+19049,19041,10.0,Monterrey
+19049,19045,9.0,Monterrey
+19049,19046,119.0,Monterrey
+19049,19048,68.0,Monterrey
+19049,19049,14120.0,Monterrey
+21001,21001,13967.0,Puebla
+21001,21015,493.0,Puebla
+21001,21041,2.0,Puebla
+21001,21074,4.0,Puebla
+21001,21106,4.0,Puebla
+21001,21114,6402.0,Puebla
+21001,21119,7.0,Puebla
+21001,21122,6.0,Puebla
+21001,21132,44.0,Puebla
+21001,21140,49.0,Puebla
+21001,21163,141.0,Puebla
+21001,21181,2.0,Puebla
+21001,29015,3.0,Puebla
+21001,29022,4.0,Puebla
+21001,29023,2.0,Puebla
+21001,29025,74.0,Puebla
+21001,29044,2.0,Puebla
+21001,29053,3.0,Puebla
+21001,29056,2.0,Puebla
+21015,21001,279.0,Puebla
+21015,21015,34517.0,Puebla
+21015,21034,46.0,Puebla
+21015,21041,208.0,Puebla
+21015,21074,74.0,Puebla
+21015,21106,38.0,Puebla
+21015,21114,11572.0,Puebla
+21015,21119,54.0,Puebla
+21015,21122,12.0,Puebla
+21015,21125,12.0,Puebla
+21015,21132,21.0,Puebla
+21015,21136,20.0,Puebla
+21015,21140,417.0,Puebla
+21015,21143,12.0,Puebla
+21015,21163,70.0,Puebla
+21015,29025,22.0,Puebla
+21015,29041,5.0,Puebla
+21034,21001,7.0,Puebla
+21034,21015,61.0,Puebla
+21034,21034,14020.0,Puebla
+21034,21041,1022.0,Puebla
+21034,21074,292.0,Puebla
+21034,21090,35.0,Puebla
+21034,21106,13.0,Puebla
+21034,21114,2686.0,Puebla
+21034,21119,250.0,Puebla
+21034,21125,8.0,Puebla
+21034,21132,169.0,Puebla
+21034,21136,259.0,Puebla
+21034,21140,638.0,Puebla
+21034,21181,7.0,Puebla
+21034,29019,4.0,Puebla
+21034,29025,9.0,Puebla
+21034,29041,14.0,Puebla
+21034,29044,21.0,Puebla
+21041,21015,88.0,Puebla
+21041,21034,180.0,Puebla
+21041,21041,48357.0,Puebla
+21041,21074,477.0,Puebla
+21041,21106,11.0,Puebla
+21041,21114,9700.0,Puebla
+21041,21119,902.0,Puebla
+21041,21122,188.0,Puebla
+21041,21125,12.0,Puebla
+21041,21132,183.0,Puebla
+21041,21136,154.0,Puebla
+21041,21140,1401.0,Puebla
+21041,21143,30.0,Puebla
+21041,21181,12.0,Puebla
+21041,29022,12.0,Puebla
+21041,29025,141.0,Puebla
+21041,29041,204.0,Puebla
+21041,29042,11.0,Puebla
+21041,29044,14.0,Puebla
+21048,21041,21.0,Puebla
+21048,21048,7182.0,Puebla
+21048,21060,6.0,Puebla
+21048,21074,1470.0,Puebla
+21048,21114,153.0,Puebla
+21048,21119,8.0,Puebla
+21048,21122,28.0,Puebla
+21048,21132,589.0,Puebla
+21048,21136,7.0,Puebla
+21048,21140,29.0,Puebla
+21048,21143,22.0,Puebla
+21048,29019,8.0,Puebla
+21048,29023,4.0,Puebla
+21048,29053,4.0,Puebla
+21048,29056,3.0,Puebla
+21060,21015,3.0,Puebla
+21060,21041,6.0,Puebla
+21060,21048,3.0,Puebla
+21060,21060,1972.0,Puebla
+21060,21074,431.0,Puebla
+21060,21090,12.0,Puebla
+21060,21114,175.0,Puebla
+21060,21119,2.0,Puebla
+21060,21125,6.0,Puebla
+21060,21132,85.0,Puebla
+21060,21140,106.0,Puebla
+21060,29019,2.0,Puebla
+21074,21015,5.0,Puebla
+21074,21034,11.0,Puebla
+21074,21041,291.0,Puebla
+21074,21048,34.0,Puebla
+21074,21060,29.0,Puebla
+21074,21074,31209.0,Puebla
+21074,21090,158.0,Puebla
+21074,21114,1932.0,Puebla
+21074,21119,32.0,Puebla
+21074,21122,12.0,Puebla
+21074,21125,6.0,Puebla
+21074,21132,615.0,Puebla
+21074,21136,72.0,Puebla
+21074,21140,770.0,Puebla
+21074,21181,45.0,Puebla
+21074,29019,17.0,Puebla
+21074,29023,20.0,Puebla
+21074,29041,5.0,Puebla
+21074,29044,6.0,Puebla
+21090,21001,1.0,Puebla
+21090,21015,12.0,Puebla
+21090,21034,54.0,Puebla
+21090,21041,210.0,Puebla
+21090,21074,420.0,Puebla
+21090,21090,5375.0,Puebla
+21090,21106,1.0,Puebla
+21090,21114,1473.0,Puebla
+21090,21119,257.0,Puebla
+21090,21125,12.0,Puebla
+21090,21132,16.0,Puebla
+21090,21136,24.0,Puebla
+21090,21140,980.0,Puebla
+21090,21181,4.0,Puebla
+21090,29015,4.0,Puebla
+21090,29029,6.0,Puebla
+21106,21015,38.0,Puebla
+21106,21041,55.0,Puebla
+21106,21074,40.0,Puebla
+21106,21106,9585.0,Puebla
+21106,21114,3482.0,Puebla
+21106,21119,945.0,Puebla
+21106,21125,1241.0,Puebla
+21106,21132,6.0,Puebla
+21106,21136,19.0,Puebla
+21106,21140,178.0,Puebla
+21106,29044,7.0,Puebla
+21114,21001,800.0,Puebla
+21114,21015,704.0,Puebla
+21114,21034,292.0,Puebla
+21114,21041,2917.0,Puebla
+21114,21074,1594.0,Puebla
+21114,21106,95.0,Puebla
+21114,21114,708868.0,Puebla
+21114,21119,5848.0,Puebla
+21114,21125,192.0,Puebla
+21114,21132,883.0,Puebla
+21114,21136,204.0,Puebla
+21114,21140,5450.0,Puebla
+21114,29022,96.0,Puebla
+21114,29025,494.0,Puebla
+21114,29027,200.0,Puebla
+21114,29041,516.0,Puebla
+21114,29042,96.0,Puebla
+21114,29044,96.0,Puebla
+21114,29056,99.0,Puebla
+21119,21015,63.0,Puebla
+21119,21034,148.0,Puebla
+21119,21041,1027.0,Puebla
+21119,21060,17.0,Puebla
+21119,21074,281.0,Puebla
+21119,21090,27.0,Puebla
+21119,21106,85.0,Puebla
+21119,21114,11900.0,Puebla
+21119,21119,50994.0,Puebla
+21119,21122,17.0,Puebla
+21119,21125,458.0,Puebla
+21119,21132,108.0,Puebla
+21119,21136,113.0,Puebla
+21119,21140,784.0,Puebla
+21119,29019,33.0,Puebla
+21119,29032,9.0,Puebla
+21119,29042,15.0,Puebla
+21119,29054,8.0,Puebla
+21122,21015,1.0,Puebla
+21122,21041,5.0,Puebla
+21122,21048,66.0,Puebla
+21122,21060,1.0,Puebla
+21122,21074,214.0,Puebla
+21122,21114,76.0,Puebla
+21122,21122,2853.0,Puebla
+21122,21132,721.0,Puebla
+21122,21136,3.0,Puebla
+21122,21140,5.0,Puebla
+21122,21143,100.0,Puebla
+21122,29015,8.0,Puebla
+21122,29019,1.0,Puebla
+21122,29023,2.0,Puebla
+21125,21015,3.0,Puebla
+21125,21034,2.0,Puebla
+21125,21041,27.0,Puebla
+21125,21074,21.0,Puebla
+21125,21106,23.0,Puebla
+21125,21114,407.0,Puebla
+21125,21119,127.0,Puebla
+21125,21125,3068.0,Puebla
+21125,21132,2.0,Puebla
+21125,21140,243.0,Puebla
+21125,21163,2.0,Puebla
+21132,21001,6.0,Puebla
+21132,21041,89.0,Puebla
+21132,21048,78.0,Puebla
+21132,21074,5202.0,Puebla
+21132,21090,7.0,Puebla
+21132,21114,2009.0,Puebla
+21132,21119,8.0,Puebla
+21132,21122,61.0,Puebla
+21132,21132,54998.0,Puebla
+21132,21136,144.0,Puebla
+21132,21140,326.0,Puebla
+21132,21143,312.0,Puebla
+21132,29015,199.0,Puebla
+21132,29019,213.0,Puebla
+21132,29023,18.0,Puebla
+21132,29041,6.0,Puebla
+21132,29044,10.0,Puebla
+21132,29056,10.0,Puebla
+21136,21015,8.0,Puebla
+21136,21034,104.0,Puebla
+21136,21041,249.0,Puebla
+21136,21074,238.0,Puebla
+21136,21106,2.0,Puebla
+21136,21114,650.0,Puebla
+21136,21119,12.0,Puebla
+21136,21125,3.0,Puebla
+21136,21132,38.0,Puebla
+21136,21136,2928.0,Puebla
+21136,21140,29.0,Puebla
+21136,21181,26.0,Puebla
+21136,29023,9.0,Puebla
+21136,29025,3.0,Puebla
+21136,29032,2.0,Puebla
+21136,29041,4.0,Puebla
+21136,29044,2.0,Puebla
+21136,29056,3.0,Puebla
+21140,21001,16.0,Puebla
+21140,21015,101.0,Puebla
+21140,21034,202.0,Puebla
+21140,21041,1949.0,Puebla
+21140,21074,768.0,Puebla
+21140,21090,95.0,Puebla
+21140,21106,67.0,Puebla
+21140,21114,10441.0,Puebla
+21140,21119,2630.0,Puebla
+21140,21125,122.0,Puebla
+21140,21132,201.0,Puebla
+21140,21136,72.0,Puebla
+21140,21140,39991.0,Puebla
+21140,21181,7.0,Puebla
+21140,29015,2.0,Puebla
+21140,29019,17.0,Puebla
+21140,29025,7.0,Puebla
+21140,29029,31.0,Puebla
+21140,29041,36.0,Puebla
+21140,29044,7.0,Puebla
+21143,21041,7.0,Puebla
+21143,21048,44.0,Puebla
+21143,21074,1037.0,Puebla
+21143,21114,314.0,Puebla
+21143,21119,4.0,Puebla
+21143,21122,47.0,Puebla
+21143,21125,1.0,Puebla
+21143,21132,1388.0,Puebla
+21143,21136,22.0,Puebla
+21143,21140,27.0,Puebla
+21143,21143,10469.0,Puebla
+21143,21181,1.0,Puebla
+21143,29015,18.0,Puebla
+21143,29019,1.0,Puebla
+21163,21001,160.0,Puebla
+21163,21015,115.0,Puebla
+21163,21041,3.0,Puebla
+21163,21074,6.0,Puebla
+21163,21106,3.0,Puebla
+21163,21114,1573.0,Puebla
+21163,21119,9.0,Puebla
+21163,21122,9.0,Puebla
+21163,21125,6.0,Puebla
+21163,21132,4.0,Puebla
+21163,21140,21.0,Puebla
+21163,21163,4253.0,Puebla
+21163,29025,3.0,Puebla
+21163,29027,3.0,Puebla
+21163,29042,3.0,Puebla
+21163,29044,3.0,Puebla
+21181,21015,2.0,Puebla
+21181,21034,55.0,Puebla
+21181,21041,100.0,Puebla
+21181,21074,187.0,Puebla
+21181,21090,6.0,Puebla
+21181,21106,2.0,Puebla
+21181,21114,386.0,Puebla
+21181,21119,2.0,Puebla
+21181,21122,4.0,Puebla
+21181,21125,2.0,Puebla
+21181,21132,8.0,Puebla
+21181,21136,217.0,Puebla
+21181,21140,40.0,Puebla
+21181,21143,3.0,Puebla
+21181,21181,1478.0,Puebla
+21181,29023,17.0,Puebla
+21181,29025,3.0,Puebla
+21181,29028,4.0,Puebla
+21181,29032,1.0,Puebla
+21181,29044,1.0,Puebla
+29015,21034,7.0,Puebla
+29015,21041,22.0,Puebla
+29015,21074,207.0,Puebla
+29015,21114,524.0,Puebla
+29015,21122,7.0,Puebla
+29015,21132,1022.0,Puebla
+29015,21136,22.0,Puebla
+29015,21140,27.0,Puebla
+29015,21143,11.0,Puebla
+29015,29015,10281.0,Puebla
+29015,29019,191.0,Puebla
+29015,29022,29.0,Puebla
+29015,29023,48.0,Puebla
+29015,29025,19.0,Puebla
+29015,29027,22.0,Puebla
+29015,29028,8.0,Puebla
+29015,29029,5.0,Puebla
+29015,29041,12.0,Puebla
+29015,29044,45.0,Puebla
+29015,29053,5.0,Puebla
+29015,29056,138.0,Puebla
+29015,29059,5.0,Puebla
+29017,21041,4.0,Puebla
+29017,21114,155.0,Puebla
+29017,21119,3.0,Puebla
+29017,21132,75.0,Puebla
+29017,21140,2.0,Puebla
+29017,29017,4165.0,Puebla
+29017,29022,15.0,Puebla
+29017,29025,32.0,Puebla
+29017,29027,5.0,Puebla
+29017,29028,4.0,Puebla
+29017,29041,107.0,Puebla
+29017,29042,5.0,Puebla
+29017,29044,22.0,Puebla
+29017,29054,3.0,Puebla
+29017,29056,2.0,Puebla
+29019,21001,4.0,Puebla
+29019,21015,4.0,Puebla
+29019,21041,16.0,Puebla
+29019,21074,480.0,Puebla
+29019,21114,376.0,Puebla
+29019,21125,4.0,Puebla
+29019,21132,956.0,Puebla
+29019,21136,8.0,Puebla
+29019,21140,14.0,Puebla
+29019,21143,35.0,Puebla
+29019,29015,214.0,Puebla
+29019,29017,4.0,Puebla
+29019,29019,6100.0,Puebla
+29019,29023,145.0,Puebla
+29019,29025,7.0,Puebla
+29019,29032,16.0,Puebla
+29019,29041,16.0,Puebla
+29019,29042,10.0,Puebla
+29019,29044,43.0,Puebla
+29019,29051,8.0,Puebla
+29019,29056,31.0,Puebla
+29019,29057,8.0,Puebla
+29019,29059,6.0,Puebla
+29022,21041,5.0,Puebla
+29022,21074,4.0,Puebla
+29022,21114,369.0,Puebla
+29022,21119,5.0,Puebla
+29022,21132,6.0,Puebla
+29022,21136,2.0,Puebla
+29022,21140,1.0,Puebla
+29022,29015,2.0,Puebla
+29022,29017,45.0,Puebla
+29022,29022,1590.0,Puebla
+29022,29023,1.0,Puebla
+29022,29025,32.0,Puebla
+29022,29027,5.0,Puebla
+29022,29028,171.0,Puebla
+29022,29029,34.0,Puebla
+29022,29041,49.0,Puebla
+29022,29042,3.0,Puebla
+29022,29044,41.0,Puebla
+29022,29053,2.0,Puebla
+29022,29054,2.0,Puebla
+29022,29056,10.0,Puebla
+29022,29058,29.0,Puebla
+29022,29059,12.0,Puebla
+29023,21015,5.0,Puebla
+29023,21034,32.0,Puebla
+29023,21041,29.0,Puebla
+29023,21074,562.0,Puebla
+29023,21114,825.0,Puebla
+29023,21132,303.0,Puebla
+29023,21136,300.0,Puebla
+29023,21140,33.0,Puebla
+29023,21143,4.0,Puebla
+29023,21181,4.0,Puebla
+29023,29015,60.0,Puebla
+29023,29019,244.0,Puebla
+29023,29022,4.0,Puebla
+29023,29023,6663.0,Puebla
+29023,29025,17.0,Puebla
+29023,29028,8.0,Puebla
+29023,29029,5.0,Puebla
+29023,29032,70.0,Puebla
+29023,29041,40.0,Puebla
+29023,29042,8.0,Puebla
+29023,29044,175.0,Puebla
+29023,29051,45.0,Puebla
+29023,29053,18.0,Puebla
+29023,29054,4.0,Puebla
+29023,29056,32.0,Puebla
+29023,29057,40.0,Puebla
+29023,29058,4.0,Puebla
+29025,21015,12.0,Puebla
+29025,21041,23.0,Puebla
+29025,21074,7.0,Puebla
+29025,21106,14.0,Puebla
+29025,21114,10113.0,Puebla
+29025,21119,21.0,Puebla
+29025,21122,29.0,Puebla
+29025,21132,28.0,Puebla
+29025,21136,22.0,Puebla
+29025,21140,117.0,Puebla
+29025,21181,3.0,Puebla
+29025,29017,21.0,Puebla
+29025,29022,20.0,Puebla
+29025,29025,21753.0,Puebla
+29025,29027,160.0,Puebla
+29025,29028,14.0,Puebla
+29025,29029,8.0,Puebla
+29025,29041,55.0,Puebla
+29025,29042,14.0,Puebla
+29025,29044,41.0,Puebla
+29027,21015,5.0,Puebla
+29027,21034,1.0,Puebla
+29027,21041,39.0,Puebla
+29027,21074,2.0,Puebla
+29027,21106,1.0,Puebla
+29027,21114,1170.0,Puebla
+29027,21119,2.0,Puebla
+29027,21122,3.0,Puebla
+29027,21125,1.0,Puebla
+29027,21132,30.0,Puebla
+29027,21136,2.0,Puebla
+29027,21140,16.0,Puebla
+29027,29017,10.0,Puebla
+29027,29022,5.0,Puebla
+29027,29023,1.0,Puebla
+29027,29025,140.0,Puebla
+29027,29027,2431.0,Puebla
+29027,29028,8.0,Puebla
+29027,29029,9.0,Puebla
+29027,29041,221.0,Puebla
+29027,29042,31.0,Puebla
+29027,29044,25.0,Puebla
+29027,29054,10.0,Puebla
+29027,29058,7.0,Puebla
+29028,21001,2.0,Puebla
+29028,21015,2.0,Puebla
+29028,21034,3.0,Puebla
+29028,21041,44.0,Puebla
+29028,21074,12.0,Puebla
+29028,21114,767.0,Puebla
+29028,21122,3.0,Puebla
+29028,21132,24.0,Puebla
+29028,21140,6.0,Puebla
+29028,29015,8.0,Puebla
+29028,29017,48.0,Puebla
+29028,29022,234.0,Puebla
+29028,29023,5.0,Puebla
+29028,29025,58.0,Puebla
+29028,29027,3.0,Puebla
+29028,29028,5966.0,Puebla
+29028,29029,59.0,Puebla
+29028,29032,2.0,Puebla
+29028,29041,163.0,Puebla
+29028,29042,23.0,Puebla
+29028,29044,149.0,Puebla
+29028,29051,6.0,Puebla
+29028,29054,2.0,Puebla
+29028,29056,57.0,Puebla
+29028,29058,28.0,Puebla
+29028,29059,21.0,Puebla
+29029,21041,15.0,Puebla
+29029,21074,6.0,Puebla
+29029,21114,463.0,Puebla
+29029,21132,28.0,Puebla
+29029,21140,12.0,Puebla
+29029,29015,20.0,Puebla
+29029,29017,15.0,Puebla
+29029,29019,3.0,Puebla
+29029,29022,94.0,Puebla
+29029,29023,7.0,Puebla
+29029,29025,31.0,Puebla
+29029,29027,18.0,Puebla
+29029,29028,204.0,Puebla
+29029,29029,2518.0,Puebla
+29029,29032,2.0,Puebla
+29029,29041,189.0,Puebla
+29029,29042,27.0,Puebla
+29029,29044,351.0,Puebla
+29029,29051,6.0,Puebla
+29029,29053,27.0,Puebla
+29029,29054,23.0,Puebla
+29029,29056,9.0,Puebla
+29029,29058,6.0,Puebla
+29029,29059,9.0,Puebla
+29032,21034,5.0,Puebla
+29032,21041,18.0,Puebla
+29032,21074,120.0,Puebla
+29032,21114,305.0,Puebla
+29032,21122,3.0,Puebla
+29032,21132,119.0,Puebla
+29032,21136,88.0,Puebla
+29032,21140,9.0,Puebla
+29032,21181,3.0,Puebla
+29032,29015,5.0,Puebla
+29032,29019,21.0,Puebla
+29032,29022,8.0,Puebla
+29032,29023,111.0,Puebla
+29032,29025,25.0,Puebla
+29032,29027,6.0,Puebla
+29032,29028,9.0,Puebla
+29032,29029,24.0,Puebla
+29032,29032,3348.0,Puebla
+29032,29041,283.0,Puebla
+29032,29042,39.0,Puebla
+29032,29044,205.0,Puebla
+29032,29051,42.0,Puebla
+29032,29053,43.0,Puebla
+29032,29054,5.0,Puebla
+29032,29056,6.0,Puebla
+29032,29057,6.0,Puebla
+29032,29058,3.0,Puebla
+29032,29059,6.0,Puebla
+29041,21001,4.0,Puebla
+29041,21015,14.0,Puebla
+29041,21034,28.0,Puebla
+29041,21041,340.0,Puebla
+29041,21074,26.0,Puebla
+29041,21106,8.0,Puebla
+29041,21114,2895.0,Puebla
+29041,21119,11.0,Puebla
+29041,21122,13.0,Puebla
+29041,21132,111.0,Puebla
+29041,21136,4.0,Puebla
+29041,21140,54.0,Puebla
+29041,21163,4.0,Puebla
+29041,29015,4.0,Puebla
+29041,29017,137.0,Puebla
+29041,29022,89.0,Puebla
+29041,29023,5.0,Puebla
+29041,29025,95.0,Puebla
+29041,29027,67.0,Puebla
+29041,29028,65.0,Puebla
+29041,29029,166.0,Puebla
+29041,29041,8370.0,Puebla
+29041,29042,175.0,Puebla
+29041,29044,223.0,Puebla
+29041,29051,4.0,Puebla
+29041,29053,8.0,Puebla
+29041,29054,8.0,Puebla
+29041,29056,23.0,Puebla
+29041,29058,78.0,Puebla
+29041,29059,18.0,Puebla
+29042,21001,9.0,Puebla
+29042,21015,11.0,Puebla
+29042,21034,11.0,Puebla
+29042,21041,79.0,Puebla
+29042,21074,24.0,Puebla
+29042,21114,1090.0,Puebla
+29042,21119,6.0,Puebla
+29042,21122,6.0,Puebla
+29042,21132,9.0,Puebla
+29042,21136,6.0,Puebla
+29042,21140,17.0,Puebla
+29042,29015,6.0,Puebla
+29042,29017,10.0,Puebla
+29042,29019,3.0,Puebla
+29042,29022,6.0,Puebla
+29042,29023,8.0,Puebla
+29042,29025,29.0,Puebla
+29042,29027,5.0,Puebla
+29042,29028,9.0,Puebla
+29042,29029,7.0,Puebla
+29042,29032,3.0,Puebla
+29042,29041,436.0,Puebla
+29042,29042,3021.0,Puebla
+29042,29044,177.0,Puebla
+29042,29051,3.0,Puebla
+29042,29053,2.0,Puebla
+29042,29054,12.0,Puebla
+29042,29056,12.0,Puebla
+29042,29058,18.0,Puebla
+29042,29059,6.0,Puebla
+29044,21001,5.0,Puebla
+29044,21015,12.0,Puebla
+29044,21034,33.0,Puebla
+29044,21041,132.0,Puebla
+29044,21048,5.0,Puebla
+29044,21074,39.0,Puebla
+29044,21114,2579.0,Puebla
+29044,21119,21.0,Puebla
+29044,21122,6.0,Puebla
+29044,21132,88.0,Puebla
+29044,21136,14.0,Puebla
+29044,21140,23.0,Puebla
+29044,29015,12.0,Puebla
+29044,29017,8.0,Puebla
+29044,29022,73.0,Puebla
+29044,29023,24.0,Puebla
+29044,29025,69.0,Puebla
+29044,29027,24.0,Puebla
+29044,29028,97.0,Puebla
+29044,29029,38.0,Puebla
+29044,29032,7.0,Puebla
+29044,29041,792.0,Puebla
+29044,29042,430.0,Puebla
+29044,29044,11545.0,Puebla
+29044,29051,33.0,Puebla
+29044,29053,80.0,Puebla
+29044,29054,118.0,Puebla
+29044,29058,106.0,Puebla
+29044,29059,32.0,Puebla
+29051,21001,1.0,Puebla
+29051,21041,3.0,Puebla
+29051,21074,10.0,Puebla
+29051,21114,78.0,Puebla
+29051,21119,1.0,Puebla
+29051,21132,4.0,Puebla
+29051,21136,2.0,Puebla
+29051,21140,1.0,Puebla
+29051,29015,8.0,Puebla
+29051,29017,2.0,Puebla
+29051,29019,2.0,Puebla
+29051,29022,13.0,Puebla
+29051,29023,22.0,Puebla
+29051,29025,11.0,Puebla
+29051,29027,4.0,Puebla
+29051,29028,14.0,Puebla
+29051,29029,17.0,Puebla
+29051,29032,11.0,Puebla
+29051,29041,55.0,Puebla
+29051,29042,19.0,Puebla
+29051,29044,146.0,Puebla
+29051,29051,1026.0,Puebla
+29051,29053,51.0,Puebla
+29051,29054,9.0,Puebla
+29051,29058,1.0,Puebla
+29051,29059,3.0,Puebla
+29053,21034,1.0,Puebla
+29053,21041,4.0,Puebla
+29053,21074,13.0,Puebla
+29053,21106,4.0,Puebla
+29053,21114,342.0,Puebla
+29053,21132,28.0,Puebla
+29053,21136,8.0,Puebla
+29053,21140,44.0,Puebla
+29053,21143,2.0,Puebla
+29053,29015,2.0,Puebla
+29053,29017,9.0,Puebla
+29053,29019,1.0,Puebla
+29053,29022,8.0,Puebla
+29053,29023,28.0,Puebla
+29053,29025,27.0,Puebla
+29053,29027,7.0,Puebla
+29053,29028,15.0,Puebla
+29053,29029,25.0,Puebla
+29053,29032,13.0,Puebla
+29053,29041,37.0,Puebla
+29053,29042,21.0,Puebla
+29053,29044,162.0,Puebla
+29053,29051,13.0,Puebla
+29053,29053,2006.0,Puebla
+29053,29054,6.0,Puebla
+29053,29058,9.0,Puebla
+29053,29059,4.0,Puebla
+29054,21041,18.0,Puebla
+29054,21074,4.0,Puebla
+29054,21114,328.0,Puebla
+29054,21119,4.0,Puebla
+29054,21122,2.0,Puebla
+29054,21132,9.0,Puebla
+29054,21136,2.0,Puebla
+29054,21140,3.0,Puebla
+29054,29015,1.0,Puebla
+29054,29017,1.0,Puebla
+29054,29022,18.0,Puebla
+29054,29023,7.0,Puebla
+29054,29025,20.0,Puebla
+29054,29027,3.0,Puebla
+29054,29028,11.0,Puebla
+29054,29029,8.0,Puebla
+29054,29032,2.0,Puebla
+29054,29041,78.0,Puebla
+29054,29042,60.0,Puebla
+29054,29044,236.0,Puebla
+29054,29051,8.0,Puebla
+29054,29053,36.0,Puebla
+29054,29054,1149.0,Puebla
+29054,29056,1.0,Puebla
+29054,29058,4.0,Puebla
+29054,29059,8.0,Puebla
+29056,21001,2.0,Puebla
+29056,21074,29.0,Puebla
+29056,21114,83.0,Puebla
+29056,21132,142.0,Puebla
+29056,21136,2.0,Puebla
+29056,21140,10.0,Puebla
+29056,21143,2.0,Puebla
+29056,29015,168.0,Puebla
+29056,29019,42.0,Puebla
+29056,29022,6.0,Puebla
+29056,29023,21.0,Puebla
+29056,29028,4.0,Puebla
+29056,29029,2.0,Puebla
+29056,29032,2.0,Puebla
+29056,29041,4.0,Puebla
+29056,29044,18.0,Puebla
+29056,29053,2.0,Puebla
+29056,29056,1727.0,Puebla
+29056,29057,2.0,Puebla
+29057,21001,1.0,Puebla
+29057,21015,3.0,Puebla
+29057,21034,2.0,Puebla
+29057,21041,6.0,Puebla
+29057,21048,1.0,Puebla
+29057,21074,21.0,Puebla
+29057,21090,2.0,Puebla
+29057,21114,90.0,Puebla
+29057,21119,1.0,Puebla
+29057,21122,3.0,Puebla
+29057,21132,23.0,Puebla
+29057,21136,41.0,Puebla
+29057,21140,9.0,Puebla
+29057,21143,3.0,Puebla
+29057,21181,4.0,Puebla
+29057,29015,5.0,Puebla
+29057,29019,22.0,Puebla
+29057,29022,5.0,Puebla
+29057,29023,89.0,Puebla
+29057,29025,4.0,Puebla
+29057,29027,5.0,Puebla
+29057,29028,1.0,Puebla
+29057,29029,5.0,Puebla
+29057,29032,12.0,Puebla
+29057,29041,21.0,Puebla
+29057,29042,6.0,Puebla
+29057,29044,42.0,Puebla
+29057,29051,14.0,Puebla
+29057,29053,5.0,Puebla
+29057,29054,3.0,Puebla
+29057,29057,1065.0,Puebla
+29057,29058,6.0,Puebla
+29057,29059,1.0,Puebla
+29058,21034,2.0,Puebla
+29058,21041,61.0,Puebla
+29058,21074,1.0,Puebla
+29058,21090,1.0,Puebla
+29058,21106,1.0,Puebla
+29058,21114,442.0,Puebla
+29058,21119,7.0,Puebla
+29058,21122,2.0,Puebla
+29058,21132,27.0,Puebla
+29058,21136,1.0,Puebla
+29058,21140,8.0,Puebla
+29058,29015,2.0,Puebla
+29058,29017,47.0,Puebla
+29058,29022,98.0,Puebla
+29058,29023,3.0,Puebla
+29058,29025,30.0,Puebla
+29058,29027,5.0,Puebla
+29058,29028,22.0,Puebla
+29058,29029,30.0,Puebla
+29058,29041,266.0,Puebla
+29058,29042,103.0,Puebla
+29058,29044,240.0,Puebla
+29058,29053,9.0,Puebla
+29058,29054,8.0,Puebla
+29058,29056,8.0,Puebla
+29058,29058,1908.0,Puebla
+29058,29059,28.0,Puebla
+29059,21041,2.0,Puebla
+29059,21074,8.0,Puebla
+29059,21114,237.0,Puebla
+29059,21119,2.0,Puebla
+29059,21132,65.0,Puebla
+29059,21136,2.0,Puebla
+29059,21140,4.0,Puebla
+29059,29017,5.0,Puebla
+29059,29022,82.0,Puebla
+29059,29025,15.0,Puebla
+29059,29027,2.0,Puebla
+29059,29028,30.0,Puebla
+29059,29029,7.0,Puebla
+29059,29032,2.0,Puebla
+29059,29041,75.0,Puebla
+29059,29042,24.0,Puebla
+29059,29044,190.0,Puebla
+29059,29051,2.0,Puebla
+29059,29053,4.0,Puebla
+29059,29054,4.0,Puebla
+29059,29057,2.0,Puebla
+29059,29058,29.0,Puebla
+29059,29059,2003.0,Puebla
+15005,15005,27291.0,Toluca
+15005,15018,52.0,Toluca
+15005,15051,1235.0,Toluca
+15005,15054,1079.0,Toluca
+15005,15055,3.0,Toluca
+15005,15062,34.0,Toluca
+15005,15067,25.0,Toluca
+15005,15073,49.0,Toluca
+15005,15076,250.0,Toluca
+15005,15087,189.0,Toluca
+15005,15090,68.0,Toluca
+15005,15106,18977.0,Toluca
+15005,15115,66.0,Toluca
+15005,15118,1022.0,Toluca
+15018,15005,106.0,Toluca
+15018,15018,15686.0,Toluca
+15018,15027,34.0,Toluca
+15018,15051,643.0,Toluca
+15018,15054,3261.0,Toluca
+15018,15055,142.0,Toluca
+15018,15062,45.0,Toluca
+15018,15067,9.0,Toluca
+15018,15072,156.0,Toluca
+15018,15073,406.0,Toluca
+15018,15076,84.0,Toluca
+15018,15087,9.0,Toluca
+15018,15090,433.0,Toluca
+15018,15106,5555.0,Toluca
+15018,15115,16.0,Toluca
+15018,15118,112.0,Toluca
+15027,15005,19.0,Toluca
+15027,15018,63.0,Toluca
+15027,15027,2316.0,Toluca
+15027,15051,299.0,Toluca
+15027,15054,742.0,Toluca
+15027,15055,175.0,Toluca
+15027,15062,25.0,Toluca
+15027,15072,12.0,Toluca
+15027,15073,77.0,Toluca
+15027,15076,115.0,Toluca
+15027,15087,3.0,Toluca
+15027,15090,46.0,Toluca
+15027,15106,933.0,Toluca
+15027,15115,2.0,Toluca
+15027,15118,17.0,Toluca
+15051,15005,62.0,Toluca
+15051,15018,63.0,Toluca
+15051,15027,51.0,Toluca
+15051,15051,37773.0,Toluca
+15051,15054,1984.0,Toluca
+15051,15062,1079.0,Toluca
+15051,15067,569.0,Toluca
+15051,15072,5.0,Toluca
+15051,15073,4.0,Toluca
+15051,15076,890.0,Toluca
+15051,15087,311.0,Toluca
+15051,15090,36.0,Toluca
+15051,15106,10578.0,Toluca
+15051,15115,576.0,Toluca
+15051,15118,241.0,Toluca
+15054,15005,158.0,Toluca
+15054,15018,377.0,Toluca
+15054,15027,110.0,Toluca
+15054,15051,5907.0,Toluca
+15054,15054,66618.0,Toluca
+15054,15055,218.0,Toluca
+15054,15062,399.0,Toluca
+15054,15067,123.0,Toluca
+15054,15073,167.0,Toluca
+15054,15076,1797.0,Toluca
+15054,15087,95.0,Toluca
+15054,15090,203.0,Toluca
+15054,15106,19329.0,Toluca
+15054,15115,175.0,Toluca
+15054,15118,579.0,Toluca
+15055,15005,6.0,Toluca
+15055,15018,64.0,Toluca
+15055,15027,52.0,Toluca
+15055,15051,79.0,Toluca
+15055,15054,463.0,Toluca
+15055,15055,3132.0,Toluca
+15055,15062,16.0,Toluca
+15055,15067,1.0,Toluca
+15055,15072,8.0,Toluca
+15055,15073,35.0,Toluca
+15055,15076,40.0,Toluca
+15055,15087,5.0,Toluca
+15055,15090,55.0,Toluca
+15055,15106,959.0,Toluca
+15055,15115,7.0,Toluca
+15055,15118,18.0,Toluca
+15062,15018,35.0,Toluca
+15062,15027,32.0,Toluca
+15062,15051,2555.0,Toluca
+15062,15054,503.0,Toluca
+15062,15055,5.0,Toluca
+15062,15062,20185.0,Toluca
+15062,15067,120.0,Toluca
+15062,15076,396.0,Toluca
+15062,15087,8.0,Toluca
+15062,15090,27.0,Toluca
+15062,15106,2203.0,Toluca
+15062,15115,41.0,Toluca
+15062,15118,19.0,Toluca
+15067,15005,37.0,Toluca
+15067,15018,10.0,Toluca
+15067,15051,768.0,Toluca
+15067,15054,384.0,Toluca
+15067,15062,10.0,Toluca
+15067,15067,19338.0,Toluca
+15067,15076,16.0,Toluca
+15067,15087,211.0,Toluca
+15067,15106,9889.0,Toluca
+15067,15115,929.0,Toluca
+15067,15118,86.0,Toluca
+15072,15005,11.0,Toluca
+15072,15018,47.0,Toluca
+15072,15027,20.0,Toluca
+15072,15051,132.0,Toluca
+15072,15054,473.0,Toluca
+15072,15055,41.0,Toluca
+15072,15072,3243.0,Toluca
+15072,15073,387.0,Toluca
+15072,15076,36.0,Toluca
+15072,15087,5.0,Toluca
+15072,15090,443.0,Toluca
+15072,15106,998.0,Toluca
+15072,15115,6.0,Toluca
+15072,15118,14.0,Toluca
+15073,15005,25.0,Toluca
+15073,15018,214.0,Toluca
+15073,15027,27.0,Toluca
+15073,15051,384.0,Toluca
+15073,15054,2007.0,Toluca
+15073,15055,157.0,Toluca
+15073,15062,15.0,Toluca
+15073,15067,1.0,Toluca
+15073,15072,384.0,Toluca
+15073,15073,6141.0,Toluca
+15073,15076,76.0,Toluca
+15073,15087,18.0,Toluca
+15073,15090,426.0,Toluca
+15073,15106,2703.0,Toluca
+15073,15115,11.0,Toluca
+15073,15118,20.0,Toluca
+15076,15005,22.0,Toluca
+15076,15018,44.0,Toluca
+15076,15027,12.0,Toluca
+15076,15051,6462.0,Toluca
+15076,15054,2249.0,Toluca
+15076,15055,35.0,Toluca
+15076,15062,281.0,Toluca
+15076,15067,33.0,Toluca
+15076,15072,16.0,Toluca
+15076,15073,16.0,Toluca
+15076,15076,24043.0,Toluca
+15076,15087,33.0,Toluca
+15076,15090,103.0,Toluca
+15076,15106,4709.0,Toluca
+15076,15115,38.0,Toluca
+15076,15118,48.0,Toluca
+15087,15005,311.0,Toluca
+15087,15018,15.0,Toluca
+15087,15051,825.0,Toluca
+15087,15054,482.0,Toluca
+15087,15055,28.0,Toluca
+15087,15062,40.0,Toluca
+15087,15067,509.0,Toluca
+15087,15076,107.0,Toluca
+15087,15087,22585.0,Toluca
+15087,15090,19.0,Toluca
+15087,15106,9911.0,Toluca
+15087,15115,435.0,Toluca
+15087,15118,108.0,Toluca
+15090,15005,32.0,Toluca
+15090,15018,288.0,Toluca
+15090,15027,36.0,Toluca
+15090,15051,281.0,Toluca
+15090,15054,1142.0,Toluca
+15090,15055,98.0,Toluca
+15090,15062,104.0,Toluca
+15090,15067,12.0,Toluca
+15090,15072,574.0,Toluca
+15090,15073,457.0,Toluca
+15090,15076,88.0,Toluca
+15090,15087,8.0,Toluca
+15090,15090,25735.0,Toluca
+15090,15106,3383.0,Toluca
+15090,15115,8.0,Toluca
+15090,15118,55.0,Toluca
+15106,15005,663.0,Toluca
+15106,15018,335.0,Toluca
+15106,15027,57.0,Toluca
+15106,15051,11972.0,Toluca
+15106,15054,7747.0,Toluca
+15106,15055,331.0,Toluca
+15106,15062,670.0,Toluca
+15106,15067,138.0,Toluca
+15106,15072,39.0,Toluca
+15106,15073,101.0,Toluca
+15106,15076,1770.0,Toluca
+15106,15087,843.0,Toluca
+15106,15090,258.0,Toluca
+15106,15106,346262.0,Toluca
+15106,15115,757.0,Toluca
+15106,15118,1636.0,Toluca
+15115,15005,36.0,Toluca
+15115,15018,3.0,Toluca
+15115,15027,13.0,Toluca
+15115,15051,1002.0,Toluca
+15115,15054,217.0,Toluca
+15115,15055,4.0,Toluca
+15115,15062,42.0,Toluca
+15115,15067,445.0,Toluca
+15115,15076,33.0,Toluca
+15115,15087,145.0,Toluca
+15115,15090,12.0,Toluca
+15115,15106,5037.0,Toluca
+15115,15115,11804.0,Toluca
+15115,15118,6.0,Toluca
+15118,15005,1711.0,Toluca
+15118,15018,192.0,Toluca
+15118,15051,2255.0,Toluca
+15118,15054,1687.0,Toluca
+15118,15055,27.0,Toluca
+15118,15062,104.0,Toluca
+15118,15073,21.0,Toluca
+15118,15076,64.0,Toluca
+15118,15087,161.0,Toluca
+15118,15090,159.0,Toluca
+15118,15106,25524.0,Toluca
+15118,15115,29.0,Toluca
+15118,15118,41196.0,Toluca

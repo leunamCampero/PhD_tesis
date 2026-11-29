@@ -1,0 +1,15 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\threadpoolctl.py:1226: RuntimeWarning: 
+Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
+the same time. Both libraries are known to be incompatible and this
+can cause random crashes or deadlocks on Linux when loaded in the
+same Python program.
+Using threadpoolctl may cause crashes or deadlocks. For more
+information and possible workarounds, please see
+    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
+
+  warnings.warn(msg, RuntimeWarning)
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+Mexico: {'Valle de Mexico': 76, 'Guadalajara': 10, 'Monterrey': 18, 'Puebla': 39, 'Toluca': 16}
+coverage Mexico/France: {'pop': np.float64(1.0), 'res': np.float64(0.08), 'nonres': np.float64(0.12), 'bld': np.float64(0.09), 'act': np.float64(0.05), 'transit': np.float64(0.04), 'major': np.float64(0.28), 'minor': np.float64(0.54)} kept: ['pop', 'minor']
+MX_ZERO      ours, all OSM groups      198s  Valle de Mexico:0.543 Guadalajara:0.719 Monterrey:0.724 Puebla:0.701 Toluca:0.652
+done in 3.4 min

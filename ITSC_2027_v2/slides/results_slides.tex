@@ -1,0 +1,164 @@
+% ================================================================================================
+\begin{frame}{Result 1 --- France: our model is the most accurate}
+\centering
+\includegraphics[width=0.95\textwidth]{fig04_france_loco.pdf}
+\take{Train on 10 French areas, predict the 11th. Our model gets right \textbf{\FRoursCPC} of the commuters
+on average (Deep Gravity \FRbestBaseCPC, classic gravity \FRgravCPC), and is the best in \FRwins{} of 11 areas.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Which ingredients matter (France)}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig05_ablation.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+\item \textbf{Helps:} intervening opportunities (how many people live closer), the separate
+  ``work in my own zone'' term.
+\item \textbf{Hurts:} forcing the destination totals (Furness).
+\item Raw features are slightly better \emph{inside} France --- the relative features are meant for
+  \emph{another country}.
+\item On \textbf{coarse} French zones (imitating Mexico): multi-scale training \FRCvOne{} $\to$
+  \textbf{\FRCmulti} $\Rightarrow$ kept for Mexico.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Result 2 --- Mexico: trained in France, tested on the 2020 census}
+\centering
+\includegraphics[width=0.95\textwidth]{fig06_mexico_zero_shot.pdf}
+\small
+\begin{itemize}
+\item Every model loses accuracy when crossing the Atlantic. Ours (\MXoursCPC) beats Deep Gravity
+  (\MXdgCPC), the graph network and gravity/radiation.
+\item \textbf{Best in Mexico: GBM with our multi-scale training, \MXgbmmsCPC} (\MXgbmmsCPCoff{} between
+  municipalities). Our training scheme adds \textbf{+\MXgbmmsGain{} points} to GBM.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Why: in Mexico most people work in their own municipality}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+\item \MXself{} of Mexican workers stay in their municipality (France: \FRself).
+\item So getting this one number right is most of the score.
+\item Our model describes a zone \emph{relative} to its city, so it cannot see that a Mexican
+  municipality is huge in absolute terms $\Rightarrow$ it under-predicts the stayers by \MXoursSelfErr{}
+  points; GBM by \MXgbmSelfErr.
+\item Training on big, Mexico-like zones built from French data fixes most of this for models that see
+  absolute size.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{fig10_distance_mexico.pdf}\\
+{\scriptsize\color{soft} distance of the commuters who change municipality: observed (black) vs.\ predicted}
+\end{column}
+\end{columns}
+\take{Lesson: \textbf{zone size}, not OSM detail, is the main obstacle when moving from French communes to
+Mexican municipalities --- and it can be taught with French data only.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{What the predictions look like: Monterrey}
+\centering
+\includegraphics[width=\textwidth]{fig07_map_Monterrey.pdf}\\[1mm]
+{\small Points: municipalities (size $\propto$ workers living there). Lines: the 40 largest flows
+between municipalities (width $\propto$ flow). All predictions use \textbf{no Mexican OD data}.}
+\end{frame}
+
+\begin{frame}{What the predictions look like: Guadalajara}
+\centering
+\includegraphics[width=\textwidth]{fig07_map_Guadalajara.pdf}\\[1mm]
+{\small All models get the Zapopan--Guadalajara--Tlaquepaque core. Between municipalities: ours 0.60,
+Deep Gravity 0.52, GBM + our multi-scale training 0.79.}
+\end{frame}
+
+\begin{frame}{What the predictions look like: Valle de M\'exico (76 municipalities)}
+\centering
+\includegraphics[width=\textwidth]{fig07_map_Valle_de_Mexico.pdf}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Two Mexican ``truths'' for the Valle de M\'exico}
+\centering
+\includegraphics[width=0.92\textwidth]{fig11_valle_de_mexico_three.pdf}
+\small
+\begin{itemize}
+\item Census 2020 counts \emph{workers}; EOD 2017 counts \emph{trips} (people working at home make none):
+  39\,\% stay in their municipality in the EOD vs.\ \MXself{} on average in the census.
+\item Between municipalities, against the EOD: Deep Gravity \EODdgCPCoff{} (\EODdgmsCPCoff{} with our
+  multi-scale training), GBM \EODgbmCPCoff, ours \EODoursCPCoff.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Observed vs.\ predicted flows}
+\centering
+\includegraphics[width=0.95\textwidth]{fig09_scatter_mexico.pdf}\\
+{\small Each point is a pair of municipalities. On the diagonal = perfect. Large flows are well predicted;
+small flows (tens of workers) are noisy for every model.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Result 3 --- a little Mexican data goes a long way}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig08_lomo.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+\item Train on France \textbf{+ the other 4 Mexican metros}, predict the 5th.
+\item Every learned model improves (ours \MXoursCPCoff{} $\to$ \LOMOoursCPCoff{} between municipalities;
+  GBM \MXgbmCPCoff{} $\to$ \LOMObestBaseCPCoff).
+\item For Mexico: one observed matrix (e.g.\ the Valle de M\'exico EOD or the census) helps predict the
+  others.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Summary of all models}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{../paper/tables/tab_main.tex}\\[2mm]
+{\scriptsize CPC = share of commuters predicted correctly (1 = perfect). ``between'' = flows between
+different zones only.}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Honest reading and next steps}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{What we can claim}
+\begin{itemize}\small
+\item A reproducible France $\to$ Mexico benchmark (16 areas, 2 Mexican truths).
+\item Our destination-choice model is the best in France and better than published OSM deep models in Mexico.
+\item Our \textbf{multi-scale training} is the single most useful ingredient for Mexico (+\MXgbmmsGain{}
+  points on GBM).
+\end{itemize}
+\textbf{What we cannot claim (yet)}
+\begin{itemize}\small
+\item That our neural model is the best in Mexico: GBM + our training is.
+\item Calibrated uncertainty: the seed band covers only \MXcover{} of large flows.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Next steps}
+\begin{itemize}\small
+\item Give the own-zone term absolute size inputs; test on \emph{new} metros (Le\'on, Quer\'etaro,
+  M\'erida) never used so far.
+\item DENUE (jobs) in Mexico + SIRENE in France as destination data.
+\item Go below the municipality (AGEB) with the EOD districts.
+\item Add neuroGravity when its code is available.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

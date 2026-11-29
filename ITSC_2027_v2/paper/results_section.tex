@@ -1,0 +1,118 @@
+% Results (numbers from values.tex and tables/tab_main.tex, written by the notebooks)
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig02_study_areas.pdf}
+\caption{The 16 study areas: 11 French areas (communes, INSEE 2023) and 5 Mexican metropolitan zones
+(municipalities, Census 2020). Points are zone centroids, sized by the workers living there.}
+\label{fig:areas}
+\end{figure*}
+
+\subsection{The two countries}
+Fig.~\ref{fig:areas} shows the 16 areas: \FRzones{} French zones and \MXzones{} Mexican ones. The median
+Mexican municipality has \zoneSizeRatio{} times the population of the median French commune, and
+\MXself{} of Mexican workers work in their own municipality, against \FRself{} in France. OSM is also
+much thinner (Fig.~\ref{fig:coverage}): per inhabitant, Mexico has \bldRatio{} times fewer mapped
+buildings, and the coverage check keeps only the census population and the minor roads.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig03_osm_coverage.pdf}
+\caption{Per-capita amount of each OSM feature group, Mexico relative to France (median over areas).
+Groups outside the band $[1/3,3]$ are dropped by the coverage check.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{French benchmark}
+Table~\ref{tab:main} and Fig.~\ref{fig:loco} give the leave-one-city-out results. \ours{} has the best
+mean CPC (\FRoursCPC, \FRoursCPCoff{} between communes), ahead of Deep Gravity (\FRbestBaseCPC) and the
+gravity model (\FRgravCPC), and it is the best model in \FRwins{} of the 11 areas. Paris is the hardest
+area for every model. In the ablation (Fig.~\ref{fig:ablation}), the intervening-opportunity terms and
+the own-zone utility help, and the Furness balance on the predicted attraction hurts. Raw zone features
+are slightly better than the scale-free ones in France; the scale-free descriptors are meant for
+transfer, not for this within-country test.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig04_france_loco.pdf}
+\caption{France, leave-one-city-out. (a) CPC of every model on each held-out area. (b) Mean over the
+11 areas, all flows (dots) and flows between different communes (diamonds).}
+\label{fig:loco}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig05_ablation.pdf}
+\caption{Ablation of \ours{} (France LOCO, communes only, one seed): change of mean CPC when one ingredient
+is removed or added.}
+\label{fig:ablation}
+\end{figure}
+
+On the coarse French zonings, multi-scale training raises the mean CPC of \ours{} from \FRCvOne{} to
+\FRCmulti{} (GBM: \FRCgbm{}, Deep Gravity: \FRCdg{}), with no loss at commune level, so the selection rule
+keeps it.
+
+\begin{table}[t]
+\centering
+\caption{Mean CPC over the held-out areas. ``between'': flows between different zones only. Mexico,
+census: zero-shot (trained on France only), 5 metros. EOD: Valle de M\'exico, EOD~2017. Best in bold.}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\csname @@input\endcsname tables/tab_main.tex
+\end{table}
+
+\subsection{Transfer to Mexico}
+Transfer is hard for every model (Fig.~\ref{fig:mexico}): CPC drops by 0.1 to 0.4. \ours{} reaches
+\MXoursCPC{} (\MXoursCPCoff{} between municipalities), clearly above Deep Gravity (\MXdgCPC), the GAT
+and the gravity and radiation models (\MXgravCPC{} and below), but below the gradient-boosting model
+(\MXgbmCPC). The main source of error is the own-municipality share: \ours{} under-predicts it by
+\MXoursSelfErr{} points on average, GBM by \MXgbmSelfErr. The relative (scale-free) descriptors of
+\ours{} cannot tell that a Mexican municipality is very large in absolute terms, which is exactly what
+sets the share of people who work in it.
+
+The most effective ingredient of the pipeline in Mexico is multi-scale training. Added to GBM it raises
+the CPC from \MXgbmCPC{} to \MXgbmmsCPC{} (+\MXgbmmsGain{} points; \MXgbmmsCPCoff{} between municipalities),
+the best Mexican result, and it adds \MXdgmsGain{} points to Deep Gravity; it barely changes \ours{}
+(v1: \MXvOneCPC). The coverage check adds 0.02 to \ours{} (\MXallGroupsCPC{} with all OSM groups).
+Against the EOD~2017 trips of the Valle de M\'exico, between municipalities, Deep Gravity is the
+closest (\EODdgCPCoff, and \EODdgmsCPCoff{} with multi-scale training), GBM reaches \EODgbmCPCoff{} and
+\ours{} \EODoursCPCoff.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig06_mexico_zero_shot.pdf}
+\caption{Mexico, zero-shot (trained on the 11 French areas only), against Census 2020. (a) All flows
+(error bars: spread of the three seeds); (b) flows between different municipalities.}
+\label{fig:mexico}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig07_map_Monterrey.pdf}\\[1mm]
+\includegraphics[width=\textwidth]{fig07_map_Guadalajara.pdf}
+\caption{Monterrey (top) and Guadalajara (bottom): the 40 largest flows between municipalities, observed
+(Census 2020) and predicted by models trained in France only. Points: municipality centroids, sized by
+workers; line width proportional to the flow (same scale in each row).}
+\label{fig:maps}
+\end{figure*}
+
+Fig.~\ref{fig:maps} shows what the predictions look like. All models recover the main structure: most
+flows are between the central municipalities, and the largest ones connect the core with its
+neighbours. They differ in the flows to the outer municipalities and in how many workers stay in their
+own municipality. In Guadalajara, \ours{} is better than Deep Gravity between municipalities
+(0.60 vs.\ 0.52) but well below GBM with multi-scale training (0.79).
+
+\subsection{With some Mexican data}
+When the four other Mexican metros are added to the French training set (leave-one-metro-out), all
+learned models improve (Fig.~\ref{fig:lomo}): \ours{} reaches \LOMOoursCPC{} (\LOMOoursCPCoff{} between
+municipalities) and GBM \LOMObestBaseCPC{} (\LOMObestBaseCPCoff). A few observed Mexican matrices are thus
+worth more than any modelling choice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig08_lomo.pdf}
+\caption{Mean CPC between municipalities in Mexico, trained on France only (dots) and on France plus the
+four other Mexican metros (arrows). GAT and the multi-scale variants were not run in this setting.}
+\label{fig:lomo}
+\end{figure}

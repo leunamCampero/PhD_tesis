@@ -1,0 +1,22 @@
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_LOCO      GBM                       161s  Angers:0.875
+FR_LOCO      GBM                       140s  Annecy:0.786
+FR_LOCO      GBM                       143s  Bordeaux:0.848
+FR_LOCO      GBM                       150s  Chambery:0.759
+FR_LOCO      GBM                       124s  Grenoble:0.769
+FR_LOCO      GBM                       123s  Lyon:0.780
+FR_LOCO      GBM                       110s  Nantes:0.867
+FR_LOCO      GBM                        71s  Paris:0.570
+FR_LOCO      GBM                       105s  Rennes:0.829
+FR_LOCO      GBM                       103s  Strasbourg:0.863
+FR_LOCO      GBM                       111s  Tours:0.858
+Mexico: {'Valle de Mexico': 76, 'Guadalajara': 10, 'Monterrey': 18, 'Puebla': 39, 'Toluca': 16}
+coverage Mexico/France: {'pop': np.float64(1.0), 'res': np.float64(0.08), 'nonres': np.float64(0.12), 'bld': np.float64(0.09), 'act': np.float64(0.05), 'transit': np.float64(0.04), 'major': np.float64(0.28), 'minor': np.float64(0.54)} kept: ['pop', 'minor']
+MX_ZERO      GBM                       412s  Valle de Mexico:0.618 Guadalajara:0.645 Monterrey:0.836 Puebla:0.857 Toluca:0.861
+MX_EOD       GBM                       411s  Valle de Mexico:0.726
+MX_LOMO      GBM                       431s  Valle de Mexico:0.807
+MX_LOMO      GBM                       894s  Guadalajara:0.909
+MX_LOMO      GBM                       777s  Monterrey:0.799
+MX_LOMO      GBM                       588s  Puebla:0.910
+MX_LOMO      GBM                       439s  Toluca:0.909
+done in 88.3 min

@@ -1,0 +1,26 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\threadpoolctl.py:1226: RuntimeWarning: 
+Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at
+the same time. Both libraries are known to be incompatible and this
+can cause random crashes or deadlocks on Linux when loaded in the
+same Python program.
+Using threadpoolctl may cause crashes or deadlocks. For more
+information and possible workarounds, please see
+    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md
+
+  warnings.warn(msg, RuntimeWarning)
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_LOCO      GBM + multi-scale         192s  Angers:0.870
+FR_LOCO      GBM + multi-scale         170s  Annecy:0.782
+FR_LOCO      GBM + multi-scale         139s  Bordeaux:0.854
+FR_LOCO      GBM + multi-scale         146s  Chambery:0.778
+FR_LOCO      GBM + multi-scale         127s  Grenoble:0.784
+FR_LOCO      GBM + multi-scale         119s  Lyon:0.795
+FR_LOCO      GBM + multi-scale         132s  Nantes:0.892
+FR_LOCO      GBM + multi-scale          86s  Paris:0.701
+FR_LOCO      GBM + multi-scale         119s  Rennes:0.845
+FR_LOCO      GBM + multi-scale         133s  Strasbourg:0.860
+FR_LOCO      GBM + multi-scale         115s  Tours:0.864
+Mexico: {'Valle de Mexico': 76, 'Guadalajara': 10, 'Monterrey': 18, 'Puebla': 39, 'Toluca': 16}
+coverage Mexico/France: {'pop': np.float64(1.0), 'res': np.float64(0.08), 'nonres': np.float64(0.12), 'bld': np.float64(0.09), 'act': np.float64(0.05), 'transit': np.float64(0.04), 'major': np.float64(0.28), 'minor': np.float64(0.54)} kept: ['pop', 'minor']
+MX_ZERO      GBM + multi-scale         381s  Valle de Mexico:0.778 Guadalajara:0.921 Monterrey:0.845 Puebla:0.885 Toluca:0.837
+MX_EOD       GBM + multi-scale         287s  Valle de Mexico:0.724

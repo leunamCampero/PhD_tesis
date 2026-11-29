@@ -1,0 +1,68 @@
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_ABL       ours (full)               116s  Angers:0.897
+FR_ABL       ours (full)               116s  Annecy:0.865
+FR_ABL       ours (full)               104s  Bordeaux:0.886
+FR_ABL       ours (full)                84s  Chambery:0.843
+FR_ABL       ours (full)                75s  Grenoble:0.848
+FR_ABL       ours (full)                70s  Lyon:0.837
+FR_ABL       ours (full)                75s  Nantes:0.887
+FR_ABL       ours (full)                67s  Paris:0.758
+FR_ABL       ours (full)                74s  Rennes:0.843
+FR_ABL       ours (full)                70s  Strasbourg:0.853
+FR_ABL       ours (full)                74s  Tours:0.879
+FR_ABL       raw zone features          74s  Angers:0.893
+FR_ABL       raw zone features          76s  Annecy:0.857
+FR_ABL       raw zone features          74s  Bordeaux:0.888
+FR_ABL       raw zone features          74s  Chambery:0.834
+FR_ABL       raw zone features          76s  Grenoble:0.846
+FR_ABL       raw zone features          72s  Lyon:0.845
+FR_ABL       raw zone features          77s  Nantes:0.902
+FR_ABL       raw zone features          67s  Paris:0.785
+FR_ABL       raw zone features          71s  Rennes:0.865
+FR_ABL       raw zone features          70s  Strasbourg:0.871
+FR_ABL       raw zone features          71s  Tours:0.866
+FR_ABL       absolute distance          73s  Angers:0.899
+FR_ABL       absolute distance          68s  Annecy:0.865
+FR_ABL       absolute distance          71s  Bordeaux:0.879
+FR_ABL       absolute distance          69s  Chambery:0.843
+FR_ABL       absolute distance          73s  Grenoble:0.845
+FR_ABL       absolute distance          67s  Lyon:0.831
+FR_ABL       absolute distance          72s  Nantes:0.892
+FR_ABL       absolute distance          62s  Paris:0.762
+FR_ABL       absolute distance          69s  Rennes:0.848
+FR_ABL       absolute distance          68s  Strasbourg:0.853
+FR_ABL       absolute distance          68s  Tours:0.877
+FR_ABL       no intervening opp.        67s  Angers:0.893
+FR_ABL       no intervening opp.        86s  Annecy:0.859
+FR_ABL       no intervening opp.       157s  Bordeaux:0.871
+FR_ABL       no intervening opp.       151s  Chambery:0.834
+FR_ABL       no intervening opp.       167s  Grenoble:0.841
+FR_ABL       no intervening opp.       193s  Lyon:0.828
+FR_ABL       no intervening opp.       182s  Nantes:0.888
+FR_ABL       no intervening opp.       139s  Paris:0.746
+FR_ABL       no intervening opp.       126s  Rennes:0.849
+FR_ABL       no intervening opp.       115s  Strasbourg:0.852
+FR_ABL       no intervening opp.       149s  Tours:0.877
+FR_ABL       no own-zone utility       122s  Angers:0.893
+FR_ABL       no own-zone utility       116s  Annecy:0.864
+FR_ABL       no own-zone utility       105s  Bordeaux:0.868
+FR_ABL       no own-zone utility       109s  Chambery:0.829
+FR_ABL       no own-zone utility        91s  Grenoble:0.849
+FR_ABL       no own-zone utility        89s  Lyon:0.837
+FR_ABL       no own-zone utility        88s  Nantes:0.887
+FR_ABL       no own-zone utility        81s  Paris:0.747
+FR_ABL       no own-zone utility        80s  Rennes:0.849
+FR_ABL       no own-zone utility        87s  Strasbourg:0.856
+FR_ABL       no own-zone utility        80s  Tours:0.876
+FR_ABL       + Furness balance          83s  Angers:0.872
+FR_ABL       + Furness balance          84s  Annecy:0.872
+FR_ABL       + Furness balance          74s  Bordeaux:0.865
+FR_ABL       + Furness balance          63s  Chambery:0.842
+FR_ABL       + Furness balance          60s  Grenoble:0.850
+FR_ABL       + Furness balance          92s  Lyon:0.824
+FR_ABL       + Furness balance          87s  Nantes:0.865
+FR_ABL       + Furness balance          78s  Paris:0.727
+FR_ABL       + Furness balance          71s  Rennes:0.806
+FR_ABL       + Furness balance          68s  Strasbourg:0.817
+FR_ABL       + Furness balance          75s  Tours:0.861
+done in 98.4 min

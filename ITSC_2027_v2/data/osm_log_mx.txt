@@ -1,0 +1,25 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Valle de Mexico 916301 {'road_minor': 360917, 'bld_unk': 197980, 'bld_res': 163412, 'road_major': 54250, 'poi_leisure': 28407, 'bld_nonres': 23286, 'poi_shop': 21805, 'poi_amenity_other': 20070, 'poi_food': 9039, 'poi_edu': 8240, 'poi_civic': 7683, 'poi_health': 7046, 'poi_transit': 5693, 'lu_res': 4110, 'poi_office': 2171, 'lu_ind': 1153, 'lu_com': 1039} 1118s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Guadalajara 211470 {'road_minor': 94344, 'bld_unk': 48695, 'road_major': 12896, 'bld_res': 10901, 'poi_shop': 6929, 'poi_leisure': 6741, 'poi_edu': 6653, 'poi_transit': 6569, 'poi_amenity_other': 6536, 'bld_nonres': 3338, 'poi_health': 2215, 'poi_food': 1874, 'poi_civic': 1436, 'poi_office': 1317, 'lu_res': 678, 'lu_ind': 228, 'lu_com': 120} 941s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Monterrey 193744 {'road_minor': 98072, 'bld_res': 26956, 'road_major': 18931, 'bld_nonres': 14905, 'poi_leisure': 9519, 'bld_unk': 5328, 'poi_amenity_other': 5040, 'poi_shop': 3956, 'lu_res': 3259, 'poi_edu': 1506, 'poi_food': 1432, 'poi_civic': 1377, 'lu_ind': 835, 'poi_transit': 831, 'lu_com': 789, 'poi_health': 780, 'poi_office': 228} 483s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Puebla 292199 {'road_minor': 105835, 'bld_res': 88948, 'bld_unk': 60545, 'road_major': 11892, 'poi_leisure': 8264, 'poi_shop': 3329, 'poi_amenity_other': 2689, 'bld_nonres': 2540, 'poi_food': 1958, 'poi_transit': 1854, 'poi_civic': 1182, 'poi_edu': 923, 'lu_com': 667, 'poi_health': 607, 'lu_res': 398, 'poi_office': 367, 'lu_ind': 201} 1094s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Toluca 198399 {'road_minor': 77179, 'bld_res': 54778, 'bld_unk': 18165, 'road_major': 9770, 'bld_nonres': 7658, 'poi_shop': 7623, 'poi_leisure': 5852, 'poi_health': 4194, 'poi_amenity_other': 3537, 'poi_edu': 3403, 'poi_civic': 1774, 'poi_food': 1379, 'lu_res': 1098, 'poi_office': 1005, 'poi_transit': 728, 'lu_ind': 153, 'lu_com': 103} 1188s

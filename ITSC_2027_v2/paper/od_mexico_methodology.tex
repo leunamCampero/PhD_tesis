@@ -1,0 +1,257 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\input{values.tex}
+\newcommand{\ours}{SF-DC}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Commuting Origin--Destination Matrices for Data-Scarce Mexican Cities from OpenStreetMap and
+Census Data: Transferring Models from France with Multi-Scale Training}
+
+\author{\IEEEauthorblockN{Manuel Campero Jurado}
+\IEEEauthorblockA{\textit{Independent Researcher}, Mexico}
+}
+
+\maketitle
+
+\begin{abstract}
+\todo{Abstract to be written by the authors.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+origin--destination matrix, commuting flows, OpenStreetMap, transfer learning, gravity model, Mexico
+\end{IEEEkeywords}
+
+\section{Introduction}
+\todo{Introduction to be written by the authors.}
+
+% =================================================================================================
+\section{Problem and data}\label{sec:data}
+
+\subsection{Problem}
+A city is divided into $n$ zones. Let $T_{ij}$ be the number of employed residents of zone $i$ who work in
+zone $j$ (the diagonal $T_{ii}$ counts those who work in their own zone). In a data-scarce city the
+matrix $T$ is unknown, but two things are available: the number of employed residents of every zone,
+$O_i=\sum_j T_{ij}$, which every population census publishes, and open geographic data
+(OpenStreetMap, OSM). The task is to predict the whole matrix $\widehat T$ from $O$, the zone population
+$N_i$, OSM descriptors $X_i$ and the distances $d_{ij}$, with a model trained in \emph{other} cities, and
+possibly another country:
+\begin{equation}
+\widehat T_{ij}=O_i\,\widehat p_{j\mid i},\qquad
+\widehat p_{\cdot\mid i}=f_\theta\big(X,N,d\,;\,i\big),\qquad \textstyle\sum_j \widehat p_{j\mid i}=1 .
+\label{eq:problem}
+\end{equation}
+All models in this paper are production-constrained in this way, as in Deep Gravity~\cite{simini2021};
+they differ in how they build $\widehat p_{j\mid i}$. The destination totals $D_j=\sum_i T_{ij}$
+(jobs located in $j$) are \emph{not} given: they are the hard part of the problem in Mexico, where
+reliable employment by small area is rarely available.
+
+\subsection{French benchmark: 11 urban areas, INSEE 2023}
+The ground truth is the INSEE file of home--work flows between communes~\cite{insee2023} (\emph{base flux de mobilit\'e
+domicile--lieu de travail}, census 2023), which gives, for each pair of communes, the number of employed
+residents aged 15 or more of the first who work in the second. It is the same quantity as $T_{ij}$
+above, all modes, including people working at home. We study the 11 cities of our previous work
+(Angers, Annecy, Bordeaux, Chamb\'ery, Grenoble, Lyon, Nantes, Paris, Rennes, Strasbourg, Tours). For
+each city the study area is defined as INSEE defines its \emph{aires d'attraction}: the core commune
+(the 20 \emph{arrondissements} for Paris and the 9 for Lyon) and every commune that sends at least 15\,\%
+of its employed residents to the core, keeping the block of communes contiguous to the core. This
+gives \FRzones{} zones (68 to 239 per area) and \FRworkers{} employed residents. Commune contours and
+legal populations come from \texttt{geo.api.gouv.fr}.
+
+\subsection{Mexico: five metropolitan zones, INEGI Census 2020}
+The extended questionnaire of the 2020 Population and Housing Census~\cite{inegi2020} (\emph{cuestionario ampliado},
+about four million households, with expansion factors) asks every employed person the municipality
+where he or she works. Summing the expansion factors by municipality of residence and of work gives a
+municipal commuting matrix for every Mexican metropolitan area, with the same definition as the
+French one. We use the five largest metropolitan zones in the official SEDATU--CONAPO--INEGI delimitation
+(2020): Valle de M\'exico (76 municipalities, 21.7\,M inhabitants), Guadalajara (10), Monterrey (18),
+Puebla--Tlaxcala (39) and Toluca (16). For the Valle de M\'exico a second, independent ground truth
+is the household travel survey EOD~2017~\cite{inegi2017}, from which we take the expanded weekday trips from home
+to work. Municipal boundaries come from OSM (\texttt{INEGI:MUNID} tag).
+
+The two countries differ in a way that matters for transfer: a Mexican municipality is one to two orders
+of magnitude larger than a French commune (Guadalajara alone has 1.4\,M inhabitants), so \MXself{} of
+Mexican workers work in their own municipality against \FRself{} in France.
+
+\subsection{OpenStreetMap descriptors}\label{sec:osm}
+For every zone we extract from the Geofabrik extracts, with identical rules in both countries:
+counts of points of interest (education, health, food, civic, other amenities, shops, offices,
+leisure, transit stops); footprint area of residential, non-residential and untyped buildings
+(an untyped building takes the class of the land-use polygon that contains it); area of residential,
+commercial and industrial land use; length of major and minor roads; and the building-weighted centroid
+of the zone, used for the distances $d_{ij}$ (the internal distance $d_{ii}$ is the mean distance
+between two points of a disc of the zone's area, $0.905\sqrt{A_i/\pi}$).
+
+% =================================================================================================
+\section{Methodology}\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, every node/.style={font=\footnotesize},
+  b/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=9mm, text width=27mm},
+  a/.style={-{Stealth[length=2mm]}, thick}]
+\node[b, fill=blue!6] (fr) {French cities\\ INSEE flows $T_{ij}$\\ (training)};
+\node[b, fill=orange!10, below=of fr] (mx) {Mexican metro\\ census $O_i,N_i$\\ (no flows)};
+\node[b, fill=gray!8, right=of fr, yshift=-6.5mm] (osm) {OSM + census\\ zone descriptors\\ $X_i, N_i, d_{ij}$};
+\node[b, fill=green!8, right=of osm] (sf) {\textbf{1. scale-free}\\ shares, relative density,\\ $d_{ij}/L$, $s_{ij}$};
+\node[b, fill=green!8, right=of sf] (cov) {\textbf{2. coverage check}\\ drop OSM groups not\\ comparable in Mexico};
+\node[b, fill=green!8, right=of cov] (dc) {\textbf{3. destination choice}\\ $a(z_j)+f(\cdot)+\mathbb 1_{i=j}s(z_i)$\\ softmax, $\times O_i$};
+\node[b, fill=green!8, below=of dc] (ens) {\textbf{4. multi-scale}\\ train on communes and\\ Mexico-like zones};
+\node[b, fill=orange!10, left=of ens, text width=34mm] (out) {predicted OD matrix $\widehat T$\\ (Mexico)};
+\draw[a] (fr) -- (osm); \draw[a] (mx) -- (osm); \draw[a] (osm) -- (sf); \draw[a] (sf) -- (cov);
+\draw[a] (cov) -- (dc); \draw[a] (dc) -- (ens); \draw[a] (ens) -- (out);
+\end{tikzpicture}
+\caption{Proposed transfer pipeline. Models are trained on French areas only and applied to a Mexican metro
+for which only census totals and OSM are known. Steps 1--4 are described in Section~\ref{sec:ours};
+steps 2 and 4 can be applied to any learner.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Baselines}
+We re-implement five reference models on exactly the same inputs; all are production-constrained
+by~\eqref{eq:problem}.
+\begin{itemize}
+\item \textbf{Gravity}: $p_{j\mid i}\propto N_j^{\alpha} d_{ij}^{-\gamma}$, with $(\alpha,\gamma)$ fitted
+  by maximum likelihood on the training cities~\cite{wilson1971}.
+\item \textbf{Radiation}: the parameter-free model of~\cite{simini2012},
+  $p_{j\mid i}\propto N_iN_j/[(N_i+s_{ij})(N_i+N_j+s_{ij})]$, where $s_{ij}$ is the population living
+  closer to $i$ than $j$.
+\item \textbf{Deep Gravity}~\cite{simini2021}: $p_{j\mid i}=\mathrm{softmax}_j\,
+  \mathrm{MLP}([x_i,x_j,\log d_{ij}])$ with $x$ the (log, standardised) OSM and population features;
+  trained on the cross-entropy of the observed flows.
+\item \textbf{GAT}, the graph-attention encoder used for OSM-based commuting
+  prediction~\cite{atwal2025,erdol2025}: two attention layers over the $k=8$ nearest zones produce
+  embeddings $h_i$, and an MLP decodes $\log\lambda_{ij}$ from $[h_i,h_j,\log d_{ij}]$ (Poisson loss).
+\item \textbf{GBM}: gradient-boosted Poisson regression of the share $T_{ij}/O_i$ on
+  $[x_i,x_j,\log d_{ij},\log O_i,\mathbb 1_{i=j}]$, weighted by $O_i$, the tabular-learning benchmark (it
+  plays the role of TabPFN, which does not scale to our $\approx 10^5$ pairs). Regressing the absolute
+  flows instead gave a much weaker baseline (CPC $\approx0.5$ in France), so we report the stronger form.
+\end{itemize}
+For computing reasons Deep Gravity uses 3 hidden layers of 64 units (the original has 15 layers of 256),
+trained for 1200 steps of 24 origins and 3 cities; all neural models are averaged over three seeds in the
+Mexican experiments.
+Generative models (DeepMobility~\cite{yuan2025}, the diffusion model SEDAN~\cite{chen2026}) learn the
+distribution of whole matrices and need many training graphs of the same kind; with 11 French areas
+they are out of scope, and we discuss them in Section~\ref{sec:discussion}. Poidpy~\cite{notelaers2024}
+cleans OSM points of interest for production and attraction; it is an input tool rather than an OD model.
+
+\subsection{Proposed model: scale-free destination choice (\ours)}\label{sec:ours}
+The baselines learn from \emph{absolute} quantities (number of shops, of buildings, distance in km).
+A model trained on French communes therefore sees, in Mexico, zones that are 10 to 100 times larger than
+any training zone, and OSM features whose completeness is very different. \ours{} is designed around
+that distribution shift.
+
+\paragraph*{1. Scale-free zone descriptors}
+For every feature group $g$ (population, residential, non-residential and all buildings, activity
+POIs, transit stops, major and minor roads) and zone $j$ we use the size relative to the mean zone of the
+same city and the density relative to the city density:
+\begin{equation}
+z^{(1)}_{jg}=\log\frac{x_{jg}}{\bar x_{g}},\qquad
+z^{(2)}_{jg}=\log\frac{x_{jg}/A_j}{\sum_k x_{kg}/\sum_k A_k},
+\end{equation}
+plus $\log(A_j/\bar A)$ and a core-zone indicator. These descriptors do not change if a city is
+uniformly better or worse mapped, or uniformly richer.
+
+\paragraph*{2. Relative distance and intervening opportunities}
+Distances are divided by the city scale $L$, the population-weighted mean distance between zones (it
+uses no flow information): $\tilde d_{ij}=d_{ij}/L$. The pair descriptor is
+$u_{ij}=[\log\tilde d_{ij},(\log\tilde d_{ij})^2,\log(1+s_{ij}/N_i), s_{ij}/\sum_kN_k,\mathbb 1_{i=j}]$,
+which combines gravity (distance) and radiation (intervening opportunities $s_{ij}$).
+
+\paragraph*{3. Destination choice with an own-zone utility}
+\begin{equation}
+U_{ij}=a(z_j)+f(u_{ij},z_i)+\mathbb 1_{i=j}\,s(z_i),\qquad
+\widehat p_{j\mid i}=\frac{e^{U_{ij}}}{\sum_k e^{U_{ik}}} ,
+\label{eq:utility}
+\end{equation}
+where $a$ (attraction of the destination), $f$ (deterrence, which may depend on the origin) and
+$s$ (propensity to work in one's own zone) are small two-layer networks (32 units). The separate term
+$s$ matters because the own-zone share ranges from \FRselfmin{} to \MXselfmax{} across our areas. The
+parameters are fitted by maximising the multinomial likelihood of the observed flows, each training city
+having the same weight:
+$\max_\theta \sum_c \frac{1}{T^c}\sum_{ij} T^c_{ij}\log \widehat p^{\,c}_{j\mid i}$
+(Adam, cosine schedule, 1500 steps, 64 origins and 3 cities per step).
+
+\paragraph*{Coverage check}
+Before predicting a new country we compare, for each feature group, the median per-capita amount in
+the target cities with the one in the training cities. This uses only inputs, never target flows.
+Groups whose ratio is outside $[1/3,3]$ are dropped and the model is retrained without them; in
+Mexico this removes \MXdropped{} (Fig.~\ref{fig:coverage}). The ratio mixes mapping completeness with real
+differences (Mexican cities are denser, hence fewer road metres per inhabitant); it is a conservative rule.
+
+\paragraph*{4. Multi-scale training}
+A Mexican municipality is larger than almost every French commune, so a model trained on communes must
+extrapolate. We therefore build, for every French area, a second, \emph{coarse} zoning that imitates the
+Mexican one, using French data only: the core communes are merged into one zone (a Mexican core city is
+one municipality) and the other communes are grouped by population-weighted $k$-means on their centroids
+into $k=\mathrm{clip}(n/8,6,40)$ super-zones; flows, features and areas are summed. The model is trained
+on both zonings of the training areas. Three models trained with different seeds are averaged; their
+spread gives a band for every flow.
+
+\subsection{Protocol and metrics}
+\textbf{All design choices of \ours{} were made with leave-one-city-out (LOCO) cross-validation in
+France} (train on 10 areas, predict the 11th), evaluating the held-out area both at commune level and on
+its coarse zoning. The rule, fixed before the Mexican evaluation of the final model, keeps the variant with
+the best coarse CPC among those whose commune-level CPC is within 0.01 of the first version. A first
+version trained on communes only (v1) had already been evaluated in Mexico; its weakness on the
+own-municipality share motivated the coarse validation, and we report it as an ablation. Multi-scale
+training is also given to the two strongest baselines. The Mexican matrices are used only as test sets:
+(i) zero-shot transfer, trained on the 11 French areas; (ii) the same models against EOD~2017 for the
+Valle de M\'exico; (iii) leave-one-metro-out, adding the four other Mexican metros to the French training
+set. The main metric is the common part of commuters~\cite{lenormand2012},
+$\mathrm{CPC}=2\sum_{ij}\min(T_{ij},\widehat T_{ij})/(\sum T+\sum\widehat T)$, computed on all flows and on
+the flows between different zones only (CPC$_{\text{off}}$), which is more demanding in Mexico where the
+diagonal dominates. We also report the correlation of $\log(1+T)$, the error of the mean commuting
+distance and the CPC of the destination totals $D_j$.
+
+% =================================================================================================
+\section{Results}\label{sec:results}
+\input{results_section.tex}
+
+% =================================================================================================
+\section{Discussion and limitations}\label{sec:discussion}
+\input{discussion_section.tex}
+
+\section{Conclusion}
+\todo{Conclusion to be written by the authors.}
+
+\begin{thebibliography}{99}
+\bibitem{simini2021} F. Simini, G. Barlacchi, M. Luca, L. Pappalardo, ``A Deep Gravity model for mobility
+flows generation,'' \emph{Nat. Commun.}, vol.~12, 6576, 2021.
+\bibitem{atwal2025} K.~S. Atwal, T. Anderson, D. Pfoser, A. Z\"ufle, ``Commuting flow prediction using
+OpenStreetMap data,'' \emph{Comput. Urban Sci.}, vol.~5, 2, 2025.
+\bibitem{erdol2025} H. Erdol \emph{et al.}, ``City-agnostic demand prediction: a graph attention approach
+for urban transfer learning,'' in \emph{Proc. IEEE ISC2}, 2025.
+\bibitem{yuan2025} Y. Yuan, J. Ding, D. Jin, Y. Li, ``Learning the complexity of urban mobility with deep
+generative network,'' \emph{PNAS Nexus}, vol.~4, pgaf081, 2025.
+\bibitem{chen2026} B. Chen \emph{et al.}, ``Fusing urban structure and semantics: a conditional diffusion
+model for cross-city OD matrix generation,'' arXiv:2605.00938, 2026.
+\bibitem{notelaers2024} L. Notelaers, J. Verstraete, P. Vansteenwegen, C.~M.~J. Tamp\`ere, ``A travel demand
+modeling framework based on OpenStreetMap,'' \emph{Discov. Civ. Eng.}, vol.~1, 26, 2024.
+\bibitem{simini2012} F. Simini, M.~C. Gonz\'alez, A. Maritan, A.-L. Barab\'asi, ``A universal model for
+mobility and migration patterns,'' \emph{Nature}, vol.~484, pp.~96--100, 2012.
+\bibitem{wilson1971} A.~G. Wilson, ``A family of spatial interaction models, and associated
+developments,'' \emph{Environ. Plann. A}, vol.~3, pp.~1--32, 1971.
+\bibitem{lenormand2012} M. Lenormand, S. Huet, F. Gargiulo, G. Deffuant, ``A universal model of commuting
+networks,'' \emph{PLoS ONE}, vol.~7, e45985, 2012.
+\bibitem{inegi2020} INEGI, \emph{Censo de Poblaci\'on y Vivienda 2020, cuestionario ampliado: microdatos},
+2021. \bibitem{inegi2017} INEGI, \emph{Encuesta Origen--Destino en Hogares de la ZMVM 2017}, 2018.
+\bibitem{insee2023} INSEE, \emph{Base flux de mobilit\'e: d\'eplacements domicile--lieu de travail,
+recensement 2023}, www.insee.fr.
+\bibitem{neurograv} ``Transferable human mobility network reconstruction with neuroGravity,''
+\emph{Nat. Comput. Sci.}, 2026, doi:10.1038/s43588-026-01003-y.
+\end{thebibliography}
+
+\end{document}

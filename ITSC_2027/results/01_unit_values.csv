@@ -1,0 +1,13 @@
+item,value (EUR2023),source
+"Value of time, urban, all purposes","10.12 EUR/h (2015), + 0.7 x GDP/cap",fiche Valeurs prescrites (2019)
+Value of a statistical life (VSL),"3.86 MEUR (2015), + GDP/cap",idem
+Hospitalised / slightly injured,12.5 % / 0.5 % of VSL,idem
+Carbon value 2030 / 2050,296 / 919 EUR/tCO2,idem (Quinet 2019)
+"Air pollution, car, very dense urban",14.0 EUR/100 vkm,idem
+"Noise, car, marginal, very dense urban",3.33 EUR/1000 vkm,idem
+Car emission factor,"214 gCO2e/vkm, -3 %/yr",ADEME 43791 (2025)
+"Discount rate, COFP, PFRFP","4.5 %, 0.20, 0.05","fiches Risques, COFP (2019, 2014)"
+Cycling: RR 0.90 for 100 min/week at 14 km/h,0.76 EUR per km (20-64),WHO HEAT (2024)
+Walking: RR 0.89 for 168 min/week at 5.3 km/h,1.32 EUR per km (20-64),WHO HEAT (2024)
+Upgrade to LTS 1 (from LTS 2/3/4/5),200 / 415 / 590 / 750 EUR/m,Backup; Reseau velo et marche (2023)
+Maintenance and renewal,3 % of capex per year,assumption (range 1-8 %)

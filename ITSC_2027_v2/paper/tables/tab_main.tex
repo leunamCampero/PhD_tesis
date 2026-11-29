@@ -1,0 +1,17 @@
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{France (LOCO)} & \multicolumn{2}{c}{Mexico, census} & EOD \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Model & CPC & between & CPC & between & between \\
+\midrule
+Radiation & 0.534 & 0.375 & 0.557 & 0.406 & 0.478 \\
+Gravity & 0.771 & 0.715 & 0.548 & 0.496 & 0.578 \\
+GAT & 0.742 & 0.680 & 0.373 & 0.379 & 0.581 \\
+Deep Gravity & 0.838 & 0.786 & 0.586 & 0.528 & 0.662 \\
+Deep Gravity + our multi-scale & 0.840 & 0.787 & 0.625 & 0.547 & \textbf{0.684} \\
+GBM & 0.800 & 0.731 & 0.763 & 0.603 & 0.649 \\
+GBM + our multi-scale training & 0.820 & 0.755 & \textbf{0.853} & \textbf{0.697} & 0.639 \\
+SF-DC, communes only (v1) & \textbf{0.854} & \textbf{0.796} & 0.685 & 0.555 & 0.576 \\
+\textbf{SF-DC (ours)} & \textbf{0.854} & \textbf{0.796} & 0.686 & 0.569 & 0.587 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,40 @@
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_LOCO      Gravity                     1s  Angers:0.815
+FR_LOCO      Radiation                   0s  Angers:0.537
+FR_LOCO      Gravity                     1s  Annecy:0.791
+FR_LOCO      Radiation                   0s  Annecy:0.548
+FR_LOCO      Gravity                     1s  Bordeaux:0.782
+FR_LOCO      Radiation                   0s  Bordeaux:0.549
+FR_LOCO      Gravity                     1s  Chambery:0.744
+FR_LOCO      Radiation                   0s  Chambery:0.542
+FR_LOCO      Gravity                     1s  Grenoble:0.775
+FR_LOCO      Radiation                   0s  Grenoble:0.559
+FR_LOCO      Gravity                     1s  Lyon:0.743
+FR_LOCO      Radiation                   0s  Lyon:0.566
+FR_LOCO      Gravity                     1s  Nantes:0.818
+FR_LOCO      Radiation                   0s  Nantes:0.551
+FR_LOCO      Gravity                     1s  Paris:0.680
+FR_LOCO      Radiation                   0s  Paris:0.483
+FR_LOCO      Gravity                     1s  Rennes:0.781
+FR_LOCO      Radiation                   0s  Rennes:0.498
+FR_LOCO      Gravity                     1s  Strasbourg:0.753
+FR_LOCO      Radiation                   0s  Strasbourg:0.498
+FR_LOCO      Gravity                     1s  Tours:0.796
+FR_LOCO      Radiation                   0s  Tours:0.540
+Mexico: {'Valle de Mexico': 76, 'Guadalajara': 10, 'Monterrey': 18, 'Puebla': 39, 'Toluca': 16}
+coverage Mexico/France: {'pop': np.float64(1.0), 'res': np.float64(0.08), 'nonres': np.float64(0.12), 'bld': np.float64(0.09), 'act': np.float64(0.05), 'transit': np.float64(0.04), 'major': np.float64(0.28), 'minor': np.float64(0.54)} kept: ['pop', 'minor']
+MX_ZERO      Gravity                     1s  Valle de Mexico:0.507 Guadalajara:0.524 Monterrey:0.613 Puebla:0.573 Toluca:0.525
+MX_ZERO      Radiation                   0s  Valle de Mexico:0.555 Guadalajara:0.564 Monterrey:0.623 Puebla:0.511 Toluca:0.530
+MX_EOD       Gravity                     1s  Valle de Mexico:0.623
+MX_EOD       Radiation                   0s  Valle de Mexico:0.628
+MX_LOMO      Gravity                     1s  Valle de Mexico:0.523
+MX_LOMO      Radiation                   0s  Valle de Mexico:0.555
+MX_LOMO      Gravity                     1s  Guadalajara:0.533
+MX_LOMO      Radiation                   0s  Guadalajara:0.564
+MX_LOMO      Gravity                     2s  Monterrey:0.623
+MX_LOMO      Radiation                   0s  Monterrey:0.623
+MX_LOMO      Gravity                     1s  Puebla:0.586
+MX_LOMO      Radiation                   0s  Puebla:0.511
+MX_LOMO      Gravity                     2s  Toluca:0.531
+MX_LOMO      Radiation                   0s  Toluca:0.530
+done in 0.4 min

@@ -1,0 +1,20 @@
+# national raw files (re-downloadable, see data/README.md); the Grenoble extracts are kept
+data/Road_safety_and_car_accidents/raw_baac_national/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc
+*.synctex.gz
+*.spl
+__pycache__/
+.ipynb_checkpoints/
+# third-party documents (copyright of their publishers; links in README / data/README.md)
+Papers/
+_archive/
+data/Additional_mobility_reports/*.pdf
+data/Monetary_health_benefits/*.pdf
+data/French_economic_values/fiches_outils/
+data/French_economic_values/*.zip

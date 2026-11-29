@@ -1,0 +1,5 @@
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_LOCO      Gravity                     0s  Angers:0.815
+FR_LOCO      Radiation                   0s  Angers:0.537
+FR_LOCO      Deep Gravity              260s  Angers:0.876
+FR_LOCO      GBM                        95s  Angers:0.508

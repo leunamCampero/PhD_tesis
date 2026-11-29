@@ -1,0 +1,17 @@
+get https://download.geofabrik.de/europe/france/rhone-alpes-latest.osm.pbf
+get https://download.geofabrik.de/europe/france/ile-de-france-latest.osm.pbf
+get https://download.geofabrik.de/europe/france/aquitaine-latest.osm.pbf
+get https://download.geofabrik.de/europe/france/pays-de-la-loire-latest.osm.pbf
+get https://download.geofabrik.de/europe/france/bretagne-latest.osm.pbf
+get https://download.geofabrik.de/europe/france/alsace-latest.osm.pbf
+get https://download.geofabrik.de/europe/france/centre-latest.osm.pbf
+get https://download.geofabrik.de/north-america/mexico-latest.osm.pbf
+get https://www.inegi.org.mx/contenidos/programas/eod/2017/datosabiertos/eod_2017_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_cdmx_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_mex_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_hgo_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_jal_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_nl_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_pue_csv.zip
+get https://www.inegi.org.mx/contenidos/programas/ccpv/2020/microdatos/Censo2020_CA_tlax_csv.zip
+DONE

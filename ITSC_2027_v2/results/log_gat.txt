@@ -1,0 +1,16 @@
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_LOCO      GAT                       450s  Angers:0.793
+FR_LOCO      GAT                       328s  Annecy:0.776
+FR_LOCO      GAT                       321s  Bordeaux:0.795
+FR_LOCO      GAT                       334s  Chambery:0.700
+FR_LOCO      GAT                       319s  Grenoble:0.708
+FR_LOCO      GAT                       312s  Lyon:0.725
+FR_LOCO      GAT                       323s  Nantes:0.822
+FR_LOCO      GAT                       290s  Paris:0.581
+FR_LOCO      GAT                       652s  Rennes:0.746
+FR_LOCO      GAT                       659s  Strasbourg:0.728
+FR_LOCO      GAT                       553s  Tours:0.787
+Mexico: {'Valle de Mexico': 76, 'Guadalajara': 10, 'Monterrey': 18, 'Puebla': 39, 'Toluca': 16}
+coverage Mexico/France: {'pop': np.float64(1.0), 'res': np.float64(0.08), 'nonres': np.float64(0.12), 'bld': np.float64(0.09), 'act': np.float64(0.05), 'transit': np.float64(0.04), 'major': np.float64(0.28), 'minor': np.float64(0.54)} kept: ['pop', 'minor']
+MX_ZERO      GAT                      1094s  Valle de Mexico:0.417 Guadalajara:0.374 Monterrey:0.384 Puebla:0.411 Toluca:0.278
+MX_EOD       GAT                       889s  Valle de Mexico:0.535

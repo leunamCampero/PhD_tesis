@@ -1,0 +1,15 @@
+France: {'Angers': 77, 'Annecy': 76, 'Bordeaux': 102, 'Chambery': 68, 'Grenoble': 92, 'Lyon': 126, 'Nantes': 76, 'Paris': 239, 'Rennes': 132, 'Strasbourg': 183, 'Tours': 102}
+FR_ABL       ours (full)                64s  Angers:0.898
+FR_ABL       ours (full)               155s  Annecy:0.865
+FR_ABL       ours (full)              1988s  Bordeaux:0.882
+FR_ABL       ours (full)               100s  Chambery:0.841
+The Win32 internal error "No process is on the other end of the pipe" 0xE9 
+occurred while setting the console window title. Contact Microsoft Customer 
+Support Services.
+At C:\Users\Administrator\Documents\CODE\2024\2024\Second_project_2024\T-ITS-EX
+TENSION\PhD_tesis\ITSC_2027_v2\tools\run_in_env.ps1:21 char:1
++ & $exe @rest
++ ~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], HostException
+    + FullyQualifiedErrorId : SetConsoleWindowTitle
+ 

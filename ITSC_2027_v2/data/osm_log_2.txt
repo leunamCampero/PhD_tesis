@@ -1,0 +1,6 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Paris 4205104 {'bld_res': 2648648, 'bld_unk': 574046, 'poi_amenity_other': 287198, 'road_minor': 175308, 'road_major': 107806, 'bld_nonres': 96401, 'poi_leisure': 88858, 'poi_shop': 67072, 'poi_transit': 59899, 'poi_food': 32752, 'poi_office': 17416, 'poi_civic': 16880, 'poi_edu': 13950, 'poi_health': 9403, 'lu_res': 6288, 'lu_ind': 2022, 'lu_com': 1157} 1140s
+Strasbourg 1166679 {'bld_res': 894760, 'poi_amenity_other': 60251, 'road_minor': 44425, 'bld_unk': 41097, 'bld_nonres': 34704, 'poi_leisure': 33478, 'road_major': 27920, 'poi_shop': 7238, 'poi_transit': 6283, 'poi_civic': 4325, 'poi_food': 3715, 'lu_res': 2460, 'poi_office': 1918, 'poi_edu': 1765, 'poi_health': 1200, 'lu_ind': 865, 'lu_com': 275} 387s
