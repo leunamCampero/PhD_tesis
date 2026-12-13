@@ -100,23 +100,23 @@ def coarsen(c, zones_per_area=None, seed=0):
                 A @ c.area_km2, T, np.arange(m) == 0)
 
 
-def load_france(cities=None):
+def load_france(cities=None, ext=False):
     from . import france
-    zones, flows = france.load()
+    zones, flows = france.load(ext)
     out = []
-    for c in cities or C.FR_CITIES:
+    for c in cities or (list(C.FR_EXT_CORES) if ext else C.FR_CITIES):
         feats = pd.read_csv(C.OSM / f"zone_features_{c}.csv", dtype={"code": str})
         out.append(build_city(c, "FR", zones[zones.city == c], feats, flows[flows.city == c]))
     return out
 
 
-def load_mexico(cities=None, truth="census"):
+def load_mexico(cities=None, truth="census", ext=False):
     from . import mexico
-    zones, flows = mexico.load()
+    zones, flows = mexico.load(ext)
     if truth == "eod":
         flows = pd.read_csv(mexico.EOD_OD, dtype={"o": str, "d": str})
     out = []
-    for c in cities or C.MX_CITIES:
+    for c in cities or (list(C.MX_EXT_CORES) if ext else C.MX_CITIES):
         feats = pd.read_csv(C.OSM / f"zone_features_{c}.csv", dtype={"code": str})
         fl = flows if truth == "eod" else flows[flows.city == c]
         out.append(build_city(c, "MX", zones[zones.city == c], feats, fl))

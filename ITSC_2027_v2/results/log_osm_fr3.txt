@@ -1,0 +1,10 @@
+Toulouse 1300400 1022s
+Montpellier 764759 708s
+Nimes 490851 479s
+Perpignan 478005 401s
+Beziers 319059 387s
+Montauban 266522 380s
+Limoges 424114 191s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Clermont-Ferrand 536437 206s

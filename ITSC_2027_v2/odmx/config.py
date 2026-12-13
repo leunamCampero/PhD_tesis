@@ -39,8 +39,27 @@ MX_CORES = {
     "Guadalajara": ["14039"], "Monterrey": ["19039"], "Puebla": ["21114"], "Toluca": ["15106"],
 }
 MX_STATES = {"09": "cdmx", "13": "hgo", "14": "jal", "15": "mex", "19": "nl", "21": "pue", "29": "tlax"}
+MX_ALL_STATES = {"01": "ags", "02": "bc", "03": "bcs", "04": "cam", "05": "coa", "06": "col", "07": "chs",
+                 "08": "chh", "09": "cdmx", "10": "dgo", "11": "gto", "12": "gro", "13": "hgo", "14": "jal",
+                 "15": "mex", "16": "mich", "17": "mor", "18": "nay", "19": "nl", "20": "oax", "21": "pue",
+                 "22": "qro", "23": "qroo", "24": "slp", "25": "sin", "26": "son", "27": "tab", "28": "tam",
+                 "29": "tla", "30": "ver", "31": "yuc", "32": "zac"}
 MX_METRO_STATES = {"Valle de Mexico": ["09", "15", "13"], "Guadalajara": ["14"], "Monterrey": ["19"],
                    "Puebla": ["21", "29"], "Toluca": ["15"]}
+
+# Extended study (tools/select_france_areas.py, tools/select_mexico_metros.py): 60 French areas and all
+# Mexican metros that satisfy the same rule.  Loaded only if the selection files exist.
+import json as _json
+_fr_ext = FRANCE / "areas_ext.json"
+_fr_ext = _json.loads(_fr_ext.read_text(encoding="utf-8")) if _fr_ext.exists() else {}
+FR_EXT_CORES = {k: v["core"] for k, v in _fr_ext.items()}
+FR_EXT_REGION = {k: v["region"] for k, v in _fr_ext.items()}
+FR_EXT_DISPLAY = {k: v.get("display", k) for k, v in _fr_ext.items()}
+
+_mx_ext = MEXICO / "metros_ext.json"
+_mx_ext = _json.loads(_mx_ext.read_text(encoding="utf-8")) if _mx_ext.exists() else {}
+MX_EXT_CORES = {k: v["core"] for k, v in _mx_ext.items()}
+MX_EXT_DISPLAY = {k: v.get("display", k) for k, v in _mx_ext.items()}
 
 FR_CITIES = list(FR_CORES)
 MX_CITIES = list(MX_CORES)

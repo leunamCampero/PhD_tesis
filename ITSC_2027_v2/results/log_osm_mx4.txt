@@ -1,0 +1,25 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Valladolid 10856 948s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Frontera 14500 1159s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Santa Maria Huatulco 10963 1515s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Miahuatlan de Porfirio Diaz 6510 826s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received an unexpected geometry.  Either a polygon with interior rings, or a polygon with less than 4 points, or a non-Polygon geometry.  Return arguments as a collection.
+  return ogr_read(
+Heroica Ciudad de Tlaxiaco 4077 729s

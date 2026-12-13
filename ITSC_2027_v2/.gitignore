@@ -21,3 +21,7 @@ data/France/geoapi_communes_raw.geojson
 data/France/zones_france_unpruned.gpkg
 data/Mexico/osm_admin_4_6_central_mexico.gpkg
 data/osm_features/objects_*_landuse.gpkg
+# same caches for the extended study (59 French areas, 27 Mexican metros)
+data/France/geoapi_communes_raw_ext.geojson
+data/France/zones_france_ext_unpruned.gpkg
+data/Mexico/osm_admin_4_6_all_mexico.gpkg

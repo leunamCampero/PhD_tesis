@@ -1,32 +1,63 @@
-\paragraph*{What transfers}
-Three things carry over from France to Mexico without any Mexican flow data: the census totals $O_i$,
-the distance between zones, and the knowledge of how the share of people working in their own zone grows
-with zone size. The last one matters most, because the Mexican zoning is much coarser. Training on
-Mexico-like coarse zones built from French data (multi-scale training) is the cheapest way to provide it,
-and it improves every learner that can represent absolute zone size. Our destination-choice model
-(\ours) is the most accurate in France and is interpretable (attraction, deterrence, own-zone propensity),
-but its relative descriptors remove the absolute size information, so in Mexico a tree model with the same
-training scheme is better. A natural next step is to give the own-zone term $s(\cdot)$ absolute size
-inputs; this must be validated on Mexican metros not used here (e.g.\ Le\'on, Quer\'etaro, M\'erida), since
-the present five have now been seen.
+\paragraph*{What transfers, and what has to be learned locally}
+\begin{itemize}
+\item Without any Mexican flow, three things carry over from France: the census totals $O_i$, the distance
+  between zones and the general form of destination choice. The share of workers who stay in their own zone
+  does not carry over well. It depends on the absolute size of the zone, and Mexican municipalities are
+  about \XZoneRatio{} times larger than French communes.
+\item Multi-scale training on Mexico-like French zones helps models that see absolute size (GBM in the pilot and
+  in E2), but a zero-shot error of several points on the own-zone share remains.
+\item A modest number of Mexican training metros removes most of it. Here the census provides such metros
+  for free.
+\end{itemize}
+The realistic strategy for a Mexican city is therefore E3: train on the other Mexican metros (and French
+areas), and predict the target metro from its census totals and OSM. In this setting \ours{} is the most
+accurate model (CPC \XThreeOurs, CPC$_{\text{off}}$ \XThreeOursOff).
+
+\paragraph*{Why the models rank as they do}
+We give an intuitive reading for each baseline. Except for the own-zone shares, which are measured
+(Fig.~\ref{fig:selfshare}), these are interpretations, not tests.
+\begin{itemize}
+\item \emph{Radiation} is a fixed rule with nothing learned. \ours{} keeps its key quantity $s_{ij}$ (C3) but
+  learns its weight.
+\item \emph{Gravity} describes a zone by its population alone, so a large dormitory suburb looks like a job
+  centre, and it has no own-zone term. C2 separates attraction from population and adds the own-zone term.
+\item \emph{Deep Gravity} is the closest relative, because it shares C1. With \XFrTrain{} French training areas it
+  learns the French structure as well as \ours{} (E1). In Mexico it scores the own zone with the same network
+  as any other destination, which leaves an own-zone error of \XSelfErrDgThree{} points in E3 (\ours:
+  \XSelfErrOursThree).
+\item \emph{GAT} has eight times more parameters than \ours{} and learns French neighbourhood patterns, which
+  do not carry over to much larger zones.
+\item \emph{GBM} sees absolute size and an own-zone flag, so without Mexican data it guesses the own-zone share
+  best (E2). With pooled French and Mexican pairs, however, its trees mix two very different regimes, and its
+  CPC$_{\text{off}}$ decreases.
+\end{itemize}
+\ours{} combines a dedicated own-zone term with absolute size and Mexican training metros. It is the only
+model that gets both the own-zone share and the distribution of the remaining commuters right. Its
+individual components are small in France: in the pilot ablation the own-zone term and $s_{ij}$ each add
+0.3--0.5 points.
 
 \paragraph*{Generative models}
 DeepMobility~\cite{yuan2025} and SEDAN~\cite{chen2026} generate whole matrices and could capture
-higher-order structure, but they need many training cities of the same kind; 11 French areas (22 zonings)
-are few, and the SEDAN code is only available as an anonymous review archive. NeuroGravity~\cite{neurograv},
-which combines gravity and graph learning for transferable reconstruction, is the closest published
-alternative and is the first model to add to this benchmark.
+higher-order structure, but they need many training cities of the same kind, and the SEDAN code is only
+available as an anonymous review archive. NeuroGravity~\cite{neurograv}, which combines gravity and graph
+learning for transferable reconstruction, is the closest published alternative and is the first model to
+add to this benchmark.
 
 \paragraph*{Limitations}
-(i) The ground truth is municipal: within a Mexican municipality of a million people the model says
-nothing yet; the next scale (AGEB) needs a different validation source (EOD districts, mobile data).
-(ii) $O_i$ is taken from the observed matrix (as in Deep Gravity); in practice it comes from the census
-employed residents and the share working outside the area must be estimated.
-(iii) OSM features are weak in Mexico; INEGI DENUE (business locations with employment size) is a better
-destination proxy, but it needs a French equivalent (SIRENE) to keep the inputs identical in both countries.
-(iv) The census and the EOD measure different things (workers vs.\ trips; working at home counts only in the
-census), so they disagree on the diagonal (\MXself{} vs.\ 39\,\% in the Valle de M\'exico).
-(v) The seed-ensemble band covers only \MXcover{} of the large census flows: it measures training
-variability, not transfer error, and is not a calibrated uncertainty.
-(vi) For computing reasons Deep Gravity is smaller than in the original paper and GAT was not run in the
-leave-one-metro-out setting.
+\begin{enumerate}
+\item Large cities whose metro has fewer than four municipalities (e.g.\ Tijuana, Le\'on, Ciudad Ju\'arez,
+  Hermosillo) are excluded by the selection rule. Almost all of their commuting stays inside one
+  municipality.
+\item Several test metros have only 4--5 municipalities. There CPC is high for every learned model, so
+  CPC$_{\text{off}}$ is the more informative metric.
+\item The ground truth is municipal. Within a Mexican municipality of a million people the model says
+  nothing yet; the next scale (AGEB) needs a different validation source (EOD districts, mobile data).
+\item $O_i$ is taken from the observed matrix (as in Deep Gravity). In practice it comes from the census
+  employed residents, and the share working outside the area must be estimated.
+\item OSM features are weak in Mexico, and only minor roads pass the coverage check. INEGI DENUE (business
+  locations with employment size) is a better destination proxy, but it needs a French equivalent (SIRENE)
+  to keep the inputs identical in both countries.
+\item The second Mexican truth (EOD~2017) covers only the Valle de M\'exico, which is a training metro of the
+  main study, so it was used only in the pilot.
+\item For computing reasons Deep Gravity is smaller than in the original paper.
+\end{enumerate}

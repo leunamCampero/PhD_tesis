@@ -38,7 +38,7 @@ ROOT = pathlib.Path.cwd().parent if pathlib.Path.cwd().name == "notebooks" else 
 sys.path.insert(0, str(ROOT))
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from odmx import config as C, dataset, models as M, metrics, figures as F, report as R
-from odmx.plotting import style, save, panel, COL, WIDE, MODEL_COLORS, MODEL_ORDER, SHORT
+from odmx.plotting import style, save, panel, show, COL, WIDE, MODEL_COLORS, MODEL_ORDER, SHORT
 style(); pd.set_option("display.width", 160); pd.set_option("display.precision", 3)
 OURS = "ScaleFree-DC (ours)"
 def load(stage):   # results/<stage>__<model group>.csv written by tools/run_experiments.py
@@ -292,7 +292,7 @@ T1 = pd.DataFrame({
 T1[("EOD 2017", "between")] = load("mx_eod").set_index("model").CPC_off.reindex(ms)
 BS = chr(92)   # backslash
 names = {OURS: BS + "textbf{SF-DC (ours)}", "ours v1 (fine zones only)": "SF-DC, communes only (v1)",
-         "GBM + multi-scale": "GBM + our multi-scale training", "Deep Gravity + multi-scale": "Deep Gravity + our multi-scale"}
+         "GBM + multi-scale": "GBM + multi-scale training", "Deep Gravity + multi-scale": "Deep Gravity + multi-scale"}
 (C.ROOT / "paper" / "tables").mkdir(exist_ok=True)
 lines = [BS + "begin{tabular}{lccccc}", BS + "toprule",
          " & " + BS + "multicolumn{2}{c}{France (LOCO)} & " + BS + "multicolumn{2}{c}{Mexico, census} & EOD " + BS * 2,
@@ -330,8 +330,8 @@ def maps(city, models=("ScaleFree-DC (ours)", "GBM + multi-scale", "Deep Gravity
     fig.subplots_adjust(wspace=0.02)
     import unicodedata
     big = np.argsort(O)[::-1][:2]
-    asc = lambda x: unicodedata.normalize("NFKD", str(x)).encode("ascii", "ignore").decode()
-    lab = {k: asc(t["names"][k]).replace("San Pedro ", "").replace(" de Morelos", "").replace(" de Zuniga", "")
+    asc = str
+    lab = {k: asc(t["names"][k]).replace("San Pedro ", "").replace(" de Morelos", "").replace(" de Zúñiga", "")
            .replace("Gustavo A. Madero", "G. A. Madero") for k in big}
     vmax = F.flow_map(axes[0], geo, xy, T, O, top=top, color="k", title="observed\n(INEGI Census 2020)", labels=lab)
     for ax, m in zip(axes[1:], models):
@@ -351,14 +351,14 @@ for ax, city in zip(axes, ["Guadalajara", "Monterrey", "Valle de Mexico"]):
     t = F.truth("MX", city)
     for m in ["Deep Gravity", "GBM + multi-scale", OURS]:
         F.scatter_obs_pred(ax, t["T"], F.pred("MX_ZERO", city, m), MODEL_COLORS[m], SHORT.get(m, m))
-    ax.set_title(city)
+    ax.set_title(show(city))
 axes[0].legend(loc="upper left", markerscale=3)
 save(fig, "fig09_scatter_mexico"); plt.show()
 fig, axes = plt.subplots(1, 3, figsize=(WIDE, 2.0))
 for ax, city in zip(axes, ["Guadalajara", "Monterrey", "Valle de Mexico"]):
     t = F.truth("MX", city)
     F.distance_distribution(ax, t["T"], {m: F.pred("MX_ZERO", city, m) for m in ["Gravity", "Deep Gravity", "GBM + multi-scale", OURS]}, t["D"])
-    ax.set_title(city)
+    ax.set_title(show(city))
 axes[0].legend(loc="upper right"); axes[0].set_ylabel("share of commuters\nbetween zones")
 save(fig, "fig10_distance_mexico"); plt.show()
 """),

@@ -1,0 +1,80 @@
+% What a model receives when it is tested on a city, and what OSM gives each model
+% (inserted after the study-area map, in ext_data.tex)
+
+% ================================================================================================
+\begin{frame}{Testing one city, step by step: what data goes in, what comes out}
+\centering
+\begin{tikzpicture}[font=\tiny, >=stealth, scale=1.12, transform shape,
+  box/.style={draw, rounded corners=2pt, align=left, text width=3.9cm, inner sep=2.5pt},
+  mbox/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt}]
+\node[box, fill=gray!8] (z) at (0,1.35) {\textbf{1. Zones}\\ France: communes (geo.api.gouv.fr)\\
+  Mexico: municipalities (OSM boundaries)};
+\node[box, fill=teal!10] (c) at (0,0.25) {\textbf{2. Census, per zone}\\ residents and resident workers $O_i$\\
+  France: INSEE \quad Mexico: INEGI Census 2020};
+\node[box, fill=ours!10] (o) at (0,-0.85) {\textbf{3. OpenStreetMap (Geofabrik)}\\ km of minor roads; zone
+  centres $\Rightarrow$ distances\\ (next slide: what each model takes)};
+\node[mbox, fill=ours!25, text width=1.9cm] (m) at (3.55,0.25)
+  {\textbf{trained model}\\ frozen; this city\\ was never seen};
+\node[mbox, fill=gray!8, text width=2.7cm] (p) at (6.5,1.1) {\textbf{predicted matrix} $\widehat T_{ij}$\\
+  of the $O_i$ workers living in $i$,\\ how many work in $j$};
+\node[mbox, fill=warm!15, text width=2.7cm] (t) at (6.5,-0.75) {\textbf{true matrix} $T_{ij}$\\
+  France: INSEE flows 2023\\ Mexico: Census 2020, place of work\\ \textit{locked: used only for the score}};
+\node[mbox, fill=yellow!25, text width=1.1cm] (s) at (9.1,0.2) {\textbf{score}\\CPC};
+\draw[->, thick] (z.east) -- (m); \draw[->, thick] (c.east) -- (m); \draw[->, thick] (o.east) -- (m);
+\draw[->, thick] (m) -- (p.west); \draw[->, thick] (p.east) -- (s); \draw[->, thick, warm] (t.east) -- (s);
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\small
+\textbf{Training cities} (\XFrTrain{} French + \XMxTrain{} Mexican): the model sees the inputs 1--3
+\emph{and} the true matrix, and learns its weights from it.
+\end{column}
+\begin{column}{0.49\textwidth}
+\small
+\textbf{Test cities} (\XFrTest{} French + \XMxTest{} Mexican): the model sees \textbf{only inputs 1--3}. The
+true matrix stays locked and is used only to compute the score.
+\end{column}
+\end{columns}
+
+\vspace{1mm}
+{\scriptsize\color{soft} Identical procedure in France and Mexico. Every model sends exactly $O_i$ workers out of
+zone $i$; it predicts only where they go. CPC = share of commuters put in the right origin--destination pair
+(1 = perfect).}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{What OpenStreetMap gives each model}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{4.4cm}ccc}
+\toprule
+\textbf{Input} & \textbf{Mexico has, per inhabitant,} & \textbf{Ours} & \textbf{Deep Gravity,}\\
+ & \textbf{this much of France} & & \textbf{GAT, GBM}\\
+\midrule
+shops, offices, schools, health, food & 0.09 & -- & \checkmark\\
+transit stops (OSM) & 0.05 & -- & \checkmark\\
+buildings and land use (OSM) & 0.08--0.16 & -- & \checkmark\\
+major roads (OSM) & 0.30 & -- & \checkmark\\
+\textbf{minor roads (OSM)} & \textbf{0.68} & \checkmark & \checkmark\\
+zone centre $\Rightarrow$ distance (OSM) & -- & \checkmark & \checkmark\\
+\textbf{population, workers $O_i$ (census)} & \textbf{1} & \checkmark & \checkmark\\
+\bottomrule
+\end{tabular}\\[0.5mm]
+{\scriptsize Gravity and radiation: census + distance only.}
+
+\vspace{1mm}
+\footnotesize
+\begin{itemize}
+\setlength{\itemsep}{0.3mm}
+\item \textbf{Why ours drops most OSM:} in Mexico most shops, offices and buildings are simply
+  \emph{not mapped}. A zone with 0 shops in OSM may have hundreds in reality. Ours keeps an OSM group only if
+  Mexico has between $\frac13$ and $3\times$ France's amount per inhabitant.
+\item The rule uses \textbf{inputs of the training areas only}, never flows and never test areas.
+\item Measured on the Mexican \emph{training} metros: with \emph{all} OSM groups, our CPC between zones falls
+  from 0.761 to 0.748. Missing OSM data misleads the model.
+\item So, in practice, ours runs on \textbf{the census + minor roads + distance}: data that exist and mean the
+  same thing in both countries.
+\end{itemize}
+\end{frame}

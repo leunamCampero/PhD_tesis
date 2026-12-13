@@ -1,0 +1,82 @@
+% Pilot study (numbers from values.tex and tables/tab_main.tex, written by notebooks 02-04)
+Our first study used 11 French areas (Angers, Annecy, Bordeaux, Chamb\'ery, Grenoble, Lyon, Nantes, Paris,
+Rennes, Strasbourg, Tours; \FRzones{} communes) and the 5 largest Mexican metros (Valle de M\'exico, Guadalajara,
+Monterrey, Puebla--Tlaxcala, Toluca; \MXzones{} municipalities). All 16 areas are training areas of the main
+study. The pilot version of \ours{} had relative descriptors only (no absolute size). Its design was chosen by
+leave-one-city-out (LOCO) cross-validation in France (train on 10 areas, predict the 11th), evaluated at commune
+level and on a coarse ``Mexico-like'' zoning of the held-out area. A first version trained on communes only (v1)
+had already been evaluated in Mexico, and its weakness on the own-municipality share motivated the coarse
+validation; we report it as an ablation. The Mexican matrices served only as test sets:
+\begin{itemize}
+\item zero-shot, trained on the 11 French areas;
+\item against EOD~2017 for the Valle de M\'exico;
+\item leave-one-metro-out, trained on France plus four Mexican metros.
+\end{itemize}
+
+\paragraph*{France} \ours{} had the best LOCO mean CPC (\FRoursCPC, \FRoursCPCoff{} between communes), ahead of
+Deep Gravity (\FRbestBaseCPC) and gravity (\FRgravCPC), and was best in \FRwins{} of the 11 areas
+(Fig.~\ref{fig:loco}). In the ablation (Fig.~\ref{fig:ablation}):
+\begin{itemize}
+\item the intervening opportunities and the own-zone utility helped;
+\item the Furness balance hurt;
+\item raw zone features were slightly better than the scale-free ones;
+\item on the coarse French zonings, multi-scale training raised the CPC from \FRCvOne{} to \FRCmulti.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig04_france_loco.pdf}
+\caption{Pilot, France, leave-one-city-out. (a) CPC of every model on each held-out area. (b) Mean over the
+11 areas, all flows (dots) and flows between different communes (diamonds).}
+\label{fig:loco}
+\end{figure*}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig05_ablation.pdf}
+\caption{Pilot ablation of \ours{} (France LOCO, communes only, one seed): change of mean CPC when one
+ingredient is removed or added.}
+\label{fig:ablation}
+\end{figure}
+
+\paragraph*{Mexico, zero-shot} Trained on France only, the pilot \ours{} reached \MXoursCPC{} (Fig.~\ref{fig:mexico}).
+This was above Deep Gravity (\MXdgCPC), GAT, gravity and radiation, but below GBM (\MXgbmCPC) and GBM with
+multi-scale training (\MXgbmmsCPC, the best pilot result).
+\begin{itemize}
+\item It under-predicted the own-municipality share by \MXoursSelfErr{} points, against \MXgbmSelfErr{} for GBM.
+  Its relative descriptors could not tell that a Mexican municipality is very large.
+\item This failure is what the absolute size of version v3 addresses.
+\item Against the EOD~2017 trips of the Valle de M\'exico, between municipalities, Deep Gravity was closest
+  (\EODdgCPCoff; \EODdgmsCPCoff{} with multi-scale training), and the pilot \ours{} reached \EODoursCPCoff.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig06_mexico_zero_shot.pdf}
+\caption{Pilot, Mexico, zero-shot (trained on the 11 French areas only), against Census 2020. (a) All flows
+(error bars: spread of the three seeds); (b) flows between different municipalities.}
+\label{fig:mexico}
+\end{figure*}
+
+\paragraph*{With some Mexican data} When the four other Mexican metros were added to the French training set,
+every learned model improved (Fig.~\ref{fig:lomo}). \ours{} reached \LOMOoursCPCoff{} between municipalities and
+GBM \LOMObestBaseCPCoff. This motivated the main study, with many more Mexican training metros and test metros
+never seen before.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig08_lomo.pdf}
+\caption{Pilot: mean CPC between municipalities in Mexico, trained on France only (dots) and on France plus
+the four other Mexican metros (arrows).}
+\label{fig:lomo}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{Pilot: mean CPC over the held-out areas. ``between'': flows between different zones only. Mexico,
+census: zero-shot, 5 metros. EOD: Valle de M\'exico, EOD~2017. Best in bold.}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\csname @@input\endcsname tables/tab_main.tex
+\end{table}

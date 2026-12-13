@@ -30,6 +30,13 @@ except ImportError:          # the classical models still work
 
 
 CITIES_PER_STEP = 3     # training cities sampled at each gradient step
+# Extended study: when Mexican metros are in the training set, every learned model receives the same
+# country indicator (1 = Mexico) as an extra zone feature (set by tools/run_ext.py).
+DOMAIN_FLAG = False
+
+
+def _country(c):
+    return float(str(c.country).startswith("MX"))
 
 
 def _rescale_rows(W, O):
@@ -85,7 +92,10 @@ class Radiation:
 
 # ----------------------------------------------------------------------------- shared helpers
 def _log_feats(c):
-    return np.log1p(c.X[RAW_FEATURES].values.astype(float))
+    x = np.log1p(c.X[RAW_FEATURES].values.astype(float))
+    if DOMAIN_FLAG:
+        x = np.column_stack([x, np.full(c.n, _country(c))])
+    return x
 
 
 class _Std:
@@ -139,7 +149,7 @@ class DeepGravity:
     def fit(self, cities):
         _seed(self.seed)
         self.std = _Std().fit(np.vstack([_log_feats(c) for c in cities]))
-        d_in = 2 * len(RAW_FEATURES) + 1
+        d_in = 2 * _log_feats(cities[0]).shape[1] + 1
         self.net = _mlp(d_in, **self.kw)
         opt = torch.optim.Adam(self.net.parameters(), lr=self.lr)
         rng = np.random.default_rng(self.seed)
@@ -248,7 +258,7 @@ class GAT:
     def fit(self, cities):
         _seed(self.seed)
         self.std = _Std().fit(np.vstack([_log_feats(c) for c in cities]))
-        d_in = len(RAW_FEATURES)
+        d_in = _log_feats(cities[0]).shape[1]
         self.g1 = _GATLayer(d_in, self.hidden, self.heads)
         self.g2 = _GATLayer(self.hidden * self.heads, self.hidden, self.heads)
         self.dec = _mlp(2 * self.hidden * self.heads + 1, 64, 2)
@@ -354,7 +364,8 @@ class ScaleFreeDC:
     name = "ScaleFree-DC (ours)"
 
     def __init__(self, hidden=32, steps=1500, lr=3e-3, origins=64, seed=0, balance=False, wd=1e-4,
-                 zone="scalefree", relative=True, io=True, self_term=True, groups=None, abs_size=False):
+                 zone="scalefree", relative=True, io=True, self_term=True, groups=None, abs_size=False,
+                 abs_self=False, mx_weight=None):
         self.hidden, self.steps, self.lr, self.origins, self.seed = hidden, steps, lr, origins, seed
         self.balance, self.wd = balance, wd
         # ablation switches: zone descriptors ("scalefree" | "raw"), distance relative to the city
@@ -362,24 +373,42 @@ class ScaleFreeDC:
         self.zone, self.relative, self.io, self.self_term = zone, relative, io, self_term
         self.groups = groups          # feature groups kept (None = all; see select_groups)
         self.abs_size = abs_size      # add absolute zone population, area and distance (km)
+        # v3 (extended study): the own-zone network also reads the ABSOLUTE size of the home zone
+        # (log population, area, workers, density): the share of workers who stay in their zone depends on
+        # how many jobs are inside it, which relative descriptors cannot see.  Attraction and deterrence stay
+        # scale-free.
+        self.abs_self = abs_self
+        self.mx_weight = mx_weight    # share of the training steps drawn from Mexican metros (None = uniform)
 
     def _zone(self, c):
         z = scale_free_zone(c, self.groups) if self.zone == "scalefree" else _log_feats(c)
         if self.abs_size:
             z = np.column_stack([z, np.log(c.X.population.values + 1), np.log(c.area_km2)])
+        if DOMAIN_FLAG and self.zone == "scalefree":
+            z = np.column_stack([z, np.full(c.n, _country(c))])
         return z
+
+    @staticmethod
+    def _abs(c):
+        pop = c.X.population.values.astype(float) + 1
+        return np.column_stack([np.log(pop), np.log(c.area_km2), np.log(c.O + 1), np.log(pop / c.area_km2)])
+
+    def _self_in(self, c, z):
+        if not self.abs_self:
+            return z
+        return torch.cat([z, torch.tensor(self.astd(self._abs(c)), dtype=torch.float32)], 1)
 
     def _pairs(self, c, rows):
         return scale_free_pairs(c, rows, self.relative, self.io, self.abs_size)
 
-    def _forward(self, z, pair, rows):
+    def _forward(self, z, pair, rows, zs=None):
         a = self.att(z).view(1, -1)                                          # (1, n)
         zi = z[rows]                                                         # (r, F)
         r, n = pair.shape[:2]
         f = self.dec(torch.cat([pair, zi[:, None, :].expand(r, n, zi.shape[1])], -1)).view(r, n)
         if not self.self_term:
             return a + f
-        s = self.slf(zi).view(r, 1) * pair[:, :, -1]
+        s = self.slf((zs if zs is not None else z)[rows]).view(r, 1) * pair[:, :, -1]
         return a + f + s
 
     def _tensors(self, c, rows):
@@ -390,23 +419,30 @@ class ScaleFreeDC:
     def fit(self, cities):
         _seed(self.seed)
         self.zstd = _Std().fit(np.vstack([self._zone(c) for c in cities]))
+        if self.abs_self:
+            self.astd = _Std().fit(np.vstack([self._abs(c) for c in cities]))
         F = self._zone(cities[0]).shape[1]
         h = self.hidden
         self.att = _mlp(F, h, 2)
-        self.slf = _mlp(F, h, 2)
+        self.slf = _mlp(F + (4 if self.abs_self else 0), h, 2)
         self.dec = _mlp(self._pairs(cities[0], np.arange(1)).shape[-1] + F, h, 2)
         params = list(self.att.parameters()) + list(self.slf.parameters()) + list(self.dec.parameters())
         opt = torch.optim.Adam(params, lr=self.lr, weight_decay=self.wd)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, self.steps)
         rng = np.random.default_rng(self.seed)
         zs = [torch.tensor(self.zstd(self._zone(c)), dtype=torch.float32) for c in cities]
+        zss = [self._self_in(c, z) for c, z in zip(cities, zs)]
+        is_mx = np.array([_country(c) for c in cities])
+        prob = None
+        if self.mx_weight is not None and 0 < is_mx.sum() < len(cities):
+            prob = np.where(is_mx > 0, self.mx_weight / is_mx.sum(), (1 - self.mx_weight) / (1 - is_mx).sum())
         for step in range(self.steps):
             loss = 0.0
-            pick = rng.choice(len(cities), size=min(CITIES_PER_STEP, len(cities)), replace=False)
-            for c, z in [(cities[k], zs[k]) for k in pick]:
+            pick = rng.choice(len(cities), size=min(CITIES_PER_STEP, len(cities)), replace=False, p=prob)
+            for c, z, zsk in [(cities[k], zs[k], zss[k]) for k in pick]:
                 rows = _origin_batches(c, self.origins, rng)
                 pair = torch.tensor(self._pairs(c, rows), dtype=torch.float32)
-                U = self._forward(z, pair, rows)
+                U = self._forward(z, pair, rows, zsk)
                 T = torch.tensor(c.T[rows], dtype=torch.float32)
                 loss = loss - (T * torch.log_softmax(U, 1)).sum() / T.sum()
             opt.zero_grad()
@@ -419,7 +455,7 @@ class ScaleFreeDC:
         with torch.no_grad():
             rows = np.arange(c.n)
             z, pair = self._tensors(c, rows)
-            P = torch.softmax(self._forward(z, pair, rows), 1).numpy()
+            P = torch.softmax(self._forward(z, pair, rows, self._self_in(c, z)), 1).numpy()
         T = P * c.O[:, None]
         if self.balance:
             with torch.no_grad():

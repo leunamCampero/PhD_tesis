@@ -1,0 +1,153 @@
+% ================================================================================================
+\begin{frame}{What exactly do we predict? Commuters, not all trips}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, scale=0.95]
+% home and work
+\draw[fill=ours!15] (0,0) -- (0.9,0) -- (0.9,0.7) -- (0.45,1.1) -- (0,0.7) -- cycle;
+\node at (0.45,-0.25) {home (zone $i$)};
+\draw[fill=warm!15] (4.2,0) rectangle (5.2,1.2);
+\foreach \y in {0.25,0.6,0.95}{\draw[fill=white] (4.35,\y) rectangle (4.55,\y+0.15); \draw[fill=white] (4.85,\y) rectangle (5.05,\y+0.15);}
+\node at (4.7,-0.25) {work (zone $j$)};
+\draw[-{Stealth}, ultra thick, ours] (1.0,0.5) -- node[above, text=black]{\textbf{counted}: 1 per worker} (4.1,0.5);
+% other trips, crossed out
+\foreach \x/\lab in {0.2/school, 2.3/shopping, 4.4/leisure}{
+  \draw[-{Stealth}, thick, gray] (0.45,-0.45) -- (\x,-1.6);
+  \node[gray, below] at (\x,-1.6) {\lab};
+  \node[red!70, font=\large\bfseries] at ($(0.45,-0.45)!0.55!(\x,-1.6)$) {$\times$};}
+\node[red!70] at (2.3,-2.35) {not counted (nor the trips back home)};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+\item $T_{ij}$ = number of \textbf{employed people who live in zone $i$ and work in zone $j$}.
+\item One count per worker, \textbf{all modes} (car, bus, bike, walking\ldots).
+\item People who \textbf{work in their own zone} (or at home) are on the diagonal $T_{ii}$.
+\item \textbf{Not} school, shopping, leisure or return trips: this is the \emph{commuting} (home$\to$work)
+  matrix, the backbone of peak-hour demand.
+\item The second Mexican truth, EOD 2017, counts \emph{trips} from home to work on a weekday: close to
+  commuting, but people working at home make no trip.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Where the true OD matrices come from: the population censuses}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, node distance=3mm]
+\node[box=orange!12, text width=50mm] (a) {\textbf{1. Sample of households}\\ Mexico 2020: $\approx$4 million dwellings
+  (\emph{cuestionario ampliado})};
+\node[box=orange!12, text width=50mm, below=of a] (b) {\textbf{2. One question per worker}\\
+  \emph{``In which municipality is the place where you work?''}};
+\node[box=orange!12, text width=50mm, below=of b] (c) {\textbf{3. Expansion factor}\\ each answer counts for the
+  FACTOR people it represents};
+\node[box=green!10, text width=50mm, below=of c] (d) {\textbf{4. Sum by (home, work) municipality}\\ = commuting
+  OD matrix $T_{ij}$ for every metro};
+\draw[-{Stealth}, thick] (a) -- (b); \draw[-{Stealth}, thick] (b) -- (c); \draw[-{Stealth}, thick] (c) -- (d);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{tabular}{L{1.25cm}L{2.15cm}L{2.15cm}}
+\toprule
+ & \textbf{France (INSEE)} & \textbf{Mexico (INEGI)}\\
+\midrule
+Who & employed, 15+ & employed, 12+\\
+How & rolling census: small communes every 5 years, 8\,\% of dwellings per year in big ones & one-off census
+  (March 2020), long form for a sample\\
+Question & commune of work & municipality of work\\
+Year & ``2023'' (surveys 2021--2025) & 2020\\
+Zones & communes (\XFrZones, \XFrAreas{} areas) & municipalities (\XMxZones, \XMxAreas{} metros)\\
+Workers & \XFrWorkers & \XMxWorkers\\
+Use here & \textbf{training} (\XFrTrain) + test (\XFrTest) & \textbf{training} (\XMxTrain) + \textbf{test} (\XMxTest)\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\small Same definition in both countries $\Rightarrow$ the French matrices can teach, the Mexican ones can grade.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{How OpenStreetMap is used}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+\draw[fill=gray!8, draw=gray] (0,0) -- (3.6,0.2) -- (3.9,2.9) -- (0.3,3.2) -- cycle;
+\node[gray] at (2.0,3.45) {one zone (commune / municipality)};
+\draw[gray!60, line width=1.6pt] (0.1,1.2) -- (3.8,1.6);           % major road
+\draw[gray!60, line width=0.6pt] (1.5,0.1) -- (1.8,3.1);
+\draw[gray!60, line width=0.6pt] (0.2,2.4) -- (3.8,2.2);
+\foreach \x/\y in {0.5/0.4,0.9/0.5,0.5/0.8,2.3/0.4,2.7/0.6,3.1/0.5,0.6/2.7,1.0/2.8,2.4/2.6,2.9/2.7}{
+  \draw[fill=ours!40] (\x,\y) rectangle (\x+0.25,\y+0.22);}                        % buildings
+\foreach \x/\y in {1.2/1.85,2.2/1.9,3.2/1.95}{\node[circle, fill=warm, inner sep=1.4pt] at (\x,\y) {};}  % shops
+\node[star, star points=5, fill=teal, inner sep=1.2pt] at (2.0,1.45) {};          % transit stop
+\node[circle, draw=black, fill=yellow, inner sep=1.8pt] at (1.75,1.7) {};          % centroid
+\end{tikzpicture}\\[1mm]
+{\scriptsize \textcolor{ours}{$\blacksquare$} buildings \quad \textcolor{warm}{$\bullet$} shops, schools, offices
+\quad \textcolor{teal}{$\star$} stops \quad \tikz\node[circle, draw, fill=yellow, inner sep=1.5pt]{}; centroid}
+\end{column}
+\begin{column}{0.52\textwidth}
+\small
+\begin{enumerate}
+\item Download the whole region from Geofabrik (same file format in France and Mexico).
+\item Keep 4 kinds of objects: \textbf{points of interest} (amenity, shop, office, leisure, transit stop),
+  \textbf{buildings} (residential / non-residential), \textbf{land use}, \textbf{roads} (major / minor).
+\item For each zone: \emph{count} the points, \emph{sum} building and land-use area, \emph{sum} road length.
+\item Zone \textbf{centroid} = building-weighted centre $\Rightarrow$ distance between zones.
+\item \textbf{Coverage check}: a feature group is used only if Mexico has a comparable amount per inhabitant
+  ($\times1/3$ to $\times3$ of France) $\Rightarrow$ in Mexico our model keeps \textbf{population (census) and minor
+  roads}; buildings and POIs are too sparse.
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{The OSM tags we use, and whether they describe origins or destinations}
+\tiny
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{L{2.2cm}L{6.3cm}L{1.0cm}L{2.4cm}L{1.9cm}}
+\toprule
+\textbf{Group} & \textbf{OSM tags (examples)} & \textbf{measured} & \textbf{intuitive role} & \textbf{Mexico/France}\\
+\midrule
+education & \texttt{amenity}=school, university, college, kindergarten, childcare & count & destination (jobs) & \multirow{6}{*}{\parbox{1.6cm}{0.09: dropped}}\\
+health & \texttt{amenity}=hospital, clinic, doctors, dentist, pharmacy; any \texttt{healthcare}=* & count & destination (jobs) & \\
+food & \texttt{amenity}=restaurant, cafe, fast\_food, bar, pub & count & destination (jobs) & \\
+civic & \texttt{amenity}=townhall, post\_office, police, courthouse, library, bank, marketplace, place\_of\_worship, cinema & count & destination (jobs) & \\
+shops, offices & any \texttt{shop}=*; any \texttt{office}=*, \texttt{craft}=*; other \texttt{amenity}=* & count & destination (jobs) & \\
+leisure$^\ast$ & any \texttt{leisure}=*, \texttt{tourism}=* & count & destination & \\
+transit stops & \texttt{public\_transport}=station/platform/stop\_position, \texttt{railway}=station, \texttt{highway}=bus\_stop & count & both (access) & 0.05: dropped\\
+\midrule
+resid.\ buildings & \texttt{building}=house, residential, apartments, detached, terrace\ldots & m$^2$ & \textbf{origin} (homes) & \multirow{3}{*}{\parbox{1.6cm}{0.08--0.16: dropped}}\\
+non-res.\ buildings & \texttt{building}=commercial, industrial, office, retail, warehouse, school, hospital\ldots & m$^2$ & \textbf{destination} (jobs) & \\
+land use & \texttt{landuse}=residential (origin); commercial, retail, industrial (destination) & m$^2$ & origin / destination & \\
+\midrule
+major roads & \texttt{highway}=motorway, trunk, primary, secondary, tertiary (+ links) & km & both (access) & 0.30: dropped\\
+minor roads & \texttt{highway}=residential, unclassified, living\_street & km & both (built-up area) & \textbf{0.68: kept}\\
+\midrule
+census & population; workers $O_i$ & people & both; $O_i$ = origin total & 1: kept\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.5mm}
+\scriptsize
+\begin{itemize}
+\item An untyped \texttt{building}=yes takes the class of the land-use polygon around it. $^\ast$leisure is used by
+  the baselines only.
+\item \textbf{No feature is hard-wired as origin or destination}: every model gets the features of both ends of
+  each pair. In our model the \emph{attraction} network reads the destination $j$, the \emph{penalty} and
+  \emph{stay bonus} networks read the origin $i$. Departures per zone are fixed ($O_i$); arrivals are predicted.
+\item Schools and hospitals count as destinations because teachers and nurses \emph{work} there (we predict
+  commuters, not pupils).
+\end{itemize}
+\end{frame}
+

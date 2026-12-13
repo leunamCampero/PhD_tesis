@@ -1,0 +1,3 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+2469 {'6': 2437, '4': 32}

@@ -7,6 +7,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 \usepackage[hidelinks]{hyperref}
@@ -58,32 +60,79 @@ they differ in how they build $\widehat p_{j\mid i}$. The destination totals $D_
 (jobs located in $j$) are \emph{not} given: they are the hard part of the problem in Mexico, where
 reliable employment by small area is rarely available.
 
-\subsection{French benchmark: 11 urban areas, INSEE 2023}
+\paragraph*{What is predicted}
+$T$ is a \emph{commuting} matrix: one record per employed person, linking the zone where the person lives
+to the zone where he or she works, whatever the mode (car, public transport, bicycle, walking) and
+however often the trip is made. It is not a matrix of all trips: school, shopping, leisure and return
+trips are not included, and people who work at home or in their own zone are on the diagonal. The second
+Mexican ground truth (EOD~2017) counts weekday \emph{trips} from home to work instead of workers; the two
+agree between zones but not on the diagonal, since people working at home make no trip.
+
+\subsection{France: \XFrAreas{} urban areas, INSEE 2023}
 The ground truth is the INSEE file of home--work flows between communes~\cite{insee2023} (\emph{base flux de mobilit\'e
-domicile--lieu de travail}, census 2023), which gives, for each pair of communes, the number of employed
-residents aged 15 or more of the first who work in the second. It is the same quantity as $T_{ij}$
-above, all modes, including people working at home. We study the 11 cities of our previous work
-(Angers, Annecy, Bordeaux, Chamb\'ery, Grenoble, Lyon, Nantes, Paris, Rennes, Strasbourg, Tours). For
-each city the study area is defined as INSEE defines its \emph{aires d'attraction}: the core commune
-(the 20 \emph{arrondissements} for Paris and the 9 for Lyon) and every commune that sends at least 15\,\%
-of its employed residents to the core, keeping the block of communes contiguous to the core. This
-gives \FRzones{} zones (68 to 239 per area) and \FRworkers{} employed residents. Commune contours and
-legal populations come from \texttt{geo.api.gouv.fr}.
+domicile--lieu de travail}, census 2023), which gives, for each pair of the 34{,}807 communes, the number of
+employed residents aged 15 or more of the first who work in the second. It is the same quantity as $T_{ij}$
+above, all modes, including people working at home. The French census is a rolling census: every
+commune of fewer than 10{,}000 inhabitants is enumerated once every five years, and in larger communes
+8\,\% of dwellings are surveyed every year; the ``2023'' results combine the surveys of 2021--2025, and
+every person reports the commune where he or she works. Commune contours and legal populations come from
+\texttt{geo.api.gouv.fr}.
 
-\subsection{Mexico: five metropolitan zones, INEGI Census 2020}
-The extended questionnaire of the 2020 Population and Housing Census~\cite{inegi2020} (\emph{cuestionario ampliado},
-about four million households, with expansion factors) asks every employed person the municipality
-where he or she works. Summing the expansion factors by municipality of residence and of work gives a
-municipal commuting matrix for every Mexican metropolitan area, with the same definition as the
-French one. We use the five largest metropolitan zones in the official SEDATU--CONAPO--INEGI delimitation
-(2020): Valle de M\'exico (76 municipalities, 21.7\,M inhabitants), Guadalajara (10), Monterrey (18),
-Puebla--Tlaxcala (39) and Toluca (16). For the Valle de M\'exico a second, independent ground truth
-is the household travel survey EOD~2017~\cite{inegi2017}, from which we take the expanded weekday trips from home
-to work. Municipal boundaries come from OSM (\texttt{INEGI:MUNID} tag).
+\subsection{Mexico: \XMxAreas{} metropolitan areas, INEGI Census 2020}
+The Mexican Population and Housing Census 2020~\cite{inegi2020} was enumerated in March 2020. Besides
+the short form answered by every household, an extended questionnaire (\emph{cuestionario ampliado}) was
+applied to a probability sample of about four million dwellings, and each sampled person carries an
+expansion factor (\texttt{FACTOR}): the number of people he or she represents. Every employed person aged
+12 or more is asked the municipality (and state) where he or she works (\texttt{MUN\_TRAB},
+\texttt{ENT\_PAIS\_TRAB}). We read the public microdata of all 32 states (person records with
+\texttt{CONACT} = employed and a known municipality of work) and sum the expansion factors by municipality
+of residence and of work. This gives a national municipal commuting matrix, with the same definition as
+the French one except the lower age limit (12 instead of 15 years), and the employed residents and
+population of every municipality. Municipal boundaries come from OSM (\texttt{INEGI:MUNID} tag). For the
+Valle de M\'exico a second ground truth is the household travel survey EOD~2017~\cite{inegi2017} (weekday
+trips from home to work); it is used only in the pilot study (Section~\ref{sec:pilot}).
 
-The two countries differ in a way that matters for transfer: a Mexican municipality is one to two orders
-of magnitude larger than a French commune (Guadalajara alone has 1.4\,M inhabitants), so \MXself{} of
-Mexican workers work in their own municipality against \FRself{} in France.
+\subsection{Study areas and training/test split}\label{sec:areas}
+Both data sources are national, so we take every area that satisfies one rule, fixed before any model was
+trained and applied in the same way in both countries.
+\emph{Selection.} Municipalities are ranked by the jobs they receive. Going down the ranking, a
+municipality becomes the core of a new area when (i)~it is not inside an accepted area and (ii)~at least
+10{,}000 employed people live in it. The area is the core plus every municipality that sends at least 15\,\%
+of its workers to it, kept as one contiguous block (50\,m tolerance), as INSEE defines its \emph{aires
+d'attraction} (Paris, Lyon and Marseille enter as their \emph{arrondissements}).
+\emph{Acceptance.} An area is kept when it has at least 8 communes (France) or 4 municipalities (Mexico)
+and shares less than 10\,\% of its zones with accepted areas. The 11 French areas and the 5 largest Mexican
+metros (official SEDATU--CONAPO--INEGI 2020 lists) of our pilot study are kept unchanged.
+
+The rule gives \XFrAreas{} French areas (\XFrZones{} communes, \XFrWorkers{} workers) and \XMxAreas{} Mexican metros
+(\XMxZones{} municipalities, \XMxWorkers{} workers). A size-paired random draw (seed 2027), made before any
+experiment, holds out \XFrTest{} French areas (\XFrTestZones{} communes) and \XMxTest{} Mexican metros
+(\XMxTestZones{} municipalities) for testing (Fig.~\ref{fig:areas_ext}). The other \XFrTrain{} French areas and
+\XMxTrain{} Mexican metros, which include the 16 pilot areas, are used for training.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig12_areas_ext.pdf}
+\caption{The \XFrAreas{} French areas and \XMxAreas{} Mexican metros, split into training (blue) and test (orange)
+before any experiment. Grey lines: the 13 French regions (thin: d\'epartements) and the 32 Mexican states, for
+orientation only.}
+\label{fig:areas_ext}
+\end{figure*}
+
+The two countries differ in a way that matters for transfer (Fig.~\ref{fig:countries}). The median Mexican
+municipality has \XZoneRatio{} times the population of the median French commune, so \XMxSelf{} of Mexican
+workers work in their own municipality against \XFrSelf{} in France, and the share grows with zone size.
+OSM is also much thinner in Mexico: per inhabitant, \XBldRatio{} times fewer buildings are mapped.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig17_ext_countries.pdf}
+\caption{France (\XFrAreas{} areas) and Mexico (\XMxAreas{} metros). (a) Zone population. (b) Share of workers who
+work in their own zone, per area, against the median zone population. (c) Per-capita amount of each OSM
+group, Mexican training metros relative to French training areas; groups outside $[1/3,3]$ (shaded) are
+dropped by the coverage check.}
+\label{fig:countries}
+\end{figure*}
 
 \subsection{OpenStreetMap descriptors}\label{sec:osm}
 For every zone we extract from the Geofabrik extracts, with identical rules in both countries:
@@ -93,6 +142,54 @@ leisure, transit stops); footprint area of residential, non-residential and unty
 commercial and industrial land use; length of major and minor roads; and the building-weighted centroid
 of the zone, used for the distances $d_{ij}$ (the internal distance $d_{ii}$ is the mean distance
 between two points of a disc of the zone's area, $0.905\sqrt{A_i/\pi}$).
+In practice the regional \texttt{.osm.pbf} files are read with GDAL, every object inside the bounding box
+of a study area is reduced to a class, a point (centroid) and a size (1 for a point of interest, the
+footprint area for a building or land-use polygon, the length for a road), and the objects are summed
+per zone by a point-in-polygon join. OSM therefore enters the models in two ways: as zone descriptors
+(the attraction of a destination, the type of an origin) and through the distances between building
+centroids. In Mexico the coverage check of Section~\ref{sec:ours} keeps only the minor-road length among
+the OSM groups, so the proposed model there relies on census population and workers, zone area, minor
+roads and distances.
+
+Table~\ref{tab:osm} lists the OSM tags behind each group. No feature is hard-wired as an origin or a
+destination descriptor: every model receives the features of both ends of a pair and learns their
+role. The last column gives the intuitive role. Residential buildings and land use indicate where workers
+live, and non-residential buildings, commercial or industrial land use and points of interest indicate
+where jobs are. Schools and hospitals are job locations here, because we predict commuters, not pupils
+or patients. Roads and transit stops describe access at both ends. In \ours{} the attraction network
+reads the destination's descriptors, and the deterrence and own-zone networks read the origin's
+(Section~\ref{sec:ours}). The number of departures from each zone is fixed by the census ($O_i$); the
+number of arrivals is predicted.
+
+\begin{table}[t]
+\centering
+\caption{OSM tags per feature group, intuitive role, and Mexico/France per-capita coverage ratio (training areas)
+(groups outside $[1/3,3]$ are dropped by the coverage check).}
+\label{tab:osm}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{L{1.45cm}L{3.75cm}L{1.5cm}L{0.95cm}}
+\toprule
+Group & OSM tags (main values) & Role & MX/FR\\
+\midrule
+education & \texttt{amenity}=school, university, college, kindergarten & destination & \multirow{5}{*}{0.09}\\
+health & \texttt{amenity}=hospital, clinic, doctors, pharmacy; \texttt{healthcare}=* & destination & \\
+food, civic & \texttt{amenity}=restaurant, cafe, bar; townhall, post\_office, police, library, bank, marketplace & destination & \\
+shops, offices & \texttt{shop}=*; \texttt{office}=*, \texttt{craft}=*; other \texttt{amenity} & destination & \\
+leisure$^a$ & \texttt{leisure}=*, \texttt{tourism}=* & destination & \\
+transit & \texttt{public\_transport}=station, platform; \texttt{railway}=station; \texttt{highway}=bus\_stop & both & 0.05\\
+res.\ bldg. & \texttt{building}=house, residential, apartments, detached, terrace & origin & \multirow{3}{*}{0.08--0.16}\\
+non-res.\ bldg. & \texttt{building}=commercial, industrial, office, retail, warehouse, school, hospital & destination & \\
+land use & \texttt{landuse}=residential; commercial, retail, industrial & origin; dest. & \\
+major roads & \texttt{highway}=motorway \ldots{} tertiary (+links) & both & 0.30\\
+minor roads & \texttt{highway}=residential, unclassified, living\_street & both & \textbf{0.68}\\
+\midrule
+census & population $N_i$, employed residents $O_i$ & both; $O_i$ fixed & 1\\
+\bottomrule
+\end{tabular}\\[1mm]
+{\scriptsize $^a$used by the baselines only. Untyped \texttt{building}=yes takes the class of the
+enclosing land-use polygon.}
+\end{table}
 
 % =================================================================================================
 \section{Methodology}\label{sec:method}
@@ -102,10 +199,10 @@ between two points of a disc of the zone's area, $0.905\sqrt{A_i/\pi}$).
 \begin{tikzpicture}[node distance=4mm and 6mm, every node/.style={font=\footnotesize},
   b/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=9mm, text width=27mm},
   a/.style={-{Stealth[length=2mm]}, thick}]
-\node[b, fill=blue!6] (fr) {French cities\\ INSEE flows $T_{ij}$\\ (training)};
-\node[b, fill=orange!10, below=of fr] (mx) {Mexican metro\\ census $O_i,N_i$\\ (no flows)};
+\node[b, fill=blue!6] (fr) {training areas\\ INSEE / Census flows\\ (France + Mexico)};
+\node[b, fill=orange!10, below=of fr] (mx) {Mexican test metro\\ census $O_i,N_i$\\ (no flows)};
 \node[b, fill=gray!8, right=of fr, yshift=-6.5mm] (osm) {OSM + census\\ zone descriptors\\ $X_i, N_i, d_{ij}$};
-\node[b, fill=green!8, right=of osm] (sf) {\textbf{1. scale-free}\\ shares, relative density,\\ $d_{ij}/L$, $s_{ij}$};
+\node[b, fill=green!8, right=of osm] (sf) {\textbf{1. scale-free + size}\\ relative descriptors,\\ $d_{ij}/L$, $s_{ij}$, abs.\ size};
 \node[b, fill=green!8, right=of sf] (cov) {\textbf{2. coverage check}\\ drop OSM groups not\\ comparable in Mexico};
 \node[b, fill=green!8, right=of cov] (dc) {\textbf{3. destination choice}\\ $a(z_j)+f(\cdot)+\mathbb 1_{i=j}s(z_i)$\\ softmax, $\times O_i$};
 \node[b, fill=green!8, below=of dc] (ens) {\textbf{4. multi-scale}\\ train on communes and\\ Mexico-like zones};
@@ -113,9 +210,9 @@ between two points of a disc of the zone's area, $0.905\sqrt{A_i/\pi}$).
 \draw[a] (fr) -- (osm); \draw[a] (mx) -- (osm); \draw[a] (osm) -- (sf); \draw[a] (sf) -- (cov);
 \draw[a] (cov) -- (dc); \draw[a] (dc) -- (ens); \draw[a] (ens) -- (out);
 \end{tikzpicture}
-\caption{Proposed transfer pipeline. Models are trained on French areas only and applied to a Mexican metro
-for which only census totals and OSM are known. Steps 1--4 are described in Section~\ref{sec:ours};
-steps 2 and 4 can be applied to any learner.}
+\caption{Proposed pipeline. Models are trained on the French and Mexican training areas and applied to a
+Mexican metro for which only census totals and OSM are known. Steps 1--4 are described in
+Section~\ref{sec:ours}; steps 2 and 4 can be applied to any learner.}
 \label{fig:framework}
 \end{figure*}
 
@@ -139,19 +236,53 @@ by~\eqref{eq:problem}.
   plays the role of TabPFN, which does not scale to our $\approx 10^5$ pairs). Regressing the absolute
   flows instead gave a much weaker baseline (CPC $\approx0.5$ in France), so we report the stronger form.
 \end{itemize}
+Table~\ref{tab:inputs} summarises what each model sees. In every experiment all learned models are trained
+on the same matrices and tested on the same test areas (Section~\ref{sec:protocol}). When Mexican metros are
+in the training set, every learned model also receives a country indicator.
+
+\begin{table}[t]
+\centering
+\caption{Inputs and size of each model. All models also receive $O_i$ and are production-constrained.}
+\label{tab:inputs}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccr}
+\toprule
+Model & $N$ & OSM & distance & $s_{ij}$ & abs.\ size & parameters\\
+\midrule
+Radiation & \checkmark & -- & rank & \checkmark & \checkmark & 0\\
+Gravity & \checkmark & -- & km & -- & \checkmark & 2\\
+Deep Gravity & \checkmark & all, raw & km & -- & \checkmark & 11\,073\\
+GAT & \checkmark & all, raw, neighbours & km & -- & \checkmark & 40\,193\\
+GBM & \checkmark & all, raw & km & -- & \checkmark & 600 trees\\
+\ours{} (v3) & \checkmark & kept, relative & $d/L$, km & \checkmark & \checkmark & $\approx$5\,300$^b$\\
+\bottomrule
+\end{tabular}\\[1mm]
+{\scriptsize $^b$5\,251 for the pilot version without absolute size.}
+\end{table}
+
 For computing reasons Deep Gravity uses 3 hidden layers of 64 units (the original has 15 layers of 256),
 trained for 1200 steps of 24 origins and 3 cities; all neural models are averaged over three seeds in the
 Mexican experiments.
 Generative models (DeepMobility~\cite{yuan2025}, the diffusion model SEDAN~\cite{chen2026}) learn the
-distribution of whole matrices and need many training graphs of the same kind; with 11 French areas
-they are out of scope, and we discuss them in Section~\ref{sec:discussion}. Poidpy~\cite{notelaers2024}
+distribution of whole matrices and need many training graphs of the same kind; with \XFrTrain{} French and
+\XMxTrain{} Mexican training areas they are out of scope, and we discuss them in Section~\ref{sec:discussion}. Poidpy~\cite{notelaers2024}
 cleans OSM points of interest for production and attraction; it is an input tool rather than an OD model.
 
 \subsection{Proposed model: scale-free destination choice (\ours)}\label{sec:ours}
 The baselines learn from \emph{absolute} quantities (number of shops, of buildings, distance in km).
 A model trained on French communes therefore sees, in Mexico, zones that are 10 to 100 times larger than
 any training zone, and OSM features whose completeness is very different. \ours{} is designed around
-that distribution shift.
+that distribution shift. It has six characteristics, described below:
+(C1) a destination-choice form, i.e.\ one softmax per origin scaled by $O_i$;
+(C2) separate attraction, deterrence and own-zone terms;
+(C3) intervening opportunities $s_{ij}$;
+(C4) zone descriptors and distances relative to the city, complemented in the final version (v3) by
+absolute zone size;
+(C5) a coverage check that removes OSM groups mapped very differently in the target country;
+(C6) multi-scale training.
+C1--C3 give structure that a small training set can identify. C4 and C5 target the OSM coverage shift, and
+C6 and the absolute size of C4 target the zone-size shift. C5 and C6 can be applied to any learner.
 
 \paragraph*{1. Scale-free zone descriptors}
 For every feature group $g$ (population, residential, non-residential and all buildings, activity
@@ -186,9 +317,9 @@ $\max_\theta \sum_c \frac{1}{T^c}\sum_{ij} T^c_{ij}\log \widehat p^{\,c}_{j\mid 
 
 \paragraph*{Coverage check}
 Before predicting a new country we compare, for each feature group, the median per-capita amount in
-the target cities with the one in the training cities. This uses only inputs, never target flows.
-Groups whose ratio is outside $[1/3,3]$ are dropped and the model is retrained without them; in
-Mexico this removes \MXdropped{} (Fig.~\ref{fig:coverage}). The ratio mixes mapping completeness with real
+the target country's training areas with the one in the French training areas. This uses only inputs, never
+flows. Groups whose ratio is outside $[1/3,3]$ are dropped; in Mexico only the census population and the
+minor roads are kept (Fig.~\ref{fig:countries}c). The ratio mixes mapping completeness with real
 differences (Mexican cities are denser, hence fewer road metres per inhabitant); it is a conservative rule.
 
 \paragraph*{4. Multi-scale training}
@@ -200,17 +331,54 @@ into $k=\mathrm{clip}(n/8,6,40)$ super-zones; flows, features and areas are summ
 on both zonings of the training areas. Three models trained with different seeds are averaged; their
 spread gives a band for every flow.
 
-\subsection{Protocol and metrics}
-\textbf{All design choices of \ours{} were made with leave-one-city-out (LOCO) cross-validation in
-France} (train on 10 areas, predict the 11th), evaluating the held-out area both at commune level and on
-its coarse zoning. The rule, fixed before the Mexican evaluation of the final model, keeps the variant with
-the best coarse CPC among those whose commune-level CPC is within 0.01 of the first version. A first
-version trained on communes only (v1) had already been evaluated in Mexico; its weakness on the
-own-municipality share motivated the coarse validation, and we report it as an ablation. Multi-scale
-training is also given to the two strongest baselines. The Mexican matrices are used only as test sets:
-(i) zero-shot transfer, trained on the 11 French areas; (ii) the same models against EOD~2017 for the
-Valle de M\'exico; (iii) leave-one-metro-out, adding the four other Mexican metros to the French training
-set. The main metric is the common part of commuters~\cite{lenormand2012},
+\paragraph*{Final version (v3): absolute size and Mexican training metros}
+The pilot study (Section~\ref{sec:pilot}) showed that purely relative descriptors cannot tell that a Mexican
+municipality is very large, which is exactly what sets the share of its workers who stay in it. The final
+version therefore adds the absolute $\log N_j$ and $\log A_j$ of every zone to the inputs of the three
+networks and the distance in km to the pair descriptor. When Mexican metros are in the training set, it
+draws on average half of the training cities of each step from them. This version was chosen among six
+candidates by cross-validation on the Mexican training metros only (Section~\ref{sec:protocol}).
+
+\paragraph*{Training data and inputs, in short}
+For each training area (and, for French areas, each of its two zonings) the inputs are the census
+population $N_i$ and workers $O_i$, the zone area, a core-city flag, the OSM groups kept by the coverage
+check, the distances $d_{ij}$ and the intervening population $s_{ij}$; the target is the observed matrix
+$T$ (INSEE in France, Census 2020 in Mexico). To predict a test metro the model receives the same inputs
+and no flow of that metro.
+
+\subsection{Protocol and metrics}\label{sec:protocol}
+The training/test split of Section~\ref{sec:areas} is fixed before any model is trained. We run four
+experiments with the same eight models (five baselines, GBM and Deep Gravity with multi-scale training,
+and \ours) and the same inputs:
+\begin{itemize}
+\item E1: \XFrTrain{} French training areas $\to$ \XFrTest{} French test areas.
+\item E2: French training areas $\to$ \XMxTest{} Mexican test metros (zero-shot, no Mexican flow).
+\item E3: French training areas plus the \XMxTrain{} Mexican training metros $\to$ Mexican test metros. This is
+  the realistic use case and our main experiment.
+\item E4: Mexican training metros only $\to$ both test sets.
+\end{itemize}
+\textbf{What a model receives for a test area.} The procedure is the same in both countries.
+\begin{itemize}
+\item \emph{Inputs:}
+  \begin{itemize}
+  \item the zones (French communes; Mexican municipalities);
+  \item the census population and resident workers $O_i$ of each zone (INSEE; INEGI Census 2020);
+  \item the OSM features of each zone and the distances between building-weighted zone centres.
+  \end{itemize}
+\item \emph{Withheld:} the observed matrix $T_{ij}$ (INSEE flows 2023; Census 2020 place of work). It is used
+  only to compute the score. For training areas the model also sees $T_{ij}$ and learns from it.
+\item \emph{OSM features:} \ours{} uses only the groups that pass the coverage check of
+  Section~\ref{sec:method}. These are minor-road length, besides the census and the distances. Deep Gravity,
+  GAT and GBM use all OSM groups, while gravity and radiation use the census and the distances only.
+\end{itemize}
+In the cross-validation below, \ours{} with all OSM groups (v3c) scored CPC$_{\text{off}}$ 0.748 against
+0.761 for the same model with the coverage check (v3b).
+
+\textbf{The final version of \ours{} was chosen once}, by 4-fold cross-validation over the \XMxTrain{} Mexican
+\emph{training} metros (train on the French training areas and 12 Mexican metros, predict the other 4),
+with the rule ``highest mean CPC''; the test areas were not loaded. \ours{} is the only proposed model:
+``GBM + multi-scale'' and ``Deep Gravity + multi-scale'' are baselines trained on our multi-scale data.
+The main metric is the common part of commuters~\cite{lenormand2012},
 $\mathrm{CPC}=2\sum_{ij}\min(T_{ij},\widehat T_{ij})/(\sum T+\sum\widehat T)$, computed on all flows and on
 the flows between different zones only (CPC$_{\text{off}}$), which is more demanding in Mexico where the
 diagonal dominates. We also report the correlation of $\log(1+T)$, the error of the mean commuting
@@ -218,7 +386,10 @@ distance and the CPC of the destination totals $D_j$.
 
 % =================================================================================================
 \section{Results}\label{sec:results}
-\input{results_section.tex}
+\input{results_main.tex}
+
+\subsection{Pilot study: 11 French areas and 5 Mexican metros}\label{sec:pilot}
+\input{pilot_section.tex}
 
 % =================================================================================================
 \section{Discussion and limitations}\label{sec:discussion}

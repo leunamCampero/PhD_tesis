@@ -1,0 +1,280 @@
+% ================================================================================================
+% Extended study: 59 French areas, 27 Mexican metros (numbers from tools/report_ext.py -> values.tex)
+% ================================================================================================
+\begin{frame}
+\centering\vspace{10mm}
+{\Large\color{navy}\textbf{Part 2 --- A much bigger study}}\\[4mm]
+{\large \XFrAreas{} French areas \quad and \quad \XMxAreas{} Mexican metros}\\[6mm]
+\color{soft} Same question, many more cities, and a clean separation between the cities used to build the
+model and the cities used to grade it.
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Why we enlarged the study}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\item Part 1 had only \textbf{11 French areas} and \textbf{5 Mexican metros}: a single unlucky city could
+  change the ranking.
+\item Both data sources are \textbf{national}, so more cities cost nothing:
+  \begin{itemize}
+  \item France: INSEE commuting flows 2023 cover all 34{,}807 communes.
+  \item Mexico: the 2020 census asks every sampled worker the municipality where he or she works, in
+    all 32 states.
+  \end{itemize}
+\item So we took \textbf{every} area that satisfies one fixed rule, before running any model.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+ & Part 1 & Part 2\\
+\midrule
+French areas & 11 & \textbf{\XFrAreas}\\
+\quad communes & \FRzones & \textbf{\XFrZones}\\
+Mexican metros & 5 & \textbf{\XMxAreas}\\
+\quad municipalities & \MXzones & \textbf{\XMxZones}\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{How the areas were chosen: one rule for both countries}
+\begin{enumerate}
+\item Rank the municipalities by the number of jobs they receive (census flows).
+\item Going down the list, a municipality becomes the \textbf{core} of a new area if
+  \begin{itemize}
+  \item it is not already inside an accepted area,
+  \item at least 10{,}000 employed people live in it (this excludes job-only places such as airports),
+  \end{itemize}
+\item The area $=$ core $+$ every municipality that sends \textbf{at least 15\,\%} of its workers to the
+  core, kept as one connected block on the map (same rule as INSEE's urban areas).
+\item Keep it if it has enough zones (France $\geq 8$ communes, Mexico $\geq 4$ municipalities) and shares
+  less than 10\,\% of them with accepted areas.
+\end{enumerate}
+\take{The 11 French areas and the 5 Mexican metros of Part~1 are kept exactly as they were. The rule was fixed
+\textbf{before} any model was trained.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{The map: training areas (blue) and test areas (orange)}
+\centering
+\includegraphics[width=\textwidth]{fig12_areas_ext.pdf}\\
+\small The test areas were drawn \textbf{at random} (seed 2027, paired by size) and frozen in
+\texttt{results/split\_ext.json} before any experiment.
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{France: \XFrAreas{} areas = \XFrTrain{} for training + \XFrTest{} for testing}
+\scriptsize
+\textbf{Training (\XFrTrain{} areas, \XFrTrainZones{} communes; number of communes in brackets, $^*$ = area of Part 1):}\\
+Toulouse (360), Amiens (310), Besan\c{c}on (274), Dijon (273), Paris$^*$ (239), Reims (195), Caen (188),
+Strasbourg$^*$ (183), Clermont-Ferrand (174), Beauvais (169), Nancy (153), Rennes$^*$ (132), Lyon$^*$ (126),
+Montpellier (123), Limoges (120), Bourges (114), \'Evreux (108), Perpignan (105), Bordeaux$^*$ (102),
+Tours$^*$ (102), Grenoble$^*$ (92), Le Havre (90), Poitiers (89), Niort (86), Colmar (84), Angers$^*$ (77),
+Annecy$^*$ (76), Nantes$^*$ (76), Nice (74), Laval (72), Brest (70), Mulhouse (69), Chamb\'ery$^*$ (68),
+Montauban (68), Saint-\'Etienne (66), La Rochelle (58), Quimper (58), Marseille (56), B\'eziers (53),
+Valence (52), Dunkerque (50), La Roche-sur-Yon (49), Valenciennes (43), Vannes (42), Bayonne (31),
+Cholet (25), Saint-Nazaire (25), Avignon (21), Toulon (19).
+
+\vspace{3mm}
+\textbf{Test (\XFrTest{} areas, \XFrTestZones{} communes), never used to train or to choose anything:}\\
+Metz (190), Pau (171), Le Mans (148), Rouen (146), Arras (113), Lille (93), N\^imes (91),
+Cherbourg-en-Cotentin (85), Orl\'eans (59), Lorient (25).
+
+\vspace{3mm}
+\normalsize
+\take{Source: INSEE \emph{base flux de mobilit\'e domicile--travail} 2023 (all of France). Zones = communes.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Mexico: \XMxAreas{} metros = \XMxTrain{} for training + \XMxTest{} for testing}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Training (\XMxTrain{} metros, \XMxTrainZones{} municipalities)}\\[1mm]
+\scriptsize
+\begin{tabular}{lr@{\hspace{6mm}}lr}
+Valle de M\'exico & 76 & Querétaro & 8\\
+M\'erida & 56 & Aguascalientes & 6\\
+Puebla & 39 & Tuxtla Guti\'errez & 6\\
+Monterrey & 18 & Colima & 5\\
+Toluca & 16 & Valladolid & 5\\
+Guadalajara & 10 & C\'ordoba & 4\\
+Orizaba & 10 & Santa Mar\'ia Huatulco & 4\\
+Pachuca & 10 & Zacatecas & 4\\
+\end{tabular}\\[1mm]
+{\color{soft} The 5 metros of Part~1 are all here.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Test (\XMxTest{} metros, \XMxTestZones{} municipalities)}\\[1mm]
+\scriptsize
+\begin{tabular}{lr@{\hspace{6mm}}lr}
+Oaxaca de Ju\'arez & 38 & Tehuac\'an & 5\\
+Xalapa & 12 & Tlaxiaco & 5\\
+Apizaco & 9 & Miahuatl\'an & 5\\
+San Luis Potos\'i & 9 & Frontera & 4\\
+Cuernavaca & 7 & Minatitl\'an & 4\\
+ & & Morelia & 4\\
+\end{tabular}\\[1mm]
+{\color{soft} Never seen by any model during training or while choosing our model.}
+\end{column}
+\end{columns}
+\take{Source: INEGI Census 2020, extended questionnaire (municipality of work), all 32 states.
+Zones = municipalities. Numbers = municipalities per metro.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Four experiments: who is trained on what, and who is graded on what}
+\centering\small
+\begin{tabular}{L{7mm}L{40mm}L{34mm}L{44mm}}
+\toprule
+ & \textbf{train on} & \textbf{test on} & \textbf{question}\\
+\midrule
+E1 & \XFrTrain{} French areas & \XFrTest{} French test areas & Is the model good where it was trained?\\
+E2 & \XFrTrain{} French areas & \XMxTest{} Mexican test metros & With \emph{no} Mexican data at all?\\
+\rowcolor{teal!10}
+E3 & \XFrTrain{} French areas + \XMxTrain{} Mexican metros & \XMxTest{} Mexican test metros &
+  \textbf{Main question}: the realistic use, with the Mexican data we have\\
+E4 & \XMxTrain{} Mexican metros only & \XMxTest{} Mexican + \XFrTest{} French & Is France needed at all? And
+  the other way round?\\
+\bottomrule
+\end{tabular}
+\vspace{4mm}
+\begin{itemize}
+\item Every model (ours and the 7 competitors) gets the same training cities and the same inputs.
+\item Score: \textbf{CPC} (share of commuters put in the right place, 1 = perfect), and CPC \textbf{between
+  zones only} (ignores people who work in their own municipality; the hard part).
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Only one model is ours. How we chose its final version (without peeking)}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig15_dev_variants.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+\item We tried 6 versions of our model (SF-DC), e.g.\ with/without the \textbf{absolute size} of the
+  zones, and with/without \textbf{half of the training steps on Mexican metros}.
+\item Graded by 4-fold cross-validation on the \XMxTrain{} \textbf{training} metros only
+  (train on 12, predict 4, rotate).
+\item Winner: version \textbf{\XSelected} (absolute size everywhere + half of the steps on Mexico):
+  CPC \XDevVone{} $\to$ \textbf{\XDevSel}, between zones \XDevVoneOff{} $\to$ \textbf{\XDevSelOff}.
+\item This version is frozen and called \textcolor{ours}{\textbf{Ours (SF-DC v3)}} from now on.
+\item For reference (pink bars), the best competitor in this cross-validation was \XDevBestBase{}: \XDevBestBaseCPC{}.
+\end{itemize}
+\end{column}
+\end{columns}
+\take{The test metros were not loaded during this step.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Results at a glance}
+\centering
+\includegraphics[width=0.95\textwidth]{fig13_ext_overview.pdf}
+\take{\textbf{With Mexican training data (E3, E4) our model is clearly the best in Mexico}, especially for
+flows \emph{between} municipalities. In France (E1) it ties with Deep Gravity; with no Mexican data (E2)
+GBM is better on all flows.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Main result (E3): Mexico, trained on France + \XMxTrain{} Mexican metros}
+\centering
+\includegraphics[width=0.95\textwidth]{fig14_ext_E3_MX.pdf}
+\small
+\begin{itemize}
+\item \textcolor{ours}{\textbf{Ours: CPC \XThreeOurs}} vs best competitor \XThreeBest{} \XThreeBestCPC{}
+  (\XThreeGain{} points).
+\item \textbf{Between municipalities: \XThreeOursOff{} vs \XThreeBestOff} (\XThreeBestOffName),
+  \textbf{\XThreeGainOff{} points}: ours is the only model that gets the commuting between municipalities right.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{E3 metro by metro: ours is the best in \XThreeWins{} of \XThreeN{} test metros}
+\centering
+\includegraphics[width=0.95\textwidth]{fig14_ext_E3_cities.pdf}
+\small
+Only exception: San Luis Potos\'i, where Deep Gravity (0.957) and GBM + multi-scale (0.944) beat ours
+(0.928). Between zones ours wins \XThreeWinsOff{} of \XThreeN.
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{What the predicted flows look like (a test metro, E3)}
+\centering
+\includegraphics[width=\textwidth]{fig16_map_Oaxaca_de_Juarez.pdf}\\
+\small Oaxaca de Ju\'arez, the largest test metro (38 municipalities). Lines = 30 largest flows between
+municipalities; dot size = workers who stay in their municipality.
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Why ours wins in Mexico once it sees Mexican metros}
+\begin{itemize}
+\item In Mexico \textbf{most people work in their own municipality} (municipalities are large). How many stay
+  depends on the \emph{absolute} size of the municipality: a big municipality keeps most of its workers.
+\item Ours has a \textbf{separate own-zone term}. In version v3 all its parts also see the \emph{absolute}
+  population and area of the zones and the distance in km (Part~1 used only relative quantities). It learns
+  ``how many stay'' from the Mexican training metros, and the rest of the model distributes the others among
+  destinations.
+\item The competitors treat the own zone as just another destination. They get the large own-zone flow
+  roughly right (high CPC on all flows) but \textbf{spread the remaining commuters badly} (low CPC between
+  zones: 0.50--0.63 vs \XThreeOursOff).
+\item Gravity and Radiation have one or two parameters: they cannot adapt to Mexican municipalities.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{The other experiments, honestly}
+\small
+\begin{tabular}{L{22mm}L{48mm}L{70mm}}
+\toprule
+\textbf{experiment} & \textbf{winner} & \textbf{what it means}\\
+\midrule
+E1 France $\to$ France & Deep Gravity + multi-scale \XOneBestCPC; ours \XOneOurs{} (best in \XOneWins{} of \XOneN{} areas) &
+  A tie within 0.7 points. In France every learned model is good.\\
+E2 France $\to$ Mexico (no Mexican data) & GBM \XTwoBestCPC; ours \XTwoOurs. Between zones: \textbf{ours \XTwoOursOff}
+  vs \XTwoBestOff & Without Mexican data GBM guesses the own-zone share better; ours still distributes the
+  commuters between municipalities best.\\
+E4 Mexico $\to$ Mexico & \textbf{ours \XFourOurs} (between \XFourOursOff); Deep Gravity \XFourBestCPC{}
+  (between \XFourBestOff) & Ours wins even when \emph{all} models are trained on the same \XMxTrain{} Mexican metros
+  only $\Rightarrow$ the win is not just ``more Mexican training steps''.\\
+E4 Mexico $\to$ France & Gravity \XFourFRBestCPC; ours \XFourFROurs & 16 small Mexican metros are not enough to learn France.
+  Learning goes well from big to small, not the other way.\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{All numbers: CPC / CPC between zones (mean over test areas)}
+\centering\scriptsize
+\input{tab_ext.tex}\\[3mm]
+\small Bold = best in the column. E4 trains only on Mexico, so the multi-scale versions (which need French
+coarsening) are not run there.
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Summary of Part 2 and limitations}
+\begin{itemize}
+\item \textbf{Main message:} trained on French areas plus the \XMxTrain{} Mexican metros, our model predicts the
+  \XMxTest{} unseen Mexican metros with CPC \textbf{\XThreeOurs} and \textbf{\XThreeOursOff} between
+  municipalities, ahead of all 7 competitors (best \XThreeBestCPC{} / \XThreeBestOff), and it is the best in
+  \XThreeWins{} of \XThreeN{} metros.
+\item France data alone are not enough for Mexico (E2) and Mexican data alone are not enough for France (E4).
+  Once a few Mexican metros are available, France adds little (E3 $\approx$ E4).
+\item \textbf{Limitations}
+  \begin{itemize}
+  \item Large cities whose metro has fewer than 4 municipalities (e.g.\ Tijuana, Le\'on, Ciudad Ju\'arez,
+    Hermosillo) are excluded by the rule: almost all of their commuting stays inside one municipality.
+  \item Many test metros are small (4--5 municipalities), where most workers stay home and CPC is high
+    for every learned model. The between-zone CPC is the more telling number.
+  \item Zones are municipalities: the census gives no finer OD in Mexico.
+  \end{itemize}
+\end{itemize}
+\end{frame}

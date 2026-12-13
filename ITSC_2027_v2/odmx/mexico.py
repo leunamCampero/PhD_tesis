@@ -23,15 +23,21 @@ ZONES = C.MEXICO / "zones_mexico.gpkg"
 FLOWS = C.MEXICO / "flows_mexico_census2020.csv"
 
 
+CENSUS_OD_ALL = C.MEXICO / "census2020_commuting_od_municipal_all.csv"
+CENSUS_MUN_ALL = C.MEXICO / "census2020_municipal_totals_all.csv"
+ZONES_EXT = C.MEXICO / "zones_mexico_ext.gpkg"
+FLOWS_EXT = C.MEXICO / "flows_mexico_census2020_ext.csv"
+
+
 def _state_zip(ent):
-    ab = {"29": "tla"}.get(ent, C.MX_STATES[ent])
+    ab = C.MX_ALL_STATES[ent]
     return C.RAW_INEGI / f"Censo2020_CA_{ab}_csv.zip"
 
 
-def census_tables():
+def census_tables(all_states=False):
     """Municipal totals (population, employed residents) and the commuting OD (persons, expanded)."""
     tots, ods = [], []
-    for ent in C.MX_STATES:
+    for ent in (C.MX_ALL_STATES if all_states else C.MX_STATES):
         with zipfile.ZipFile(_state_zip(ent)) as zf:
             name = [n for n in zf.namelist() if n.lower().startswith("personas")][0]
             with zf.open(name) as fh:
@@ -53,9 +59,9 @@ def census_tables():
         print(ent, len(p), f"{t.population.sum():,.0f} inhabitants")
     tot = pd.concat(tots).fillna(0)
     tot.index.name = "code"
-    tot.to_csv(CENSUS_MUN)
+    tot.to_csv(CENSUS_MUN_ALL if all_states else CENSUS_MUN)
     od = pd.concat(ods)
-    od.to_csv(CENSUS_OD, index=False)
+    od.to_csv(CENSUS_OD_ALL if all_states else CENSUS_OD, index=False)
     return tot, od
 
 
@@ -89,9 +95,10 @@ def _norm(s):
     return re.sub(r"[^a-z]", "", s)
 
 
-def municipal_boundaries(names):
+def municipal_boundaries(names, all_mexico=False):
     """Match OSM admin_level=6 polygons to INEGI municipality codes (INEGI tag if present, else name)."""
-    g = gpd.read_file(C.MEXICO / "osm_admin_4_6_central_mexico.gpkg")
+    g = gpd.read_file(C.MEXICO / ("osm_admin_4_6_all_mexico.gpkg" if all_mexico else
+                                  "osm_admin_4_6_central_mexico.gpkg"))
     states = g[g.admin_level == "4"]
     mun = g[g.admin_level == "6"].copy()
     tag = mun.other_tags.fillna("").str.extract(r'"(?:INEGI:MUNID|ref:INEGI)"=>"(\d+)"')[0]
@@ -158,7 +165,7 @@ def mun_names():
     return pd.DataFrame({"code": m.ent.str.zfill(2) + m.mun.str.zfill(3), "name": m.descrip})
 
 
-def load():
-    z = gpd.read_file(ZONES).to_crs(C.CRS_MX)
-    f = pd.read_csv(FLOWS, dtype={"o": str, "d": str})
+def load(ext=False):
+    z = gpd.read_file(ZONES_EXT if ext else ZONES).to_crs(C.CRS_MX)
+    f = pd.read_csv(FLOWS_EXT if ext else FLOWS, dtype={"o": str, "d": str})
     return z, f

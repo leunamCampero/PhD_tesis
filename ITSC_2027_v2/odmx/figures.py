@@ -10,7 +10,7 @@ from matplotlib.lines import Line2D
 
 from . import config as C
 from .models import ZONE_GROUPS
-from .plotting import COL, MODEL_COLORS, MODEL_ORDER, SHORT, WIDE, panel, save, style
+from .plotting import COL, MODEL_COLORS, MODEL_ORDER, SHORT, WIDE, panel, save, show, style
 
 PRED = C.RESULTS / "predictions"
 OURS = "ScaleFree-DC (ours)"
@@ -82,7 +82,7 @@ def overview_maps(name="fig02_study_areas"):
         O = t["O"]
         ax.scatter(t["xy"][:, 0], t["xy"][:, 1], s=0.5 + 18 * O / O.max(), c="#0072B2" if cc == "FR" else "#D55E00",
                    linewidth=0)
-        nm = city                     # cmr10 has no accented glyphs
+        nm = show(city)
         ax.set_title(f"{nm} ({len(g)})", fontsize=7)
         ax.set_aspect("equal")
     axes[2, 5].text(0.5, 0.5, "France: INSEE 2023\ncommunes (blue)\n\nMexico: Census 2020\nmunicipalities (orange)\n\n"
@@ -130,7 +130,7 @@ def loco_figure(df, name="fig04_france_loco", metric="CPC", metric2="CPC_off"):
         ax.bar(np.arange(len(cities)) + (k - len(ms) / 2 + 0.5) * w, d[metric], w, color=MODEL_COLORS[m],
                label=SHORT.get(m, m))
     ax.set_xticks(np.arange(len(cities)))
-    ax.set_xticklabels(cities, rotation=30, ha="right")
+    ax.set_xticklabels([show(c) for c in cities], rotation=30, ha="right")
     ax.set_ylabel(f"{metric} (held-out city)")
     ax.set_ylim(0.3, 1)
     ax.legend(ncol=7, loc="upper center", bbox_to_anchor=(0.68, 1.27), columnspacing=1.0)
@@ -180,7 +180,7 @@ def mexico_bars(df, name="fig06_mexico_zero_shot", metrics=("CPC", "CPC_off")):
                    label=SHORT.get(m, m), yerr=d.get("CPC_seed_sd") if met == "CPC" else None,
                    error_kw={"lw": 0.5})
         ax.set_xticks(np.arange(len(cities)))
-        ax.set_xticklabels([c.replace("Valle de Mexico", "V. de Mexico") for c in cities], rotation=15)
+        ax.set_xticklabels([show(c).replace("Valle de México", "V. de México") for c in cities], rotation=15)
         ax.set_ylabel({"CPC": "CPC, all flows", "CPC_off": "CPC, between municipalities"}.get(met, met))
         ax.set_ylim(0, 1)
         panel(ax, letter)

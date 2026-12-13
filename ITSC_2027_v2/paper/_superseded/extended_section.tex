@@ -1,0 +1,122 @@
+% Extended study (numbers from tools/report_ext.py -> values.tex)
+The results above rest on 11 French areas and 5 Mexican metros. Because both data sources are national, we
+repeated the study on every area that satisfies one fixed rule, with a training/test split frozen before any
+model was trained.
+
+\subsection{Areas and split}
+\emph{Selection rule.} Municipalities are ranked by the jobs they receive. Going down the ranking, a
+municipality becomes the core of a new area when (i)~it is not inside an accepted area and (ii)~at least
+10{,}000 employed people live in it. The area is the core plus every municipality that sends at least 15\,\%
+of its workers to it, kept as one contiguous block (50\,m tolerance), as for the original areas.
+\emph{Acceptance.} An area is accepted when it has at least 8 communes (France) or 4 municipalities
+(Mexico) and shares less than 10\,\% of its zones with accepted areas. The 11 French areas and the 5 Mexican
+metros of Sections~\ref{sec:data}--\ref{sec:results} are kept unchanged.
+
+The rule gives \XFrAreas{} French areas (\XFrZones{} communes, INSEE 2023) and \XMxAreas{} Mexican metros
+(\XMxZones{} municipalities, Census 2020, all 32 states). A size-paired random draw (seed 2027) holds out
+\XFrTest{} French areas (\XFrTestZones{} communes) and \XMxTest{} Mexican metros (\XMxTestZones{} municipalities)
+for testing (Fig.~\ref{fig:areas_ext}). The remaining \XFrTrain{} French areas and \XMxTrain{} Mexican metros,
+which include the original 16 areas, are used for training.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig12_areas_ext.pdf}
+\caption{Extended study: \XFrAreas{} French areas and \XMxAreas{} Mexican metros, split into training (blue) and
+test (orange) before any experiment.}
+\label{fig:areas_ext}
+\end{figure*}
+
+\subsection{Experiments and model selection}
+We run four experiments with the same eight models and inputs:
+\begin{itemize}
+\item E1: French training areas $\to$ French test areas.
+\item E2: French training areas $\to$ Mexican test metros (zero-shot).
+\item E3: French training areas plus the \XMxTrain{} Mexican training metros $\to$ Mexican test metros. This is the
+  realistic use case and our main experiment.
+\item E4: Mexican training metros only $\to$ both test sets.
+\end{itemize}
+When Mexican metros are in the training set, every learned model receives a country indicator.
+
+The final version of \ours{} was chosen once, by 4-fold cross-validation over the \XMxTrain{} Mexican
+\emph{training} metros (train on the French training areas and 12 Mexican metros, predict the other 4). We
+compared six versions that differ in two respects:
+\begin{itemize}
+\item whether zone sizes and distances enter in absolute terms as well as relative ones;
+\item whether half of the training steps are drawn from Mexican metros.
+\end{itemize}
+The rule was the highest mean CPC. It selected version \XSelected, which adds the absolute log population and
+log area of each zone to all three sub-networks and the distance in km to the pair features, with half of the
+steps on Mexican metros (CPC \XDevVone{} $\to$ \XDevSel; CPC$_{\text{off}}$ \XDevVoneOff{} $\to$ \XDevSelOff{}
+relative to the model of Section~\ref{sec:ours}). The test areas were not loaded during selection.
+
+\begin{table*}[t]
+\caption{Extended study, mean over the test areas: CPC / CPC$_{\text{off}}$. Bold: best in the column.
+E4 trains on Mexico only, so the multi-scale variants (which coarsen French areas) are not run.}
+\label{tab:ext}
+\centering\footnotesize
+\csname @@input\endcsname tables/tab_ext.tex
+\end{table*}
+
+\subsection{Results}
+Table~\ref{tab:ext} and Fig.~\ref{fig:ext_overview} summarise the four experiments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig13_ext_overview.pdf}
+\caption{\ours{}, the best competitor in each experiment, and gravity. Left: CPC; right: CPC between
+different zones.}
+\label{fig:ext_overview}
+\end{figure}
+
+\emph{Mexico with Mexican training data (E3, main result).}
+\begin{itemize}
+\item \ours{} reaches CPC \XThreeOurs{} on the \XMxTest{} unseen Mexican metros, against \XThreeBestCPC{} for
+  the best competitor (\XThreeBest), a gain of \XThreeGain{} points.
+\item On flows between municipalities the gap is \XThreeGainOff{} points: \XThreeOursOff{} against
+  \XThreeBestOff{} (\XThreeBestOffName).
+\item \ours{} is the best model in \XThreeWins{} of \XThreeN{} test metros on both metrics
+  (Fig.~\ref{fig:ext_cities}). The exception is San Luis Potos\'i, where Deep Gravity (0.957) and GBM with
+  multi-scale training (0.944) beat \ours{} (0.928).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig14_ext_E3_cities.pdf}
+\caption{E3: CPC on each Mexican test metro.}
+\label{fig:ext_cities}
+\end{figure}
+
+\emph{Is the gain only more Mexican training?} The selected \ours{} draws half of its training steps from
+Mexican metros, whereas the competitors see the pooled data. E4 removes this difference, because every
+model is trained on the same \XMxTrain{} Mexican metros only. \ours{} still leads, with \XFourOurs{}
+(CPC$_{\text{off}}$ \XFourOursOff) against \XFourBestCPC{} (\XFourBest; CPC$_{\text{off}}$
+\XFourBestOff). E3 and E4 give almost the same score for \ours: once Mexican metros are available, the
+French areas add little.
+
+\emph{Where \ours{} does not win.}
+\begin{itemize}
+\item In France (E1) Deep Gravity, its multi-scale variant and \ours{} are within one point of each other.
+  Deep Gravity with multi-scale training scores \XOneBestCPC{} and \ours{} \XOneOurs{}, which is best in
+  \XOneWins{} of \XOneN{} areas.
+\item Without Mexican data (E2), GBM is best on all flows (\XTwoBestCPC{} vs \XTwoOurs). \ours{} remains best
+  between municipalities (\XTwoOursOff{} vs \XTwoBestOff). The difference therefore lies in the share of workers
+  who stay in their own municipality, which a model trained only on French communes cannot calibrate for Mexican
+  municipalities.
+\item Trained on Mexico and applied to France (E4), gravity is best (\XFourFRBestCPC{} vs \XFourFROurs{} for
+  \ours): 16 mostly small metros are not enough to learn French commuting.
+\end{itemize}
+
+\emph{Interpretation.} Mexican municipalities are large, so most workers stay in their own municipality, and
+how many stay depends on the absolute size of the zone. \ours{} predicts this share with a dedicated own-zone
+term, which in version \XSelected{} sees absolute sizes and is calibrated on the Mexican training metros.
+The remaining workers are then distributed by the destination terms. The competitors score the own zone with
+the same function as any other destination. They get the dominant diagonal roughly right but distribute the
+remaining commuters less well, which explains the large CPC$_{\text{off}}$ gap.
+
+\emph{Limitations of the extension.}
+\begin{itemize}
+\item Large cities whose metro has fewer than four municipalities (e.g.\ Tijuana, Le\'on, Ciudad Ju\'arez,
+  Hermosillo) are excluded by the rule.
+\item Several test metros have only 4--5 municipalities. There CPC is high for every learned model, so
+  CPC$_{\text{off}}$ is the more informative metric.
+\end{itemize}

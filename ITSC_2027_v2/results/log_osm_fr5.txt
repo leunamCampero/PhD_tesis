@@ -1,0 +1,13 @@
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Marseille 894828 458s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Nice 449328 362s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Toulon 380460 313s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Avignon 269497 171s
+Besancon 313871 85s

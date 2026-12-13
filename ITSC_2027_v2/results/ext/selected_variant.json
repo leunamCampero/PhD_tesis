@@ -1,0 +1,21 @@
+{
+ "selected": "v3d",
+ "dev_mean": {
+  "CPC": {
+   "Ours v1": 0.9257,
+   "Ours v3a": 0.9253,
+   "Ours v3b": 0.928,
+   "Ours v3c": 0.9262,
+   "Ours v3d": 0.9307,
+   "Ours v3e": 0.9235
+  },
+  "CPC_off": {
+   "Ours v1": 0.7517,
+   "Ours v3a": 0.753,
+   "Ours v3b": 0.7606,
+   "Ours v3c": 0.7476,
+   "Ours v3d": 0.7761,
+   "Ours v3e": 0.7431
+  }
+ }
+}

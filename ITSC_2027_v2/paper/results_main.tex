@@ -1,0 +1,153 @@
+% Main results: 59 French areas, 27 Mexican metros (numbers from tools/report_ext.py -> values.tex)
+
+\subsection{Model selection}
+In the cross-validation over the \XMxTrain{} Mexican training metros (Fig.~\ref{fig:dev}), every version of \ours{}
+was ahead of the best baseline (\XDevBestBase, \XDevBestBaseCPC). The selected version \XSelected{} adds absolute
+zone size and draws half of the training cities from Mexico. It raised the mean CPC from \XDevVone{} (pilot
+version) to \XDevSel{}, and CPC$_{\text{off}}$ from \XDevVoneOff{} to \XDevSelOff. It is frozen and used, unchanged, in
+all experiments below.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig15_dev_variants.pdf}
+\caption{Model selection: mean CPC of six versions of \ours{} (blue; dark: selected) and of four baselines (pink)
+in 4-fold cross-validation over the \XMxTrain{} Mexican training metros. No test area is used.}
+\label{fig:dev}
+\end{figure}
+
+\subsection{Overview}
+Table~\ref{tab:ext} and Fig.~\ref{fig:ext_overview} summarise the four experiments.
+\begin{itemize}
+\item With Mexican training data (E3, E4), \ours{} is clearly the most accurate model in Mexico, above all for
+  flows between municipalities.
+\item In France (E1) it is within one point of Deep Gravity.
+\item Without any Mexican flow (E2), GBM is better on all flows.
+\end{itemize}
+
+\begin{table*}[!t]
+\caption{Mean over the test areas: CPC / CPC$_{\text{off}}$. Bold: best in the column. E4 trains on Mexico only,
+so the multi-scale variants (which coarsen French areas) are not run.}
+\label{tab:ext}
+\centering\footnotesize
+\csname @@input\endcsname tables/tab_ext.tex
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig13_ext_overview.pdf}
+\caption{\ours{}, the best baseline of each experiment (name inside the bar) and gravity. Left: CPC; right:
+CPC between different zones.}
+\label{fig:ext_overview}
+\end{figure*}
+
+\subsection{Mexico with Mexican training data (E3, main result)}
+\begin{itemize}
+\item \ours{} reaches CPC \XThreeOurs{} on the \XMxTest{} unseen Mexican metros (Fig.~\ref{fig:e3}), against
+  \XThreeBestCPC{} for the best baseline (\XThreeBest), a gain of \XThreeGain{} points.
+\item Between municipalities the gap is \XThreeGainOff{} points: \XThreeOursOff{} against \XThreeBestOff{}
+  (\XThreeBestOffName).
+\item \ours{} is the best model in \XThreeWins{} of \XThreeN{} test metros on both metrics (Fig.~\ref{fig:e3cities}).
+  The exception is San Luis Potos\'i, where Deep Gravity (0.957) and GBM with multi-scale training (0.944) beat
+  \ours{} (0.928).
+\end{itemize}
+Fig.~\ref{fig:map_oax} shows the predicted flows in the largest test metro, Oaxaca de Ju\'arez. On pairs of
+different municipalities, the correlation of $\log(1+T)$ is 0.88 for \ours{}, 0.85 for GBM with multi-scale
+training and 0.77 for Deep Gravity (Fig.~\ref{fig:scatter_ext}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig14_ext_E3_MX.pdf}
+\caption{E3, trained on the French training areas and the \XMxTrain{} Mexican training metros, tested on the \XMxTest{}
+Mexican test metros. Bars: mean; dots: test metros. Left: CPC; right: CPC between municipalities.}
+\label{fig:e3}
+\end{figure*}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig14_ext_E3_cities.pdf}
+\caption{E3: CPC on each Mexican test metro.}
+\label{fig:e3cities}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig16_map_Oaxaca_de_Juarez.pdf}
+\caption{Oaxaca de Ju\'arez (38 municipalities, test metro, E3): the 30 largest flows between municipalities,
+observed (Census 2020) and predicted. Points: municipality centroids, sized by workers.}
+\label{fig:map_oax}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig20_ext_scatter.pdf}
+\caption{E3: observed vs.\ predicted flows between different municipalities, all \XMxTest{} test metros pooled.}
+\label{fig:scatter_ext}
+\end{figure*}
+
+\subsection{Why \ours{} wins in Mexico}
+\textbf{In short:}
+\begin{enumerate}
+\item \XMxSelf{} of Mexican workers work in their own municipality, so this share dominates the score.
+\item \ours{} has a separate own-zone term that sees absolute zone size and is calibrated on the Mexican
+  training metros.
+\item It spreads the remaining workers with inputs that are reliable in both countries: distance, intervening
+  population, census and minor roads.
+\end{enumerate}
+The baselines treat the own zone like any other destination. They also read OSM groups that are mostly
+unmapped in Mexico.
+
+The decisive quantity is the share of workers who stay in their own municipality (\XMxSelf{} on average,
+Fig.~\ref{fig:countries}b). Fig.~\ref{fig:selfshare} compares it, metro by metro, with its prediction.
+\begin{itemize}
+\item Trained on France only (E2), \ours{} under-predicts it by \XSelfErrOursTwo{} points on average. GBM with
+  multi-scale training errs by \XSelfErrGbmmsTwo{} points and Deep Gravity by \XSelfErrDgTwo.
+\item With the Mexican training metros (E3), the error of \ours{} falls to \XSelfErrOursThree{} points, against
+  \XSelfErrGbmmsThree{} for GBM with multi-scale training and \XSelfErrDgThree{} for Deep Gravity. Its dedicated
+  own-zone term, which now sees absolute size, is calibrated on Mexican municipalities.
+\item The remaining workers are then distributed by the attraction and deterrence terms. This is why the gain
+  is largest between municipalities.
+\end{itemize}
+Mexican training data helps \ours{} far more than the baselines (Fig.~\ref{fig:with_mx}): its
+CPC$_{\text{off}}$ rises from \XTwoOursOff{} to \XThreeOursOff. Deep Gravity gains a few points and GBM loses some.
+The trees mix French and Mexican pairs, whose relation between size, distance and flows is very different.
+
+\emph{Is the gain only more Mexican training?} The selected \ours{} draws half of its training steps from
+Mexican metros, whereas the baselines see the pooled data. E4 removes this difference, because every model is
+trained on the same \XMxTrain{} Mexican metros only. \ours{} still leads, with \XFourOurs{} (CPC$_{\text{off}}$ \XFourOursOff)
+against \XFourBestCPC{} (\XFourBest; CPC$_{\text{off}}$ \XFourBestOff). E3 and E4 give almost the same score for \ours:
+once Mexican metros are available, the French areas add little.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig19_ext_selfshare.pdf}
+\caption{Share of workers who stay in their own municipality, observed vs.\ predicted, per Mexican test metro.
+(a) Trained on France only (E2); (b) France plus Mexican training metros (E3).}
+\label{fig:selfshare}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig18_ext_with_mexico.pdf}
+\caption{CPC between municipalities on the Mexican test metros: trained on France only (E2, dot) and with the
+\XMxTrain{} Mexican training metros (E3, arrow).}
+\label{fig:with_mx}
+\end{figure}
+
+\subsection{Where \ours{} does not win}
+\begin{itemize}
+\item \emph{France (E1).} \ours{} and the two Deep Gravity versions are within 3 points of each other in every
+  test area (Fig.~\ref{fig:e1cities}). Deep Gravity with multi-scale training scores \XOneBestCPC{} and \ours{}
+  \XOneOurs, which is best in \XOneWins{} of \XOneN{} areas.
+\item \emph{Mexico without Mexican data (E2).} GBM is best on all flows (\XTwoBestCPC{} vs \XTwoOurs). \ours{}
+  remains best between municipalities (\XTwoOursOff{} vs \XTwoBestOff). The difference lies in the own-zone share,
+  which a model trained only on French communes cannot calibrate for Mexican municipalities.
+\item \emph{France from Mexican data only (E4).} Gravity is best (\XFourFRBestCPC{} vs \XFourFROurs{} for \ours):
+  \XMxTrain{} mostly small metros are not enough to learn French commuting.
+\end{itemize}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig14_ext_E1_cities.pdf}
+\caption{E1: CPC on each French test area (trained on the \XFrTrain{} French training areas).}
+\label{fig:e1cities}
+\end{figure}

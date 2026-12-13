@@ -1,0 +1,8 @@
+Lille 833541 650s
+Valenciennes 219623 482s
+Dunkerque 228893 399s
+Arras 203875 480s
+Amiens 514381 279s
+Beauvais 228469 221s
+Rouen 458884 261s
+Le Havre 262868 242s

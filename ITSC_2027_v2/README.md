@@ -1,9 +1,16 @@
 # ITSC 2027 (v2) — Commuting OD matrices for Mexican cities from OpenStreetMap and the census
 
 Mexico has very few origin–destination (OD) matrices. This project trains OD models where the matrix is
-known (**11 French urban areas**, INSEE 2023 commuting flows) and tests them where it is scarce (**5 Mexican
-metropolitan zones**). Only the census and OpenStreetMap are used as inputs. The Mexican ground truth is
-the **INEGI Census 2020** municipal commuting matrix, plus **EOD 2017** for the Valle de México.
+known and tests them on Mexican metros never used for training. The inputs are only the census and
+OpenStreetMap. The data are:
+* **59 French urban areas**, from the INSEE 2023 commuting flows;
+* **27 Mexican metros**, from the INEGI Census 2020 municipal commuting matrix, all 32 states.
+
+The split was frozen before any model ran:
+* **training:** 49 French areas and 16 Mexican metros;
+* **test:** 10 French areas and 11 Mexican metros.
+
+The first (pilot) study, with 11 French areas and 5 Mexican metros, is kept as a secondary result.
 
 ```
 France (OD known)            Mexico (OD unknown)
@@ -15,7 +22,48 @@ INSEE flows + census + OSM   census O_i + OSM
                                          graded against Census 2020 and EOD 2017
 ```
 
-## Main results (mean CPC = share of commuters predicted correctly; 1 = perfect)
+## Main results: 59 French areas, 27 Mexican metros
+
+Both data sources are national, so the study was repeated on **every** area that satisfies one fixed rule:
+* **France:** 59 areas (6,410 communes).
+* **Mexico:** 27 metros (379 municipalities).
+
+The split was frozen in `results/split_ext.json` before any model ran:
+* **training:** 49 French areas and 16 Mexican metros, including the 16 original areas;
+* **test:** 10 French areas and 11 Mexican metros.
+
+The final version of our model (SF-DC v3 = variant `v3d`) was chosen by 4-fold cross-validation over the 16 Mexican
+**training** metros only. It differs from Part 1 in two ways:
+* zones enter with their absolute size;
+* half of the training steps are drawn from Mexican metros.
+
+| Experiment | trained on | tested on | Ours (SF-DC v3) CPC / between zones | best competitor |
+|---|---|---|---|---|
+| E1 | 49 FR | 10 FR | 0.830 / 0.751 | Deep Gravity + multi-scale 0.837 / 0.767 |
+| E2 | 49 FR | 11 MX | 0.834 / **0.586** | GBM **0.911** / 0.572 |
+| **E3 (main)** | 49 FR + 16 MX | 11 MX | **0.961 / 0.832** | GBM + multi-scale 0.921, Deep Gravity + multi-scale 0.626 between |
+| E4 | 16 MX | 11 MX | **0.963 / 0.838** | Deep Gravity 0.933 / 0.577 |
+| E4 | 16 MX | 10 FR | 0.663 / 0.566 | Gravity **0.749 / 0.636** |
+
+In E3, ours is the best model on 10 of the 11 Mexican test metros; the exception is San Luis Potosí. Without Mexican
+training data (E2), GBM is better on all flows.
+
+To reproduce:
+
+```bash
+python tools/select_france_areas.py && python tools/step_france_ext.py      # areas_ext.json, flows, zones
+python tools/step_mexico_census_all.py && python tools/probe_mx_admin_all.py && python tools/select_mexico_metros.py
+python tools/make_split.py
+python tools/step_osm_ext.py FR ; python tools/step_osm_ext.py MX           # OSM features (hours)
+python tools/run_ext.py dev variants=v1 tag=_v1   # ... one per variant, plus variants=none models=... tag=_base
+python tools/run_ext.py select
+python tools/run_ext.py E1 ; python tools/run_ext.py E2 ; python tools/run_ext.py E3 ; python tools/run_ext.py E4
+python tools/report_ext.py                        # figures 12-16, values.tex, paper/tables/tab_ext.tex
+```
+Raw data: `bash tools/download_extension.sh` (all 32 INEGI state files and 14 more Geofabrik regions).
+Slides: `slides/ext_data.tex`, `slides/ext_results.tex` (main study) and `slides/pilot_appendix.tex`. Paper: `paper/results_main.tex` and `paper/pilot_section.tex`.
+
+## Pilot study results: 11 French areas, 5 Mexican metros (mean CPC = share of commuters predicted correctly; 1 = perfect)
 
 | Model | France LOCO | Mexico, census (zero-shot) | between municipalities | EOD 2017, between |
 |---|---|---|---|---|
@@ -23,9 +71,9 @@ INSEE flows + census + OSM   census O_i + OSM
 | Gravity | 0.771 | 0.548 | 0.496 | 0.578 |
 | GAT (graph attention) | 0.742 | 0.373 | 0.379 | 0.581 |
 | Deep Gravity | 0.838 | 0.586 | 0.528 | 0.662 |
-| Deep Gravity + our multi-scale training | 0.840 | 0.625 | 0.547 | **0.684** |
+| Deep Gravity + multi-scale training | 0.840 | 0.625 | 0.547 | **0.684** |
 | GBM | 0.800 | 0.763 | 0.603 | 0.649 |
-| GBM + our multi-scale training | 0.820 | **0.853** | **0.697** | 0.639 |
+| GBM + multi-scale training | 0.820 | **0.853** | **0.697** | 0.639 |
 | **SF-DC (ours)** | **0.854** | 0.686 | 0.569 | 0.587 |
 
 How to read this:

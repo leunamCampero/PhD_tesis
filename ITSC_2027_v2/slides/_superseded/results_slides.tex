@@ -35,7 +35,7 @@ on average (Deep Gravity \FRbestBaseCPC, classic gravity \FRgravCPC), and is the
 \begin{itemize}
 \item Every model loses accuracy when crossing the Atlantic. Ours (\MXoursCPC) beats Deep Gravity
   (\MXdgCPC), the graph network and gravity/radiation.
-\item \textbf{Best in Mexico: GBM with our multi-scale training, \MXgbmmsCPC} (\MXgbmmsCPCoff{} between
+\item \textbf{Best in Mexico: GBM (a competitor) trained with our multi-scale scheme, \MXgbmmsCPC} (\MXgbmmsCPCoff{} between
   municipalities). Our training scheme adds \textbf{+\MXgbmmsGain{} points} to GBM.
 \end{itemize}
 \end{frame}
@@ -75,7 +75,7 @@ between municipalities (width $\propto$ flow). All predictions use \textbf{no Me
 \centering
 \includegraphics[width=\textwidth]{fig07_map_Guadalajara.pdf}\\[1mm]
 {\small All models get the Zapopan--Guadalajara--Tlaquepaque core. Between municipalities: ours 0.60,
-Deep Gravity 0.52, GBM + our multi-scale training 0.79.}
+Deep Gravity 0.52, GBM + multi-scale 0.79.}
 \end{frame}
 
 \begin{frame}{What the predictions look like: Valle de M\'exico (76 municipalities)}
@@ -122,6 +122,9 @@ small flows (tens of workers) are noisy for every model.}
 \end{column}
 \end{columns}
 \end{frame}
+
+% ================================================================================================
+\input{explain_wins.tex}
 
 % ================================================================================================
 \begin{frame}{Summary of all models}

@@ -1,0 +1,263 @@
+% ================================================================================================
+\begin{frame}{Our model, SF-DC, in six characteristics}
+{\small \textbf{SF-DC} = \textbf{S}cale-\textbf{F}ree \textbf{D}estination \textbf{C}hoice: a small neural
+model, written by us, trained on the \XFrTrain{} French and \XMxTrain{} Mexican training areas.}
+\vspace{1mm}
+
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{0.3cm}L{3.5cm}L{5.4cm}L{4.9cm}}
+\toprule
+ & \textbf{Characteristic} & \textbf{In plain words} & \textbf{Why it should help}\\
+\midrule
+\textbf{1} & destination choice & each worker of zone $i$ ``chooses'' a workplace; shares add up to 100\,\% and
+  are multiplied by the census workers $O_i$ & the number of commuters leaving each zone is always right\\
+\textbf{2} & three separate parts & attraction of $j$, distance penalty, stay-in-my-zone bonus (3 small networks)
+  & the model does not have to discover this structure; a few dozen training cities are enough\\
+\textbf{3} & people in between & how many people live closer to $i$ than $j$ (idea of the radiation model)
+  & a far zone with many jobs closer to home gets fewer workers\\
+\textbf{4} & relative \emph{and} absolute inputs & each zone described relative to its own city (share of the
+  city, density vs.\ the city); \textbf{new in v3}: also its absolute population and area, and the distance in km
+  & a city mapped 10$\times$ less in OSM looks the same; the absolute size tells how many workers stay home\\
+\textbf{5} & coverage check & an OSM group is used only if Mexico has $1/3$ to $3\times$ as much of it per
+  inhabitant as France & the model never relies on what is not mapped in Mexico\\
+\textbf{6} & multi-scale training & each French area is also shown with big merged ``Mexico-like'' zones
+  & the model sees zones as big as Mexican municipalities during training\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\small Plus: half of the training steps on Mexican metros (v3), and 3 copies trained with different random seeds,
+averaged. Characteristics 5 and 6 can be given to any model (we give 6 to GBM and Deep Gravity too).
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Only one model is ours: SF-DC. Here is how it is built}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, node distance=4mm and 7mm,
+  net/.style={draw, rounded corners=2pt, fill=green!12, align=center, minimum width=21mm, minimum height=9mm},
+  inp/.style={draw, rounded corners=2pt, fill=blue!7, align=center, text width=24mm, minimum height=8mm},
+  a/.style={-{Stealth}, thick}]
+\node[inp] (zj) {destination $j$\\ (census + OSM,\\ relative + size)};
+\node[inp, below=of zj] (pij) {pair $i\to j$\\ distance (relative, km),\\ people in between};
+\node[inp, below=of pij] (zi) {home zone $i$\\ (census + OSM,\\ relative + size)};
+\node[net, right=of zj] (A) {network A\\ \textbf{attraction}};
+\node[net, right=of pij] (F) {network F\\ \textbf{distance penalty}};
+\node[net, right=of zi] (S) {network S\\ \textbf{stay bonus}\\ (only if $j=i$)};
+\node[circle, draw, fill=orange!15, right=6mm of F, inner sep=1pt] (sum) {$+$};
+\node[right=1mm of sum, align=center] (U) {score\\ $U_{ij}$};
+\node[draw, rounded corners=2pt, fill=orange!12, align=center, below=5mm of S] (sm)
+  {softmax over all $j$\\ $\Rightarrow$ shares $p_{j|i}$ (sum 100\,\%)};
+\node[draw, rounded corners=2pt, fill=gray!10, align=center, left=5mm of sm] (out)
+  {$\times\,O_i$ (census workers)\\ $\Rightarrow$ flows $\widehat T_{ij}$};
+\draw[a] (zj) -- (A); \draw[a] (pij) -- (F); \draw[a] (zi) -- (S);
+\draw[a, dashed, teal] (zi.east) to[out=30, in=210] (F.south west);
+\draw[a] (A) -| (sum); \draw[a] (F) -- (sum); \draw[a] (S) -| (sum);
+\draw[a] (U.south) |- (sm.east); \draw[a] (sm) -- (out);
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{soft} each network: 2 layers of 32 neurons; $\approx$5\,000 numbers learned in total}
+\end{column}
+\begin{column}{0.42\textwidth}
+\scriptsize
+\textbf{Names you will see in the results}\\[1mm]
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{L{2.3cm}L{3.3cm}}
+\toprule
+\textbf{Ours (SF-DC)} & \textbf{our model}, the one on the left. The only one we propose.\\
+\midrule
+GBM + multi-scale, Deep Gravity + multi-scale & \textbf{competitors}, not our model. We trained them with
+  our multi-scale data (char.\ 6) to check that this trick alone does not explain our results.\\
+\midrule
+Ours v1, v3a \ldots{} v3e & \textbf{versions of SF-DC}, compared once to choose the final one (v3d $=$
+  ``Ours (SF-DC v3)''). Not separate models.\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\small
+On the \XMxTest{} new Mexican metros (E3), our model is the best: \textbf{\XThreeOurs} (best competitor
+\XThreeBestCPC).
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{How many cities for training and how many for testing: four experiments}
+\centering\small
+\begin{tabular}{L{7mm}L{40mm}L{34mm}L{44mm}}
+\toprule
+ & \textbf{train on} & \textbf{test on} & \textbf{question}\\
+\midrule
+E1 & \XFrTrain{} French areas & \XFrTest{} French test areas & Is the model good where it was trained?\\
+E2 & \XFrTrain{} French areas & \XMxTest{} Mexican test metros & With \emph{no} Mexican data at all?\\
+\rowcolor{teal!10}
+E3 & \XFrTrain{} French areas + \XMxTrain{} Mexican metros & \XMxTest{} Mexican test metros &
+  \textbf{Main question}: the realistic use, with the Mexican data we have\\
+E4 & \XMxTrain{} Mexican metros only & \XMxTest{} Mexican + \XFrTest{} French & Is France needed at all? And
+  the other way round?\\
+\bottomrule
+\end{tabular}
+\vspace{3mm}
+\begin{itemize}
+\item In total: \textbf{\XFrAreas{} French areas} (\XFrTrain{} train + \XFrTest{} test) and \textbf{\XMxAreas{}
+  Mexican metros} (\XMxTrain{} train + \XMxTest{} test). The test areas are the same in every experiment.
+\item Every model (ours and the 7 competitors) gets the same training areas and the same inputs.
+\item ``Multi-scale'' models see each French training area twice (communes + merged ``Mexico-like'' zones):
+  \XFrTrain{} areas $\Rightarrow$ 98 French matrices. Still \XFrTrain{} areas.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Our model as a picture: every worker chooses a workplace}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\tiny}, scale=0.8]
+\node[circle, fill=ours!70, text=white, minimum size=9mm] (i) at (0,0) {$i$};
+\node[below=1mm of i] {home zone};
+\node[circle, fill=warm!70, minimum size=7mm] (a) at (3.2,1.5) {};
+\node[circle, fill=warm!70, minimum size=5mm] (b) at (3.4,0) {};
+\node[circle, fill=warm!70, minimum size=5mm] (c) at (3.0,-1.5) {};
+\draw[-{Stealth}, line width=5.4pt, warm!60] (i) -- (a);
+\draw[-{Stealth}, line width=1.8pt, warm!60] (i) -- (b);
+\draw[-{Stealth}, line width=0.6pt, warm!60] (i) -- (c);
+\draw[-{Stealth}, line width=4.2pt, warm!60] (i) to[out=200, in=160, looseness=12] (i);
+\node[right=1mm of a, align=left] {big job centre, close\\ \textbf{45\,\%}};
+\node[right=1mm of b, align=left] {small zone, close\\ \textbf{15\,\%}};
+\node[right=1mm of c, align=left] {far away\\ \textbf{5\,\%}};
+\node[align=center] at (-1.7,1.0) {stay in\\ my zone\\ \textbf{35\,\%}};
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{soft} toy example: where the workers living in zone $i$ go (arrow width = share)}
+\end{column}
+\begin{column}{0.54\textwidth}
+\small
+\textbf{Score} of workplace $j$ for a worker living in $i$:
+\[
+\begin{aligned}
+U_{ij} = \;& a(z_j) && \text{attraction of } j\\
+ -\;& f(d_{ij},\, s_{ij},\, z_i) && \text{distance penalty}\\
+ +\;& \mathbb 1_{i=j}\, s(z_i) && \text{stay-in-my-zone bonus}
+\end{aligned}
+\]
+{\scriptsize ($s_{ij}$: people living closer to $i$ than $j$)}\\[1mm]
+\textbf{Share} going to $j$: \quad $p_{j|i}=\dfrac{e^{U_{ij}}}{\sum_k e^{U_{ik}}}$\\[1mm]
+\textbf{Flow}: \quad $\widehat T_{ij}=O_i\,p_{j|i}$\\
+{\scriptsize ($O_i$ = workers living in $i$, from the census)}
+\vspace{1mm}
+\begin{itemize}\small
+\item attraction, penalty and bonus are 3 \textbf{small neural networks} (2 layers, 32 units);
+\item they read each zone \textbf{relative to its city} (share of the city's population, density vs.\ the
+  city), distance relative to the city size, and (v3) the \textbf{absolute} zone size and distance in km.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{Training: what the model sees and how it learns}
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, node distance=4mm and 6mm]
+\node[box=blue!8, text width=34mm] (in) {\textbf{inputs per zone}\\ census: population, workers $O_i$\\
+  OSM: kept feature groups\\ area, core city or not};
+\node[box=blue!8, text width=34mm, below=of in] (pair) {\textbf{inputs per pair}\\ distance $d_{ij}$ (OSM centroids)\\
+  people living in between};
+\node[box=green!10, text width=30mm, right=12mm of in, yshift=-7mm] (m) {\textbf{model}\\ 3 small networks\\ $\Rightarrow$ $p_{j|i}$};
+\node[box=orange!12, text width=34mm, right=12mm of m] (pred) {\textbf{predicted shares}\\ where the workers\\ of $i$ go};
+\node[box=gray!10, text width=34mm, below=of pred] (obs) {\textbf{observed} flows $T_{ij}$\\ INSEE (France) +\\ Census 2020 (Mexico)};
+\node[box=red!8, text width=30mm, below=of m, yshift=-6mm] (loss) {\textbf{error}: how unlikely\\ the observed flows are\\ (likelihood)};
+\draw[-{Stealth}, thick] (in) -- (m); \draw[-{Stealth}, thick] (pair) -- (m);
+\draw[-{Stealth}, thick] (m) -- (pred); \draw[-{Stealth}, thick] (pred) -- (loss); \draw[-{Stealth}, thick] (obs) -- (loss);
+\draw[-{Stealth}, thick, dashed, red!70] (loss) -- node[left]{adjust} (m);
+\end{tikzpicture}
+
+\vspace{2mm}
+\small
+\begin{itemize}
+\item \textbf{Training data (main experiment E3)}: the \XFrTrain{} French training areas, each at two zonings ---
+  communes, and big ``Mexico-like'' zones made by merging communes (multi-scale) --- plus the \XMxTrain{} Mexican
+  training metros.
+\item 1500 steps; at each step 3 areas (on average half of them Mexican) and 64 home zones are drawn at random; 3 copies
+  trained and averaged.
+\item \textbf{The \XMxTest{} Mexican test metros are never used}: for them the model only receives the census and
+  OSM inputs.
+\end{itemize}
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{The competitors in one line each}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.2cm}L{5.5cm}L{2.5cm}L{3.6cm}}
+\toprule
+\textbf{Model} & \textbf{Idea in one sentence} & \textbf{Source} & \textbf{Weak point}\\
+\midrule
+Radiation & workers take the closest job that beats their current offer; no parameter & Simini et al.\ 2012 &
+  ignores OSM, too rigid\\
+Gravity & flow $\propto$ population of destination / distance$^\gamma$; 2 parameters & Zipf, Wilson & sees only
+  population and distance\\
+Deep Gravity & a deep neural network reads OSM counts of origin and destination + distance & Simini et al.\ 2021 &
+  learns \emph{absolute} counts: lost when zone size / mapping change\\
+GAT & graph neural network: each zone also looks at its neighbours & Atwal et al.\ 2025, Erdol et al.\ 2025 &
+  many parameters, few training cities $\Rightarrow$ probably overfits\\
+GBM & gradient-boosted decision trees on the same pair features (tabular ML, like TabPFN) & standard benchmark &
+  no structure, but sees absolute zone size\\
+\midrule
+\textbf{Ours (SF-DC v3)} & destination choice with attraction, distance penalty and stay-in-my-zone bonus,
+  relative and absolute zone size & this work & needs some Mexican training metros to calibrate the stay share\\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\small
+Same data for all of them, same training cities, same tests. Each one is re-implemented in our code
+(\texttt{odmx/models.py}).
+\end{frame}
+
+% ================================================================================================
+\begin{frame}{What each model sees, and where the training and test data come from}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.1cm}cccccL{1.6cm}L{2.0cm}}
+\toprule
+\textbf{Model} & \textbf{pop.} & \textbf{OSM} & \textbf{distance} & \textbf{people} & \textbf{absolute} &
+  \textbf{learned} & \textbf{trained on}\\
+ & \textbf{(census)} & & & \textbf{in between} & \textbf{zone size} & \textbf{parameters} & \\
+\midrule
+Radiation & \checkmark & -- & (ranking) & \checkmark & \checkmark & 0 & nothing\\
+Gravity & \checkmark & -- & km & -- & \checkmark & 2 & training areas\\
+Deep Gravity & \checkmark & all 18 groups, raw & km & -- & \checkmark & $\approx$11\,000 & training areas\\
+GAT & \checkmark & all, raw + neighbours & km & -- & \checkmark & $\approx$40\,000 & training areas\\
+GBM & \checkmark & all 18 groups, raw & km & -- & \checkmark & 600 trees & training areas\\
+\textbf{Ours (SF-DC v3)} & \checkmark & kept groups, relative & relative + km & \checkmark & \checkmark{} (v3) &
+  $\approx$5\,000 & training areas\\
+\bottomrule
+\end{tabular}
+
+{\tiny Every model also receives $O_i$ (census workers living in $i$) and sends exactly $O_i$ commuters out of
+$i$. ``+ multi-scale'' versions: same model, trained on communes \emph{and} merged French zones.}
+
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Training data (\XFrTrain{} French areas + \XMxTrain{} Mexican metros)}
+\begin{itemize}\scriptsize
+\item France: INSEE \emph{base flux mobilit\'e domicile--travail} 2023 (insee.fr); communes from
+  geo.api.gouv.fr; OSM Geofabrik regional extracts;
+\item Mexico: INEGI Census 2020 \emph{cuestionario ampliado} microdata (inegi.org.mx), all 32 states;
+  municipalities from OSM;
+\item used by every model, in E1--E4 as listed on the ``four experiments'' slide.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Test data (\XMxTest{} Mexican metros + \XFrTest{} French areas) --- never used to train}
+\begin{itemize}\scriptsize
+\item same sources as the training data;
+\item drawn at random before any experiment;
+\item for a test area the models receive only census population and workers + OSM.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+

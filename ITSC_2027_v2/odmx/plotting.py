@@ -13,12 +13,29 @@ MODEL_COLORS = {   # Okabe-Ito + one extra
     "GBM": "#CC79A7", "GBM + multi-scale": "#882255", "ScaleFree-DC (ours)": "#0072B2",
 }
 MODEL_ORDER = list(MODEL_COLORS)
-SHORT = {"ScaleFree-DC (ours)": "Ours (SF-DC)", "Deep Gravity": "Deep Grav.", "GBM + multi-scale": "GBM + our MS"}
+SHORT = {"ScaleFree-DC (ours)": "Ours (SF-DC)", "Deep Gravity": "Deep Grav.", "GBM + multi-scale": "GBM + multi-scale"}
+
+
+DISPLAY = {"Valle de Mexico": "Valle de México", "Chambery": "Chambéry"}
+
+
+def show(name):
+    """Display name with accents (the code uses ASCII keys)."""
+    return DISPLAY.get(name, name)
+
+
+def _register_fonts():
+    """Latin Modern (the OpenType version of the LaTeX font, GUST licence) has the accented glyphs that
+    matplotlib's cmr10 lacks; copies are in fonts/."""
+    from matplotlib import font_manager
+    for f in (C.ROOT / "fonts").glob("*.otf"):
+        font_manager.fontManager.addfont(str(f))
 
 
 def style():
+    _register_fonts()
     mpl.rcParams.update({
-        "font.family": "serif", "font.serif": ["cmr10", "Computer Modern Roman", "DejaVu Serif"],
+        "font.family": "serif", "font.serif": ["Latin Modern Roman", "cmr10", "DejaVu Serif"],
         "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True, "axes.unicode_minus": False,
         "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
         "legend.fontsize": 7, "legend.frameon": False, "axes.spines.top": False, "axes.spines.right": False,

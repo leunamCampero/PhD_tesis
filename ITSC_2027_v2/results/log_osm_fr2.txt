@@ -1,0 +1,11 @@
+Bourges 298130 417s
+Orleans 326254 367s
+Saint-Etienne 395023 742s
+Valence 306674 1099s
+Le Mans 505793 791s
+La Roche-sur-Yon 355409 509s
+Saint-Nazaire 314639 457s
+Cholet 249143 439s
+Laval 231428 376s
+Colmar 226218 134s
+Mulhouse 324682 135s

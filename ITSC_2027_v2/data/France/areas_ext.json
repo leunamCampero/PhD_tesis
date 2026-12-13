@@ -1,0 +1,612 @@
+{
+ "Angers": {
+  "core": [
+   "49007"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 78,
+  "original": true
+ },
+ "Annecy": {
+  "core": [
+   "74010"
+  ],
+  "region": "rhone-alpes",
+  "n": 93,
+  "original": true
+ },
+ "Bordeaux": {
+  "core": [
+   "33063"
+  ],
+  "region": "aquitaine",
+  "n": 135,
+  "original": true
+ },
+ "Chambery": {
+  "core": [
+   "73065"
+  ],
+  "region": "rhone-alpes",
+  "n": 78,
+  "original": true
+ },
+ "Grenoble": {
+  "core": [
+   "38185"
+  ],
+  "region": "rhone-alpes",
+  "n": 103,
+  "original": true
+ },
+ "Lyon": {
+  "core": [
+   "69381",
+   "69382",
+   "69383",
+   "69384",
+   "69385",
+   "69386",
+   "69387",
+   "69388",
+   "69389"
+  ],
+  "region": "rhone-alpes",
+  "n": 159,
+  "original": true
+ },
+ "Nantes": {
+  "core": [
+   "44109"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 76,
+  "original": true
+ },
+ "Paris": {
+  "core": [
+   "75101",
+   "75102",
+   "75103",
+   "75104",
+   "75105",
+   "75106",
+   "75107",
+   "75108",
+   "75109",
+   "75110",
+   "75111",
+   "75112",
+   "75113",
+   "75114",
+   "75115",
+   "75116",
+   "75117",
+   "75118",
+   "75119",
+   "75120"
+  ],
+  "region": "ile-de-france",
+  "n": 449,
+  "original": true
+ },
+ "Rennes": {
+  "core": [
+   "35238"
+  ],
+  "region": "bretagne",
+  "n": 137,
+  "original": true
+ },
+ "Strasbourg": {
+  "core": [
+   "67482"
+  ],
+  "region": "alsace",
+  "n": 219,
+  "original": true
+ },
+ "Tours": {
+  "core": [
+   "37261"
+  ],
+  "region": "centre",
+  "n": 106,
+  "original": true
+ },
+ "Marseille": {
+  "core": [
+   "13201",
+   "13202",
+   "13203",
+   "13204",
+   "13205",
+   "13206",
+   "13207",
+   "13208",
+   "13209",
+   "13210",
+   "13211",
+   "13212",
+   "13213",
+   "13214",
+   "13215",
+   "13216"
+  ],
+  "region": "provence-alpes-cote-d-azur",
+  "n": 69,
+  "original": false,
+  "jobs": 373931.0418834623,
+  "display": "Marseille"
+ },
+ "Toulouse": {
+  "core": [
+   "31555"
+  ],
+  "region": "midi-pyrenees",
+  "n": 444,
+  "original": false,
+  "jobs": 358592.16049833014,
+  "display": "Toulouse"
+ },
+ "Lille": {
+  "core": [
+   "59350"
+  ],
+  "region": "nord-pas-de-calais",
+  "n": 112,
+  "original": false,
+  "jobs": 185343.5203741418,
+  "display": "Lille"
+ },
+ "Montpellier": {
+  "core": [
+   "34172"
+  ],
+  "region": "languedoc-roussillon",
+  "n": 146,
+  "original": false,
+  "jobs": 179615.87578669185,
+  "display": "Montpellier"
+ },
+ "Nice": {
+  "core": [
+   "06088"
+  ],
+  "region": "provence-alpes-cote-d-azur",
+  "n": 87,
+  "original": false,
+  "jobs": 159370.58809559472,
+  "display": "Nice"
+ },
+ "Clermont-Ferrand": {
+  "core": [
+   "63113"
+  ],
+  "region": "auvergne",
+  "n": 217,
+  "original": false,
+  "jobs": 107093.81995212573,
+  "display": "Clermont-Ferrand"
+ },
+ "Dijon": {
+  "core": [
+   "21231"
+  ],
+  "region": "bourgogne",
+  "n": 317,
+  "original": false,
+  "jobs": 100845.6566247943,
+  "display": "Dijon"
+ },
+ "Reims": {
+  "core": [
+   "51454"
+  ],
+  "region": "champagne-ardenne",
+  "n": 296,
+  "original": false,
+  "jobs": 94492.6454541677,
+  "display": "Reims"
+ },
+ "Rouen": {
+  "core": [
+   "76540"
+  ],
+  "region": "haute-normandie",
+  "n": 170,
+  "original": false,
+  "jobs": 90131.13059785112,
+  "display": "Rouen"
+ },
+ "Le Mans": {
+  "core": [
+   "72181"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 156,
+  "original": false,
+  "jobs": 86889.34362916219,
+  "display": "Le Mans"
+ },
+ "Brest": {
+  "core": [
+   "29019"
+  ],
+  "region": "bretagne",
+  "n": 72,
+  "original": false,
+  "jobs": 85037.19834747884,
+  "display": "Brest"
+ },
+ "Saint-Etienne": {
+  "core": [
+   "42218"
+  ],
+  "region": "rhone-alpes",
+  "n": 81,
+  "original": false,
+  "jobs": 84799.5218819078,
+  "display": "Saint-Étienne"
+ },
+ "Nimes": {
+  "core": [
+   "30189"
+  ],
+  "region": "languedoc-roussillon",
+  "n": 100,
+  "original": false,
+  "jobs": 84308.73081971635,
+  "display": "Nîmes"
+ },
+ "Toulon": {
+  "core": [
+   "83137"
+  ],
+  "region": "provence-alpes-cote-d-azur",
+  "n": 20,
+  "original": false,
+  "jobs": 83553.18300337132,
+  "display": "Toulon"
+ },
+ "Limoges": {
+  "core": [
+   "87085"
+  ],
+  "region": "limousin",
+  "n": 128,
+  "original": false,
+  "jobs": 83425.48654603456,
+  "display": "Limoges"
+ },
+ "Metz": {
+  "core": [
+   "57463"
+  ],
+  "region": "lorraine",
+  "n": 244,
+  "original": false,
+  "jobs": 82138.42572436493,
+  "display": "Metz"
+ },
+ "Amiens": {
+  "core": [
+   "80021"
+  ],
+  "region": "picardie",
+  "n": 347,
+  "original": false,
+  "jobs": 81466.94211185357,
+  "display": "Amiens"
+ },
+ "Caen": {
+  "core": [
+   "14118"
+  ],
+  "region": "basse-normandie",
+  "n": 215,
+  "original": false,
+  "jobs": 77711.04469079882,
+  "display": "Caen"
+ },
+ "Le Havre": {
+  "core": [
+   "76351"
+  ],
+  "region": "haute-normandie",
+  "n": 97,
+  "original": false,
+  "jobs": 73652.00822852847,
+  "display": "Le Havre"
+ },
+ "Besancon": {
+  "core": [
+   "25056"
+  ],
+  "region": "franche-comte",
+  "n": 299,
+  "original": false,
+  "jobs": 73079.42405792665,
+  "display": "Besançon"
+ },
+ "Perpignan": {
+  "core": [
+   "66136"
+  ],
+  "region": "languedoc-roussillon",
+  "n": 115,
+  "original": false,
+  "jobs": 71058.83757883211,
+  "display": "Perpignan"
+ },
+ "Orleans": {
+  "core": [
+   "45234"
+  ],
+  "region": "centre",
+  "n": 77,
+  "original": false,
+  "jobs": 70716.22105371093,
+  "display": "Orléans"
+ },
+ "Nancy": {
+  "core": [
+   "54395"
+  ],
+  "region": "lorraine",
+  "n": 207,
+  "original": false,
+  "jobs": 69729.54348344724,
+  "display": "Nancy"
+ },
+ "Poitiers": {
+  "core": [
+   "86194"
+  ],
+  "region": "poitou-charentes",
+  "n": 99,
+  "original": false,
+  "jobs": 61979.315481058286,
+  "display": "Poitiers"
+ },
+ "Avignon": {
+  "core": [
+   "84007"
+  ],
+  "region": "provence-alpes-cote-d-azur",
+  "n": 42,
+  "original": false,
+  "jobs": 60527.821822257094,
+  "display": "Avignon"
+ },
+ "Mulhouse": {
+  "core": [
+   "68224"
+  ],
+  "region": "alsace",
+  "n": 104,
+  "original": false,
+  "jobs": 56277.7528104666,
+  "display": "Mulhouse"
+ },
+ "Pau": {
+  "core": [
+   "64445"
+  ],
+  "region": "aquitaine",
+  "n": 190,
+  "original": false,
+  "jobs": 53464.42748297019,
+  "display": "Pau"
+ },
+ "La Rochelle": {
+  "core": [
+   "17300"
+  ],
+  "region": "poitou-charentes",
+  "n": 62,
+  "original": false,
+  "jobs": 50490.73734600883,
+  "display": "La Rochelle"
+ },
+ "Valence": {
+  "core": [
+   "26362"
+  ],
+  "region": "rhone-alpes",
+  "n": 61,
+  "original": false,
+  "jobs": 48864.78684003704,
+  "display": "Valence"
+ },
+ "Niort": {
+  "core": [
+   "79191"
+  ],
+  "region": "poitou-charentes",
+  "n": 102,
+  "original": false,
+  "jobs": 48298.30237522331,
+  "display": "Niort"
+ },
+ "La Roche-sur-Yon": {
+  "core": [
+   "85191"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 51,
+  "original": false,
+  "jobs": 46152.462252748664,
+  "display": "La Roche-sur-Yon"
+ },
+ "Colmar": {
+  "core": [
+   "68066"
+  ],
+  "region": "alsace",
+  "n": 94,
+  "original": false,
+  "jobs": 45994.01988005911,
+  "display": "Colmar"
+ },
+ "Vannes": {
+  "core": [
+   "56260"
+  ],
+  "region": "bretagne",
+  "n": 45,
+  "original": false,
+  "jobs": 45673.0382798863,
+  "display": "Vannes"
+ },
+ "Quimper": {
+  "core": [
+   "29232"
+  ],
+  "region": "bretagne",
+  "n": 58,
+  "original": false,
+  "jobs": 45626.3708638579,
+  "display": "Quimper"
+ },
+ "Dunkerque": {
+  "core": [
+   "59183"
+  ],
+  "region": "nord-pas-de-calais",
+  "n": 52,
+  "original": false,
+  "jobs": 45080.51632969631,
+  "display": "Dunkerque"
+ },
+ "Saint-Nazaire": {
+  "core": [
+   "44184"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 26,
+  "original": false,
+  "jobs": 42749.37844678091,
+  "display": "Saint-Nazaire"
+ },
+ "Cherbourg-en-Cotentin": {
+  "core": [
+   "50129"
+  ],
+  "region": "basse-normandie",
+  "n": 92,
+  "original": false,
+  "jobs": 42178.418648597675,
+  "display": "Cherbourg-en-Cotentin"
+ },
+ "Beziers": {
+  "core": [
+   "34032"
+  ],
+  "region": "languedoc-roussillon",
+  "n": 58,
+  "original": false,
+  "jobs": 41040.2097366812,
+  "display": "Béziers"
+ },
+ "Montauban": {
+  "core": [
+   "82121"
+  ],
+  "region": "midi-pyrenees",
+  "n": 83,
+  "original": false,
+  "jobs": 40493.70922277435,
+  "display": "Montauban"
+ },
+ "Bourges": {
+  "core": [
+   "18033"
+  ],
+  "region": "centre",
+  "n": 122,
+  "original": false,
+  "jobs": 40480.26755180632,
+  "display": "Bourges"
+ },
+ "Beauvais": {
+  "core": [
+   "60057"
+  ],
+  "region": "picardie",
+  "n": 187,
+  "original": false,
+  "jobs": 39103.86345431224,
+  "display": "Beauvais"
+ },
+ "Cholet": {
+  "core": [
+   "49099"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 31,
+  "original": false,
+  "jobs": 38136.59957048984,
+  "display": "Cholet"
+ },
+ "Lorient": {
+  "core": [
+   "56121"
+  ],
+  "region": "bretagne",
+  "n": 25,
+  "original": false,
+  "jobs": 37079.85748756841,
+  "display": "Lorient"
+ },
+ "Laval": {
+  "core": [
+   "53130"
+  ],
+  "region": "pays-de-la-loire",
+  "n": 72,
+  "original": false,
+  "jobs": 36115.73555325942,
+  "display": "Laval"
+ },
+ "Bayonne": {
+  "core": [
+   "64102"
+  ],
+  "region": "aquitaine",
+  "n": 35,
+  "original": false,
+  "jobs": 35524.53963463007,
+  "display": "Bayonne"
+ },
+ "Evreux": {
+  "core": [
+   "27229"
+  ],
+  "region": "haute-normandie",
+  "n": 116,
+  "original": false,
+  "jobs": 34917.73897842461,
+  "display": "Évreux"
+ },
+ "Arras": {
+  "core": [
+   "62041"
+  ],
+  "region": "nord-pas-de-calais",
+  "n": 132,
+  "original": false,
+  "jobs": 34247.40036126762,
+  "display": "Arras"
+ },
+ "Valenciennes": {
+  "core": [
+   "59606"
+  ],
+  "region": "nord-pas-de-calais",
+  "n": 54,
+  "original": false,
+  "jobs": 33312.84602125231,
+  "display": "Valenciennes"
+ }
+}

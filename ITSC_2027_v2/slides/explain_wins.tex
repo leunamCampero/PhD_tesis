@@ -1,0 +1,33 @@
+% ================================================================================================
+\begin{frame}{Why we win or lose against each competitor (intuition)}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.2cm}cL{4.6cm}cL{4.4cm}}
+\toprule
+\textbf{Competitor} & \textbf{France (E1)} & \textbf{Intuitive reason} & \textbf{Mexico (E3)} & \textbf{Intuitive reason}\\
+ & (ours \XOneOurs) & & (ours \XThreeOurs) & \\
+\midrule
+Radiation & 0.511 \textcolor{teal}{win} & fixed rule (``take the nearest suitable job''), nothing learned; we keep
+  its idea (people in between) but \emph{learn} its weight & 0.657 \textcolor{teal}{win} & cannot learn that
+  \XMxSelf{} stay in their municipality\\
+Gravity & 0.771 \textcolor{teal}{win} & one number per zone (population): a dormitory suburb looks like a job
+  centre & 0.690 \textcolor{teal}{win} & no stay-in-my-zone term\\
+Deep Gravity & 0.835 \textcolor{warm}{tie} & closest relative (same softmax); with \XFrTrain{} training areas it
+  learns the structure on its own & 0.921 \textcolor{teal}{win} & scores the own zone like any other
+  destination: stay share off by \XSelfErrDgThree{} pts (ours \XSelfErrOursThree)\\
+Deep Gravity + multi-scale & 0.837 \textcolor{warm}{tie} & same; the best model in France by 0.7 pts &
+  0.910 \textcolor{teal}{win} & same\\
+GAT & 0.725 \textcolor{teal}{win} & 8$\times$ more parameters, learns French neighbourhood patterns by heart &
+  0.615 \textcolor{teal}{win} & Mexican zones are $\approx$\XZoneRatio$\times$ bigger: patterns do not carry over\\
+GBM & 0.804 \textcolor{teal}{win} & trees cut distance into steps; a smooth distance penalty is better for many
+  small commune pairs & 0.919 \textcolor{teal}{win} & mixes French and Mexican pairs; gets the stay share but
+  spreads the other commuters badly (between 0.50)\\
+GBM + multi-scale & 0.815 \textcolor{teal}{win} & same as GBM & 0.921 \textcolor{teal}{win} & same; stay share
+  off by \XSelfErrGbmmsThree{} pts\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+{\scriptsize\color{soft} Numbers: mean CPC on the test areas. The reasons are our reading of the results, not
+proofs; the stay-share errors are measured (slide ``Why ours wins in Mexico'').}
+\end{frame}

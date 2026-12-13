@@ -32,6 +32,20 @@ The code that reads each file is in `odmx/france.py`, `odmx/mexico.py` and `odmx
 | `osm_features/objects_<area>.csv.gz` (not in git) | built by `osm_features.extract` | one row per POI / building / land-use polygon / road segment: class, x, y, size |
 | `osm_features/zone_features_<area>.csv` | built by `osm_features.aggregate` | features per zone (counts, areas, km) + building-weighted centroid |
 
+
+## Extended study (59 French areas, 27 Mexican metros)
+
+| File | Source | What it is / how it is used |
+|---|---|---|
+| `France/areas_ext.json` | built by `tools/select_france_areas.py` from the INSEE file above | cores and regions of the 59 areas (rule in the script) |
+| `France/insee_flows_2023_ext.csv`, `France/zones_france_ext.gpkg` (+ `_attributes.csv`, `_unpruned`) | INSEE 2023 + geo.api.gouv.fr, built by `tools/step_france_ext.py` | flows and zones of the 59 areas |
+| `raw_inegi/Censo2020_CA_<state>_csv.zip`, all 32 states (`ags bc bcs cam coa col chs chh cdmx dgo gto gro hgo jal mex mich mor nay nl oax pue qro qroo slp sin son tab tam tla ver yuc zac`) | INEGI Census 2020 extended questionnaire, microdata | municipality of work of every sampled worker, all of Mexico |
+| `Mexico/census2020_commuting_od_municipal_all.csv`, `census2020_municipal_totals_all.csv` | built by `tools/step_mexico_census_all.py` | national municipal commuting OD (expanded) |
+| `Mexico/osm_admin_4_6_all_mexico.gpkg` | OSM, Geofabrik Mexico extract, admin levels 4 and 6, built by `tools/probe_mx_admin_all.py` | 2,469 state and municipal boundaries |
+| `Mexico/metros_ext.json`, `zones_mexico_ext.gpkg`, `flows_mexico_census2020_ext.csv` | built by `tools/select_mexico_metros.py` | the 27 metros (the 5 original ones unchanged) |
+| `raw_osm_pbf/*.osm.pbf`, 14 more French regions | Geofabrik, fetched by `tools/download_extension.sh` | OSM features of the new French areas |
+| `../results/split_ext.json` | `tools/make_split.py` (seed 2027, size-paired) | training / test split, frozen before any model ran |
+
 ## Listed in the proposal but not used (and why)
 
 * **INEGI Intercensal 2015, SCITEL, DENUE**: DENUE (business locations with employment size) would be a
@@ -45,3 +59,8 @@ The code that reads each file is in `odmx/france.py`, `odmx/mexico.py` and `odmx
 
 **Licences.** INSEE, geo.api.gouv.fr: Licence Ouverte 2.0. INEGI: *Términos de libre uso de la información
 del INEGI*. OSM: ODbL (© OpenStreetMap contributors).
+
+### Administrative borders (map drawing only, not model inputs)
+* `France/regions_france_simplified.geojson`, `France/departements_france_simplified.geojson`:
+  github.com/gregoiredavid/france-geojson (simplified IGN boundaries).
+* `Mexico/states_mexico.geojson`: github.com/angelnmara/geojson (`mexicoHigh.json`, 32 states).

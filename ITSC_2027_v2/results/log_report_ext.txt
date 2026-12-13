@@ -1,0 +1,66 @@
+                     CPC  CPC_off
+model                            
+Deep Gravity       0.851    0.629
+GBM                0.902    0.609
+GBM + multi-scale  0.903    0.616
+Gravity            0.631    0.436
+Ours v1            0.926    0.752
+Ours v3a           0.925    0.753
+Ours v3b           0.928    0.761
+Ours v3c           0.926    0.748
+Ours v3d           0.931    0.776
+Ours v3e           0.924    0.743
+E1 FR 
+                               CPC  CPC_off
+model                                     
+Deep Gravity + multi-scale  0.837    0.767
+Deep Gravity                0.835    0.765
+Ours (SF-DC v3)             0.830    0.751
+GBM + multi-scale           0.815    0.733
+GBM                         0.804    0.718
+Gravity                     0.771    0.695
+GAT                         0.725    0.661
+Radiation                   0.511    0.340
+E2 MX 
+                               CPC  CPC_off
+model                                     
+GBM                         0.911    0.572
+GBM + multi-scale           0.907    0.552
+Ours (SF-DC v3)             0.834    0.586
+Deep Gravity + multi-scale  0.775    0.517
+Deep Gravity                0.773    0.519
+Gravity                     0.689    0.434
+Radiation                   0.657    0.318
+GAT                         0.486    0.267
+E3 MX 
+                               CPC  CPC_off
+model                                     
+Ours (SF-DC v3)             0.961    0.832
+GBM + multi-scale           0.921    0.528
+Deep Gravity                0.921    0.585
+GBM                         0.919    0.503
+Deep Gravity + multi-scale  0.910    0.626
+Gravity                     0.690    0.435
+Radiation                   0.657    0.318
+GAT                         0.615    0.353
+E4 MX 
+                    CPC  CPC_off
+model                          
+Ours (SF-DC v3)  0.963    0.838
+Deep Gravity     0.933    0.577
+GBM              0.922    0.539
+GAT              0.798    0.440
+Gravity          0.694    0.438
+Radiation        0.657    0.318
+E4 FR 
+                    CPC  CPC_off
+model                          
+Gravity          0.749    0.636
+Deep Gravity     0.720    0.566
+Ours (SF-DC v3)  0.663    0.566
+GBM              0.604    0.416
+GAT              0.589    0.387
+Radiation        0.511    0.340
+countries {'self_fr': np.float64(0.38535559760316734), 'self_mx': np.float64(0.7251604335202628), 'ratio': np.float64(25.375482625482626), 'kept': ['minor'], 'bld': np.float64(12.699351610552112)} {'transit': 0.046, 'bld': 0.079, 'act': 0.093, 'nonres': 0.108, 'res': 0.158, 'major': 0.304, 'minor': 0.677}
+self-share abs error (pts) {('E2', 'Ours (SF-DC v3)'): np.float64(16.3), ('E2', 'GBM + multi-scale'): np.float64(4.4), ('E2', 'Deep Gravity'): np.float64(21.6), ('E3', 'Ours (SF-DC v3)'): np.float64(1.9), ('E3', 'GBM + multi-scale'): np.float64(6.0), ('E3', 'Deep Gravity'): np.float64(4.9)}
+written

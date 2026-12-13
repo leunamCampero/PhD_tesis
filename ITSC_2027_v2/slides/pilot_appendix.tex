@@ -1,0 +1,172 @@
+% ================================================================================================
+% Appendix: the pilot study (11 French areas, 5 Mexican metros). Numbers from notebooks 02-04.
+% ================================================================================================
+\appendix
+\begin{frame}
+\centering\vspace{10mm}
+{\Large\color{navy}\textbf{Appendix --- the pilot study}}\\[4mm]
+{\large 11 French areas and 5 Mexican metros}\\[6mm]
+\color{soft} Our first study, before the extension to \XFrAreas{} + \XMxAreas{} areas. All its areas are part of the
+training set of the main study. It is kept because it shows where our first model failed and why we
+built version v3.
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: how many cities for training and testing}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{3.3cm}L{4.8cm}L{3.6cm}L{2.4cm}}
+\toprule
+\textbf{Experiment} & \textbf{Train on} & \textbf{Test on} & \textbf{Repeated}\\
+\midrule
+\textbf{1. France} (leave one city out) & \textbf{10} French areas & the \textbf{11th} French area & 11 times\\
+\textbf{2. Mexico, census} & all \textbf{11} French areas, \emph{no Mexican data} & \textbf{5} Mexican metros & once\\
+\textbf{3. Mexico, EOD 2017} & the same models as in 2 & Valle de M\'exico, vs.\ the survey & once\\
+\textbf{4. Leave one metro out} & 11 French areas \textbf{+ 4} Mexican metros & the \textbf{5th} Mexican metro & 5 times\\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\scriptsize
+\textbf{11 French areas} (\FRzones{} communes): Angers, Annecy, Bordeaux, Chamb\'ery, Grenoble, Lyon, Nantes,
+Paris, Rennes, Strasbourg, Tours.\\[1mm]
+\textbf{5 Mexican metros} (\MXzones{} municipalities): Valle de M\'exico (76), Guadalajara (10), Monterrey (18),
+Puebla (39), Toluca (16).
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot result 1 --- France (leave one city out)}
+\centering
+\includegraphics[width=0.95\textwidth]{fig04_france_loco.pdf}
+\take{Train on 10 French areas, predict the 11th. First version of our model: \textbf{\FRoursCPC} (Deep Gravity
+\FRbestBaseCPC, gravity \FRgravCPC), best in \FRwins{} of 11 areas.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: which ingredients matter (France)}
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\textwidth]{fig05_ablation.pdf}
+\end{column}
+\begin{column}{0.5\textwidth}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{L{2.4cm}L{1.6cm}L{2.6cm}}
+\toprule
+\textbf{Characteristic} & \textbf{Effect} & \textbf{measured}\\
+\midrule
+stay-in-my-zone bonus & \textcolor{teal}{+0.3 pts} & removed: 0.851 vs 0.854\\
+people in between & \textcolor{teal}{+0.5 pts} & removed: 0.849 vs 0.854\\
+relative inputs & \textcolor{warm}{$-$0.5 pts} & raw inputs: 0.859\\
+coverage check & \textcolor{teal}{+1.8 pts} MX & all groups: 0.668 vs 0.686\\
+multi-scale training & \textcolor{teal}{+3.6 pts} & coarse France \FRCvOne{} $\to$ \FRCmulti\\
+\bottomrule
+\end{tabular}\\[2mm]
+\small Forcing destination totals (Furness) hurts.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot result 2 --- Mexico, trained in France only (5 metros)}
+\centering
+\includegraphics[width=0.95\textwidth]{fig06_mexico_zero_shot.pdf}
+\small
+\begin{itemize}
+\item First version of ours: \MXoursCPC{}, above Deep Gravity (\MXdgCPC), GAT, gravity and radiation.
+\item Best: GBM (a competitor) trained with our multi-scale scheme, \MXgbmmsCPC{} (+\MXgbmmsGain{} points from
+  multi-scale).
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: why the first version lost in Mexico}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+\item \MXself{} of Mexican workers stay in their municipality (France: \FRself).
+\item The first version described every zone \emph{relative} to its city, so it could not see that a
+  Mexican municipality is huge $\Rightarrow$ it under-predicted the stayers by \MXoursSelfErr{} points
+  (GBM: \MXgbmSelfErr).
+\item \textbf{This is what version v3 fixes}: absolute zone size + Mexican training metros (main study).
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\textwidth]{fig10_distance_mexico.pdf}\\
+{\scriptsize\color{soft} distance of the commuters who change municipality: observed (black) vs.\ predicted}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: predicted flows in Monterrey and Guadalajara (trained in France only)}
+\centering
+\includegraphics[width=0.66\textwidth]{fig07_map_Monterrey.pdf}\\
+\includegraphics[width=0.66\textwidth]{fig07_map_Guadalajara.pdf}
+\end{frame}
+
+\begin{frame}{Pilot: Valle de M\'exico (76 municipalities)}
+\centering
+\includegraphics[width=\textwidth]{fig07_map_Valle_de_Mexico.pdf}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: two Mexican ``truths'' for the Valle de M\'exico}
+\centering
+\includegraphics[width=0.92\textwidth]{fig11_valle_de_mexico_three.pdf}
+\small
+\begin{itemize}
+\item Census 2020 counts \emph{workers}; EOD 2017 counts \emph{trips}: 39\,\% stay in their municipality in the
+  EOD vs.\ \MXself{} in the census.
+\item Between municipalities, against the EOD: Deep Gravity \EODdgCPCoff{} (\EODdgmsCPCoff{} with multi-scale),
+  GBM \EODgbmCPCoff, first version of ours \EODoursCPCoff.
+\item In the main study the Valle de M\'exico is a \emph{training} metro, so the EOD is not used as a test there.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: observed vs.\ predicted flows, and a little Mexican data}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\includegraphics[width=\textwidth]{fig09_scatter_mexico.pdf}
+\end{column}
+\begin{column}{0.43\textwidth}
+\includegraphics[width=\textwidth]{fig08_lomo.pdf}\\
+\small Train on France + 4 Mexican metros, predict the 5th: every learned model improves (ours
+\MXoursCPCoff{} $\to$ \LOMOoursCPCoff{} between municipalities). This is what motivated the main study.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Pilot: all numbers}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{../paper/tables/tab_main.tex}\\[2mm]
+{\scriptsize ``Ours'' here is the first version (v1 / multi-scale), not v3.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{What the pilot taught us, and what we changed}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Pilot (11 + 5 areas)}
+\begin{itemize}\small
+\item Ours best in France, but GBM + multi-scale best in Mexico (0.853 vs 0.686).
+\item Cause: the stay-in-my-municipality share; ours could not see absolute zone size.
+\item A little Mexican data helped every model.
+\item Too few areas to trust a ranking.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Main study (\XFrAreas{} + \XMxAreas{} areas)}
+\begin{itemize}\small
+\item \XMxTest{} Mexican and \XFrTest{} French test areas never used before.
+\item Version v3: absolute zone size + Mexican training metros, chosen by cross-validation on training
+  metros only.
+\item Ours best in Mexico: \XThreeOurs{} / \XThreeOursOff{} between municipalities.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

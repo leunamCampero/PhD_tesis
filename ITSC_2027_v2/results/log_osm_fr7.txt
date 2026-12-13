@@ -1,0 +1,5 @@
+Caen 423526 245s
+Cherbourg-en-Cotentin 185816 206s
+Evreux 201965 178s
+La Rochelle 298140 259s
+Niort 338856 229s

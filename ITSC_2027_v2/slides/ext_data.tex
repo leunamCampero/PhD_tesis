@@ -1,0 +1,146 @@
+% ================================================================================================
+% Data of the study: 59 French areas, 27 Mexican metros (numbers from tools/report_ext.py -> values.tex)
+% ================================================================================================
+\begin{frame}{Data: what we used and where it comes from}
+\scriptsize
+\begin{tabular}{L{2.1cm}L{4.9cm}L{4.0cm}L{2.6cm}}
+\toprule
+ & \textbf{Source} & \textbf{What it gives} & \textbf{Role}\\
+\midrule
+France OD & INSEE, \emph{base flux mobilit\'e domicile--travail} 2023 (all 34{,}807 communes) & workers commune $\to$ commune & truth (training + test)\\
+France zones & geo.api.gouv.fr (communes, arrondissements) & contours, population & zones\\
+Mexico OD & INEGI Census 2020, \emph{cuestionario ampliado} (microdata, \textbf{all 32 states}) & workers municipality $\to$ municipality & truth (training + test)\\
+Mexico zones & OSM municipal boundaries (\texttt{INEGI:MUNID}); SEDATU--CONAPO--INEGI lists for the 5 largest metros & municipalities & zones\\
+OpenStreetMap & Geofabrik extracts (21 French regions, Mexico) & POIs, buildings, land use, roads & features\\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\normalsize
+\begin{itemize}
+\item France: \textbf{\XFrAreas{} areas}, \XFrZones{} communes, \XFrWorkers{} workers.
+  Mexico: \textbf{\XMxAreas{} metros}, \XMxZones{} municipalities, \XMxWorkers{} workers.
+\item Same definition on both sides: \emph{employed residents, by place of residence and place of work, all modes}.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{How the \XFrAreas{} French areas and \XMxAreas{} Mexican metros were chosen}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\small
+\textbf{One rule for both countries, fixed before any model ran:}
+\begin{enumerate}
+\item Rank the municipalities by the jobs they receive (census flows).
+\item Going down the list, a municipality becomes the \textbf{core} of a new area if it is not inside an
+  accepted area and at least 10{,}000 employed people live in it (excludes airports and other job-only places).
+\item Area $=$ core $+$ every municipality sending \textbf{$\geq$15\,\%} of its workers to the core, kept as
+  one connected block (INSEE's rule for urban areas).
+\item Keep it if it has enough zones (France $\geq 8$ communes, Mexico $\geq 4$ municipalities) and overlaps
+  accepted areas by $<$10\,\%.
+\end{enumerate}
+\end{column}
+\begin{column}{0.37\textwidth}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+ & first study & \textbf{now}\\
+\midrule
+French areas & 11 & \textbf{\XFrAreas}\\
+\quad communes & \FRzones & \textbf{\XFrZones}\\
+Mexican metros & 5 & \textbf{\XMxAreas}\\
+\quad municipalities & \MXzones & \textbf{\XMxZones}\\
+\bottomrule
+\end{tabular}\\[2mm]
+{\scriptsize\color{soft} The 16 areas of the first (pilot) study are all included, unchanged. Its results
+are in the appendix.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{The map: training areas (blue) and test areas (orange)}
+\centering
+\includegraphics[width=\textwidth]{fig12_areas_ext.pdf}\\
+\small The test areas were drawn \textbf{at random} (seed 2027, paired by size) and frozen in
+\texttt{results/split\_ext.json} before any experiment.\\
+{\scriptsize\color{soft} Grey lines: the 13 French regions (thin: 96 d\'epartements) and the 32 Mexican states,
+drawn for orientation only.}
+\end{frame}
+
+\input{explain_test.tex}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{France: \XFrAreas{} areas = \XFrTrain{} for training + \XFrTest{} for testing}
+\scriptsize
+\textbf{Training (\XFrTrain{} areas, \XFrTrainZones{} communes; number of communes in brackets, $^*$ = area of the pilot study):}\\
+Toulouse (360), Amiens (310), Besan\c{c}on (274), Dijon (273), Paris$^*$ (239), Reims (195), Caen (188),
+Strasbourg$^*$ (183), Clermont-Ferrand (174), Beauvais (169), Nancy (153), Rennes$^*$ (132), Lyon$^*$ (126),
+Montpellier (123), Limoges (120), Bourges (114), \'Evreux (108), Perpignan (105), Bordeaux$^*$ (102),
+Tours$^*$ (102), Grenoble$^*$ (92), Le Havre (90), Poitiers (89), Niort (86), Colmar (84), Angers$^*$ (77),
+Annecy$^*$ (76), Nantes$^*$ (76), Nice (74), Laval (72), Brest (70), Mulhouse (69), Chamb\'ery$^*$ (68),
+Montauban (68), Saint-\'Etienne (66), La Rochelle (58), Quimper (58), Marseille (56), B\'eziers (53),
+Valence (52), Dunkerque (50), La Roche-sur-Yon (49), Valenciennes (43), Vannes (42), Bayonne (31),
+Cholet (25), Saint-Nazaire (25), Avignon (21), Toulon (19).
+
+\vspace{3mm}
+\textbf{Test (\XFrTest{} areas, \XFrTestZones{} communes), never used to train or to choose anything:}\\
+Metz (190), Pau (171), Le Mans (148), Rouen (146), Arras (113), Lille (93), N\^imes (91),
+Cherbourg-en-Cotentin (85), Orl\'eans (59), Lorient (25).
+
+\vspace{3mm}
+\normalsize
+\take{Source: INSEE \emph{base flux de mobilit\'e domicile--travail} 2023 (all of France). Zones = communes.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Mexico: \XMxAreas{} metros = \XMxTrain{} for training + \XMxTest{} for testing}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Training (\XMxTrain{} metros, \XMxTrainZones{} municipalities)}\\[1mm]
+\scriptsize
+\begin{tabular}{lr@{\hspace{6mm}}lr}
+Valle de M\'exico$^*$ & 76 & Quer\'etaro & 8\\
+M\'erida & 56 & Aguascalientes & 6\\
+Puebla$^*$ & 39 & Tuxtla Guti\'errez & 6\\
+Monterrey$^*$ & 18 & Colima & 5\\
+Toluca$^*$ & 16 & Valladolid & 5\\
+Guadalajara$^*$ & 10 & C\'ordoba & 4\\
+Orizaba & 10 & Santa Mar\'ia Huatulco & 4\\
+Pachuca & 10 & Zacatecas & 4\\
+\end{tabular}\\[1mm]
+{\color{soft} $^*$ = metro of the pilot study.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Test (\XMxTest{} metros, \XMxTestZones{} municipalities)}\\[1mm]
+\scriptsize
+\begin{tabular}{lr@{\hspace{6mm}}lr}
+Oaxaca de Ju\'arez & 38 & Tehuac\'an & 5\\
+Xalapa & 12 & Tlaxiaco & 5\\
+Apizaco & 9 & Miahuatl\'an & 5\\
+San Luis Potos\'i & 9 & Frontera & 4\\
+Cuernavaca & 7 & Minatitl\'an & 4\\
+ & & Morelia & 4\\
+\end{tabular}\\[1mm]
+{\color{soft} Never seen by any model during training or while choosing our model.}
+\end{column}
+\end{columns}
+\take{Source: INEGI Census 2020, extended questionnaire (municipality of work), all 32 states.
+Zones = municipalities. Numbers = municipalities per metro.}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Why it is hard: France and Mexico are different (all \XFrAreas{} + \XMxAreas{} areas)}
+\centering
+\includegraphics[width=\textwidth]{fig17_ext_countries.pdf}
+\small
+\begin{itemize}
+\item (a) A Mexican municipality has $\approx$\XZoneRatio$\times$ the population of a French commune (median).
+\item (b) So \textbf{\XMxSelf{} of Mexican workers work in their own municipality} vs.\ \XFrSelf{} in France,
+  and the share depends on the zone size.
+\item (c) OSM is much thinner in Mexico: $\approx$\XBldRatio$\times$ fewer buildings mapped per inhabitant.
+  Only groups within $\times3$ are used by our model (blue): census population + \XKept.
+\end{itemize}
+\end{frame}

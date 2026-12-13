@@ -1,0 +1,23 @@
+Angers 1161977 27s
+Annecy 3045941 55s
+Bordeaux 1266876 32s
+Chambery 884192 16s
+Grenoble 4115001 61s
+Lyon 5038177 85s
+Nantes reused
+Paris 4205104 68s
+Rennes 1101010 15s
+Strasbourg 1166679 17s
+Tours 597573 10s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Bayonne 215420 421s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: Non closed ring detected. To avoid accepting it, set the OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+  return ogr_read(
+Pau 342035 454s
+C:\Users\Administrator\anaconda3\envs\Bikes\Lib\site-packages\pyogrio\raw.py:200: RuntimeWarning: organizePolygons() received a polygon with more than 100 parts. The processing may be really slow.  You can skip the processing by setting METHOD=SKIP, or only make it analyze counter-clock wise parts by setting METHOD=ONLY_CCW if you can assume that the outline of holes is counter-clock wise defined
+  return ogr_read(
+Brest 350380 471s
+Quimper 348459 644s
+Vannes 273222 596s
+Lorient 212663 572s
