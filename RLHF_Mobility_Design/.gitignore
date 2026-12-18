@@ -1,4 +1,4 @@
-# personal application documents (CV, cover letter): kept locally only
+# personal documents: kept locally only
 Application/
 # LaTeX build files of the slides
 slides/*.log
