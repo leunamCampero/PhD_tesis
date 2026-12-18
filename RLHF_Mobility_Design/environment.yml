@@ -1,0 +1,19 @@
+# Conda environment (the cycling-ecc environment of ECC_2025 / CDC_2025 + PyTorch).
+#   conda env create -f environment.yml
+#   conda activate cycling-ecc
+name: cycling-ecc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=2
+  - scipy             # Dijkstra (scipy.sparse.csgraph) of the digital twin
+  - pandas
+  - networkx
+  - matplotlib
+  - pygmo             # used by the CDC_2025 package (imported for its priorities)
+  - jupyterlab
+  - nbclient          # tools/execute_notebooks.py
+  - pip
+  - pip:
+      - torch         # PPO and the reward models (CPU is enough)

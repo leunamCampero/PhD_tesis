@@ -1,0 +1,400 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,colortbl}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{../figures/}}
+
+\definecolor{navy}{HTML}{1D3557}\definecolor{teal}{HTML}{2A9D8F}\definecolor{soft}{HTML}{5F6B73}
+\definecolor{eng}{HTML}{0072B2}\definecolor{equ}{HTML}{D55E00}\definecolor{ass}{HTML}{009E73}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=navy}\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=navy}\setbeamercolor{structure}{fg=teal}
+\setbeamertemplate{itemize items}{\color{teal}$\blacktriangleright$}
+\setbeamertemplate{footline}{\hfill{\color{soft}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2mm}}
+\tikzset{box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, fill=#1}, box/.default=white}
+\newcommand{\take}[1]{\begin{center}\colorbox{teal!12}{\parbox{0.92\linewidth}{\centering\small #1}}\end{center}}
+
+\title{Reinforcement learning from human feedback\\ for cycling-network design}
+\subtitle{A stakeholder-aware recommender built on the Grenoble digital twin of the PhD}
+\author{Manuel Campero Jurado}
+\date{}
+
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+% =================================================================================================
+\section{What it is about}
+
+\begin{frame}{The problem in one story}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{2mm}
+\item Grenoble has \textbf{\texteuro3.8\,M} to build new separated bike lanes: about 18 of 60 candidate
+  corridors, so $\approx10^{15}$ possible programmes.
+\item Three stakeholders judge the programmes:
+  \begin{itemize}
+  \item \textcolor{eng}{\textbf{traffic-safety engineer}}: less exposure to danger for all cyclists;
+  \item \textcolor{equ}{\textbf{equity advocate}}: help the worst-served neighbourhoods first;
+  \item \textcolor{ass}{\textbf{cycling association}}: long, connected safe routes.
+  \end{itemize}
+\item \textbf{None of them can write their objective as a formula.} But each can easily say
+  \emph{``I prefer design A to design B''}.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\take{\textbf{Question:} can we learn what each stakeholder wants from a few A-vs-B answers, and then
+search the huge design space for programmes that are good for one stakeholder, or for all?}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why RLHF fits this problem}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{RLHF in language models}
+\begin{itemize}\small
+\item ``A good answer'' cannot be written as a formula.
+\item People compare two answers $\Rightarrow$ a \emph{reward model} learns their preferences.
+\item RL (PPO) then optimises the text generator against the reward model.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{RLHF in mobility design (this project)}
+\begin{itemize}\small
+\item ``A good bike programme'' cannot be written as a formula for each stakeholder.
+\item Stakeholders compare two designs $\Rightarrow$ a \emph{reward model} learns each one.
+\item RL (PPO) then builds designs on a \textbf{digital twin} that simulates every design.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\take{Same recipe, new domain. The ``answers'' are bike-network programmes, and each one is checked on a
+simulation of 22,000 daily bike trips.}
+\end{frame}
+
+% =================================================================================================
+\section{The digital twin}
+
+\begin{frame}{The digital twin (from the PhD): Grenoble's cycling network}
+\centering
+\includegraphics[width=0.95\textwidth]{fig01_twin_and_projects.pdf}\\[1mm]
+\begin{itemize}\small
+\item Left: today's network by \textbf{degree of safety} (DoS 1--6). Middle: the \textbf{insufficiency} of each
+  IRIS (how unsafe its cyclists' trips are). Right: the 60 candidate corridors, seeded from the utilitarian and
+  sufficientarian priorities of the CDC~2025 genetic algorithm.
+\item The twin re-routes \textbf{all 22,000 daily bike trips} (EMD 2020 demand) for every design.
+  The routing is exact, vectorised and cached. Models come from ECC~2025, CDC~2025 and T-ITS~2025.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What the twin measures, and why the stakeholders disagree}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\textwidth]{fig02_outcomes_and_stakeholders.pdf}
+\end{column}
+\begin{column}{0.38\textwidth}
+\small
+For every design the twin returns \textbf{six outcomes}:
+\begin{enumerate}\scriptsize
+\item reduction of exposure $J_E$ (utilitarian, ECC 2025);
+\item reduction of insufficiency $J_I$ (sufficientarian, CDC 2025);
+\item reduction for the 10 worst IRIS;
+\item largest connected DoS-6 network (km);
+\item share of IRIS that get an upgrade;
+\item budget used.
+\end{enumerate}
+Right panel: the stakeholders' utilities are only partly correlated. They \textbf{genuinely
+disagree}.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =================================================================================================
+\section{How the reinforcement learning was done}
+
+\begin{frame}{Step 1: designing a network as a sequential decision (MDP)}
+\centering
+\begin{tikzpicture}[font=\small, >=Stealth]
+\node[box=gray!8, text width=2.6cm] (s) at (0,0) {\textbf{state}\\ projects funded so far,\\ budget left};
+\node[box=teal!15, text width=2.6cm] (a) at (4,0) {\textbf{action}\\ fund one more\\ \emph{affordable} project};
+\node[box=gray!8, text width=2.6cm] (e) at (8,0) {\textbf{end}\\ when no project\\ fits the budget};
+\node[box=yellow!30, text width=2.8cm] (r) at (12,0) {\textbf{reward}\\ twin simulates the design\\ $\to$ 6 outcomes $\to$ utility};
+\draw[->, thick] (s) -- (a); \draw[->, thick] (a) -- (e); \draw[->, thick] (e) -- (r);
+\draw[->, thick, soft] (a.south) to[bend left=35] node[below, font=\scriptsize]{repeat ($\approx$18 times)} (s.south);
+\end{tikzpicture}
+\vspace{3mm}
+\begin{itemize}
+\item \textbf{Action masking:} projects that are already funded or too expensive get probability 0, so every
+  design respects the budget.
+\item \textbf{Terminal reward:} only the finished programme is scored, because what matters is the whole
+  network after all re-routing, not each corridor alone.
+\item \textbf{Policy network (permutation-equivariant):} one small MLP scores every project from its own
+  features and the current state, followed by a masked softmax. The value head pools the project embeddings.
+  The network does not depend on the order of the projects.
+\item \textbf{PPO:} 60 iterations $\times$ 24 episodes, clip 0.2, GAE ($\lambda=0.95$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 2: check that RL works when the objective is known}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\textwidth]{fig03_ppo_known_objectives.pdf}
+\end{column}
+\begin{column}{0.36\textwidth}
+\small
+PPO trained on each stakeholder's \emph{true} utility (2 seeds):
+\begin{itemize}\small
+\item beats the \textbf{greedy oracle} and the \textbf{CDC~2025 priority heuristics} for all three
+  stakeholders;
+\item reaches \textbf{96--99\,\%} of the best known design (greedy: 81--97\,\%);
+\item the three optimal programmes look clearly different on the map.
+\end{itemize}
+{\scriptsize\color{soft} This is the upper bound for RLHF: the same PPO, but with the true objective.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Step 3: RLHF, learning the objective from A-vs-B answers}
+\centering
+\begin{tikzpicture}[font=\small, >=Stealth]
+\node[box=teal!15, text width=2.5cm] (p) at (0,0) {\textbf{PPO policy}\\ proposes designs};
+\node[box=gray!8, text width=2.5cm] (q) at (4,1.2) {\textbf{pick pairs}\\ random, or where the\\ reward models disagree};
+\node[box=yellow!30, text width=2.5cm] (h) at (8,1.2) {\textbf{stakeholder}\\ ``I prefer A''};
+\node[box=gray!8, text width=2.8cm] (rm) at (8,-1.2) {\textbf{reward model}\\ ensemble of 5 MLPs,\\ Bradley--Terry loss};
+\node[box=teal!15, text width=2.5cm] (r) at (4,-1.2) {\textbf{learned reward}\\ replaces the true one};
+\draw[->, thick] (p) -- (q); \draw[->, thick] (q) -- (h); \draw[->, thick] (h) -- (rm);
+\draw[->, thick] (rm) -- (r); \draw[->, thick] (r) -- (p);
+\end{tikzpicture}\\
+{\scriptsize\color{soft} Query rounds: 40\,\% of the answers at the start, the rest during the first 40\,\% of
+training, on pairs of designs the policy recently proposed.}
+\vspace{1mm}
+\begin{itemize}\small
+\item \textbf{Bradley--Terry:} $P(A\succ B)=\sigma\big(r_\theta(A)-r_\theta(B)\big)$, where $r_\theta$ reads the six
+  outcomes of the twin. Bootstrap resampling gives 5 different models, and their disagreement measures
+  uncertainty.
+\item \textbf{Budget of answers:} only \textbf{20 or 60} comparisons per stakeholder.
+\item \textbf{Recommendation:} the design with the highest \emph{learned} reward. The true utility is used
+  only to \emph{evaluate} it.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The stakeholders are simulated (for now)}
+\small
+Each simulated stakeholder has a \textbf{hidden} utility over the six standardised outcomes. RLHF never sees it.
+\vspace{2mm}
+
+\begin{tabular}{L{3.4cm}L{4.4cm}L{5.4cm}}
+\toprule
+\textbf{Stakeholder} & \textbf{Hidden utility} & \textbf{Intuition}\\
+\midrule
+\textcolor{eng}{\textbf{Traffic-safety engineer}} & linear (utilitarian) & total safety gain for all cyclists\\
+\textcolor{equ}{\textbf{Equity advocate}} & soft-min of insufficiency and worst-IRIS reductions (Rawlsian) & judged by the
+  worst-off neighbourhoods\\
+\textcolor{ass}{\textbf{Cycling association}} & diminishing returns, connectivity first & long connected safe routes\\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\begin{itemize}
+\item \textbf{Answers are noisy, like real people:} Bradley--Terry with $\beta=8$ per standard deviation, plus
+  5\,\% random flips.
+\item Simulating the stakeholders lets us \textbf{measure} how good the learned designs really are. This is not
+  possible with real people.
+\end{itemize}
+\end{frame}
+
+% =================================================================================================
+\section{Results}
+
+\begin{frame}{Result 1: RLHF works with very little feedback}
+\centering
+\includegraphics[width=0.92\textwidth]{fig05_rlhf_final_quality.pdf}\\
+\small
+\begin{itemize}
+\item With only 20--60 answers, and without ever seeing the objective, the recommendations reach
+  \textbf{75\,\% of the best known design} on average (0\,\% = average random design).
+\item Active (disagreement) queries did \textbf{not} clearly beat random ones (73\,\% vs 76\,\%, within seed
+  noise).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Result 2: why more answers do not always help (reward hacking)}
+\centering
+\includegraphics[width=0.95\textwidth]{fig07_reward_model_fidelity.pdf}\\
+\begin{itemize}\small
+\item The reward models rank held-out pairs correctly \textbf{88--89\,\%} of the time (left).
+\item But they \textbf{saturate among the best designs} (the flat tops on the right). PPO pushes exactly there,
+  so it over-optimises the proxy. Example: the engineer gets 94\,\% with 20 answers and 71\,\% with 60.
+\item This is the classic RLHF gap between the learned reward and the true reward.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Result 3: one design per stakeholder, and consensus designs}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig08_satisfaction_matrix.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+\item \textbf{Consensus PPO:} combine the three learned rewards. Egalitarian = maximise the least satisfied;
+  utilitarian = maximise the sum.
+\item The \textcolor{equ}{equity advocate's} learned design is as good for that stakeholder as the CDC
+  sufficientarian heuristic (80 vs 81), and \textbf{much better for the other two} (68, 88).
+\item \textbf{Honest negative result:} under the true utilities, the consensus designs are dominated by the
+  equity design. The reward-model errors near the top add up.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What the recommendations look like}
+\centering
+\includegraphics[width=\textwidth]{fig13_recommendation_maps.pdf}\\[2mm]
+\small Funded corridors (thick) on today's network. The engineer's design spreads many short pieces across the city;
+the equity and association designs concentrate on long corridors in the south.
+\end{frame}
+
+\begin{frame}{The PhD trade-off appears on its own}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\includegraphics[width=\textwidth]{fig09_tradeoff.pdf}
+\end{column}
+\begin{column}{0.43\textwidth}
+\small
+\begin{itemize}
+\item Grey: 36,309 designs simulated during the project.
+\item The learned designs reproduce the \textbf{utilitarian vs.\ sufficientarian} trade-off of the PhD
+  (exposure $J_E$ vs.\ insufficiency $J_I$).
+\item The \textcolor{equ}{equity} design sits next to the CDC sufficientarian heuristic, and the
+  \textcolor{eng}{engineer} design next to the utilitarian one. RLHF found them from comparisons alone.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Robustness and transparency}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig10_robustness.pdf}\\
+\small\textbf{Robustness:} on 13 perturbed twins (noisy OD demand, a finer network), satisfaction moves by only
+a few points, and the ranking of the designs is essentially unchanged.
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig12_explanation_reward_models.pdf}\\
+\small\textbf{Transparency:} what each reward model believes. It matches the truth for the engineer and the
+association (cosine 0.82, 0.77). The equity model credits the 10 worst IRIS instead of $J_I$ (cosine 0.27).
+The stakeholder should be shown this and asked to confirm.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Take-aways}
+\begin{enumerate}
+\setlength{\itemsep}{2mm}
+\item \textbf{PPO on a digital twin} designs better bike programmes than greedy and the CDC heuristics when the
+  objective is known (96--99\,\% of best known).
+\item \textbf{RLHF learns a stakeholder from 20--60 comparisons}, reaching 75\,\% of the best known design without
+  ever seeing the objective.
+\item \textbf{The weak point is the reward model at the top:} more answers can even hurt (reward hacking), and
+  consensus designs inherit the errors.
+\item \textbf{Practical recommender:} show a short list with each design's satisfaction profile, maps, robustness
+  and explanations. Then let the stakeholders compare the consensus candidates directly.
+\end{enumerate}
+\vspace{2mm}
+{\scriptsize\color{soft} Limits: simulated stakeholders; one city; 60 pre-defined corridors; 2 seeds per
+setting.}
+\end{frame}
+
+% =================================================================================================
+\section{Extensions}
+
+\begin{frame}{Possible extensions (1/2): fix what limited the results}
+\small
+\begin{tabular}{L{3.6cm}L{5.4cm}L{4.4cm}}
+\toprule
+\textbf{Extension} & \textbf{Idea} & \textbf{Addresses}\\
+\midrule
+Query near the top & ask about pairs of \emph{good} designs proposed by the current policy, not random pairs &
+  reward saturation among the best designs\\
+Uncertainty-aware RL & optimise a pessimistic reward (ensemble mean $-\,k\cdot$std) or add a KL penalty to a
+  reference policy & reward hacking (60 answers $<$ 20)\\
+Direct preference optimisation & DPO-style: update the policy directly from the comparisons, with no separate
+  reward model & error accumulation in the reward model\\
+Richer feedback & rankings of 3--5 designs, ``equal'' answers, ``why'' tags (e.g.\ \emph{safer}, \emph{fairer}) &
+  few answers carry little information\\
+Interactive consensus & the stakeholders compare the consensus candidates themselves (a second RLHF round on
+  the short list) & consensus dominated under true utilities\\
+Social-choice aggregation & Nash bargaining or Pareto front instead of min / sum & fairness among
+  stakeholders\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Possible extensions (2/2): bigger, more real, more general}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{More realistic}
+\begin{itemize}\small
+\item \textbf{Real stakeholder sessions} (Grenoble Metropole, cycling associations), with a web interface that
+  shows two maps side by side.
+\item \textbf{Natural-language feedback}: an LLM turns comments (``too little in the south'') into preferences
+  or features.
+\item \textbf{Multi-year phasing}: build the programme over 3--5 budget years. RL then plans the order too,
+  a truly sequential problem.
+\item Mode shift: new cyclists attracted by safer routes (elastic demand), not only re-routing.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{More scalable and general}
+\begin{itemize}\small
+\item \textbf{Graph neural network policy} on the street graph: choose links, not 60 fixed corridors.
+\item \textbf{Surrogate twin} (the GNN surrogate of the ITSC / Special Issue work) to evaluate far more
+  designs per second.
+\item \textbf{Other cities}: Lyon, Paris, or Mexican cities, where the OD demand could come from the
+  France$\to$Mexico OD model (ITSC~2027).
+\item Other design problems: bus-lane allocation, 30\,km/h zones, charging stations.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A possible roadmap}
+\centering
+\begin{tikzpicture}[font=\small, >=Stealth]
+\node[box=teal!15, text width=3.7cm, minimum height=2.6cm] (a) at (0,0) {\textbf{Short term (paper 1)}\\[1mm]
+  query near the top +\\ pessimistic reward\\ $\Rightarrow$ close the gap to\\ true-reward PPO};
+\node[box=yellow!25, text width=3.7cm, minimum height=2.6cm] (b) at (4.6,0) {\textbf{Medium term (paper 2)}\\[1mm]
+  real stakeholder study\\ in Grenoble with a\\ two-map web interface};
+\node[box=gray!10, text width=3.7cm, minimum height=2.6cm] (c) at (9.2,0) {\textbf{Long term}\\[1mm]
+  GNN policy + surrogate twin,\\ multi-year phasing,\\ other cities (incl.\ Mexico)};
+\draw[->, thick] (a) -- (b); \draw[->, thick] (b) -- (c);
+\end{tikzpicture}
+\vspace{4mm}
+\take{The key research question going forward: \textbf{how few, and which, human comparisons are needed to
+recommend a design that each stakeholder would really accept?}}
+\end{frame}
+
+\begin{frame}{Reproducibility}
+\small
+\begin{itemize}
+\item Code: \texttt{RLHF\_Mobility\_Design/}, with \texttt{run\_all.py} running steps 01--04 ($\approx$2.5\,h on 8 cores;
+  results already included).
+\item Notebooks 01--04: twin and stakeholders, RL with known objectives, RLHF, multi-stakeholder
+  recommendation.
+\item Tests: the fast assignment equals the CDC~2025 code; budget feasibility; reward-model and stakeholder
+  sanity checks.
+\item Every simulated design is cached (\texttt{results/outcome\_cache.pkl}).
+\end{itemize}
+\end{frame}
+
+\end{document}

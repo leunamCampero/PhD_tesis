@@ -1,0 +1,64 @@
+﻿
+=== Traffic-safety engineer: greedy oracle
+=== Traffic-safety engineer: PPO on the true utility, seed 0
+  it   0  reward +0.043 (max +1.734)  entropy 3.61  unique 24/24  1 s
+  it  10  reward +1.417 (max +2.922)  entropy 3.25  unique 24/24  13 s
+  it  20  reward +2.381 (max +3.352)  entropy 2.47  unique 24/24  25 s
+  it  30  reward +3.351 (max +3.670)  entropy 1.94  unique 24/24  36 s
+  it  40  reward +3.538 (max +3.688)  entropy 1.59  unique 18/24  49 s
+  it  50  reward +3.647 (max +3.688)  entropy 1.34  unique 12/24  77 s
+  it  59  reward +3.609 (max +3.707)  entropy 1.18  unique 9/24  91 s
+    recommended design U = +3.688 (greedy rollout +3.688)
+=== Traffic-safety engineer: PPO on the true utility, seed 1
+  it   0  reward -0.014 (max +1.273)  entropy 3.62  unique 24/24  7 s
+  it  10  reward +0.810 (max +2.457)  entropy 3.35  unique 24/24  83 s
+  it  20  reward +2.759 (max +3.512)  entropy 2.65  unique 24/24  147 s
+  it  30  reward +3.492 (max +3.667)  entropy 1.98  unique 23/24  195 s
+  it  40  reward +3.580 (max +3.684)  entropy 1.79  unique 23/24  232 s
+  it  50  reward +3.644 (max +3.792)  entropy 1.50  unique 15/24  267 s
+  it  59  reward +3.702 (max +3.764)  entropy 1.26  unique 11/24  284 s
+    recommended design U = +3.749 (greedy rollout +3.749)
+
+=== Equity advocate: greedy oracle
+=== Equity advocate: PPO on the true utility, seed 0
+  it   0  reward -0.134 (max +2.404)  entropy 3.60  unique 24/24  2 s
+  it  10  reward +1.605 (max +3.167)  entropy 3.16  unique 24/24  74 s
+  it  20  reward +3.283 (max +4.549)  entropy 2.55  unique 24/24  147 s
+  it  30  reward +4.184 (max +4.665)  entropy 2.13  unique 24/24  213 s
+  it  40  reward +4.438 (max +4.665)  entropy 1.70  unique 17/24  251 s
+  it  50  reward +4.659 (max +4.691)  entropy 1.48  unique 3/24  269 s
+  it  59  reward +4.607 (max +4.665)  entropy 1.48  unique 4/24  281 s
+    recommended design U = +4.665 (greedy rollout +4.665)
+=== Equity advocate: PPO on the true utility, seed 1
+  it   0  reward -0.462 (max +0.940)  entropy 3.62  unique 24/24  1 s
+  it  10  reward +1.377 (max +2.872)  entropy 3.25  unique 24/24  55 s
+  it  20  reward +3.045 (max +4.184)  entropy 2.57  unique 24/24  111 s
+  it  30  reward +4.026 (max +4.437)  entropy 2.17  unique 24/24  164 s
+  it  40  reward +4.053 (max +4.404)  entropy 1.93  unique 21/24  203 s
+  it  50  reward +4.320 (max +4.658)  entropy 1.98  unique 22/24  230 s
+  it  59  reward +4.419 (max +4.595)  entropy 1.85  unique 19/24  251 s
+    recommended design U = +4.600 (greedy rollout +4.529)
+
+=== Cycling association: greedy oracle
+=== Cycling association: PPO on the true utility, seed 0
+  it   0  reward -0.088 (max +2.137)  entropy 3.61  unique 24/24  1 s
+  it  10  reward +1.569 (max +2.472)  entropy 3.14  unique 24/24  52 s
+  it  20  reward +2.303 (max +2.656)  entropy 2.65  unique 24/24  105 s
+  it  30  reward +2.666 (max +3.003)  entropy 2.38  unique 24/24  159 s
+  it  40  reward +2.932 (max +3.027)  entropy 2.01  unique 22/24  211 s
+  it  50  reward +2.999 (max +3.105)  entropy 1.97  unique 23/24  255 s
+  it  59  reward +3.030 (max +3.093)  entropy 1.89  unique 18/24  289 s
+    recommended design U = +3.119 (greedy rollout +3.060)
+=== Cycling association: PPO on the true utility, seed 1
+  it   0  reward -0.117 (max +1.887)  entropy 3.62  unique 24/24  1 s
+  it  10  reward +1.500 (max +2.759)  entropy 3.27  unique 24/24  59 s
+  it  20  reward +2.513 (max +2.828)  entropy 2.63  unique 24/24  103 s
+  it  30  reward +2.822 (max +3.088)  entropy 2.52  unique 24/24  146 s
+  it  40  reward +2.813 (max +3.072)  entropy 2.26  unique 24/24  187 s
+  it  50  reward +2.987 (max +3.100)  entropy 2.10  unique 23/24  224 s
+  it  59  reward +3.037 (max +3.139)  entropy 2.05  unique 24/24  262 s
+    recommended design U = +3.154 (greedy rollout +3.141)
+Traffic-safety engineer   random +0.00  heuristics +2.24 / +1.94  greedy +3.14  PPO +3.69 / +3.75
+Equity advocate           random -0.29  heuristics +3.18 / +3.84  greedy +3.96  PPO +4.66 / +4.60
+Cycling association       random -0.12  heuristics +1.70 / +1.99  greedy +3.05  PPO +3.12 / +3.15
+done in 30.7 min

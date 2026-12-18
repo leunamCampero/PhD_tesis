@@ -1,0 +1,315 @@
+\n=== step 3: RLHF grid: 3 stakeholders x 2 query strategies x 2 budgets x 2 seeds  (expected ~2.5 h)
+
+=== [1/24] engineer_random_60_seed0
+  it   0  reward +0.898 (max +11.972)  entropy 3.61  unique 24/24  3 s
+  it  10  reward +2.926 (max +9.435)  entropy 3.38  unique 24/24  61 s
+  it  20  reward +7.984 (max +15.214)  entropy 3.09  unique 24/24  113 s
+  it  30  reward +14.171 (max +16.431)  entropy 2.67  unique 24/24  159 s
+  it  40  reward +15.882 (max +16.738)  entropy 2.44  unique 22/24  204 s
+  it  50  reward +15.969 (max +16.943)  entropy 2.26  unique 23/24  244 s
+  it  59  reward +16.681 (max +16.845)  entropy 2.06  unique 22/24  274 s
+    recommendation: true U +2.235 (best sampled +2.423), test accuracy 0.872, 60 answers
+
+=== [2/24] engineer_disagreement_60_seed0
+  it   0  reward +0.898 (max +11.972)  entropy 3.61  unique 24/24  3 s
+  it  10  reward +0.745 (max +8.519)  entropy 3.37  unique 24/24  32 s
+  it  20  reward +9.178 (max +16.278)  entropy 2.99  unique 24/24  84 s
+  it  30  reward +12.062 (max +17.925)  entropy 2.46  unique 23/24  128 s
+  it  40  reward +16.753 (max +17.925)  entropy 2.06  unique 13/24  152 s
+  it  50  reward +17.687 (max +17.925)  entropy 1.99  unique 3/24  164 s
+  it  59  reward +17.797 (max +17.925)  entropy 2.04  unique 2/24  175 s
+    recommendation: true U +2.521 (best sampled +2.521), test accuracy 0.934, 60 answers
+
+=== [3/24] equity_random_60_seed0
+  it   0  reward -0.017 (max +8.331)  entropy 3.60  unique 24/24  3 s
+  it  10  reward +5.368 (max +14.137)  entropy 3.37  unique 24/24  51 s
+  it  20  reward +9.501 (max +15.115)  entropy 2.94  unique 24/24  104 s
+  it  30  reward +11.989 (max +16.034)  entropy 2.61  unique 24/24  149 s
+  it  40  reward +13.931 (max +16.034)  entropy 2.22  unique 24/24  192 s
+  it  50  reward +15.390 (max +16.317)  entropy 1.87  unique 21/24  222 s
+  it  59  reward +16.039 (max +16.363)  entropy 1.56  unique 9/24  237 s
+    recommendation: true U +3.502 (best sampled +4.213), test accuracy 0.894, 60 answers
+
+=== [4/24] equity_disagreement_60_seed0
+  it   0  reward -0.017 (max +8.331)  entropy 3.60  unique 24/24  3 s
+  it  10  reward +9.061 (max +14.220)  entropy 3.34  unique 24/24  36 s
+  it  20  reward +14.395 (max +17.527)  entropy 2.94  unique 24/24  88 s
+  it  30  reward +16.379 (max +18.275)  entropy 2.70  unique 24/24  132 s
+  it  40  reward +18.149 (max +18.993)  entropy 2.31  unique 23/24  176 s
+  it  50  reward +18.784 (max +18.978)  entropy 2.12  unique 15/24  210 s
+  it  59  reward +18.823 (max +18.978)  entropy 2.02  unique 22/24  233 s
+    recommendation: true U +3.798 (best sampled +3.798), test accuracy 0.928, 60 answers
+
+=== [5/24] association_random_60_seed0
+  it   0  reward +0.393 (max +8.996)  entropy 3.61  unique 24/24  3 s
+  it  10  reward +4.798 (max +11.433)  entropy 3.36  unique 24/24  49 s
+  it  20  reward +9.636 (max +13.117)  entropy 2.80  unique 24/24  100 s
+  it  30  reward +10.617 (max +14.436)  entropy 2.24  unique 24/24  143 s
+  it  40  reward +12.561 (max +14.581)  entropy 2.02  unique 24/24  181 s
+  it  50  reward +13.269 (max +14.542)  entropy 1.85  unique 22/24  210 s
+  it  59  reward +14.047 (max +15.094)  entropy 1.73  unique 12/24  224 s
+    recommendation: true U +2.803 (best sampled +2.803), test accuracy 0.892, 60 answers
+
+=== [6/24] association_disagreement_60_seed0
+  it   0  reward +0.393 (max +8.996)  entropy 3.61  unique 24/24  3 s
+  it  10  reward +4.786 (max +11.635)  entropy 3.26  unique 24/24  32 s
+  it  20  reward +11.363 (max +14.229)  entropy 2.85  unique 24/24  82 s
+  it  30  reward +12.934 (max +15.026)  entropy 2.52  unique 24/24  126 s
+  it  40  reward +14.047 (max +15.707)  entropy 2.12  unique 23/24  168 s
+  it  50  reward +15.476 (max +16.102)  entropy 1.54  unique 22/24  204 s
+  it  59  reward +15.760 (max +16.409)  entropy 1.11  unique 20/24  222 s
+    recommendation: true U +2.529 (best sampled +2.614), test accuracy 0.910, 60 answers
+
+=== [7/24] engineer_random_20_seed0
+  it   0  reward -0.482 (max +9.430)  entropy 3.60  unique 24/24  3 s
+  it  10  reward +4.523 (max +10.802)  entropy 3.34  unique 24/24  49 s
+  it  20  reward +7.639 (max +11.574)  entropy 2.79  unique 24/24  99 s
+  it  30  reward +9.855 (max +11.723)  entropy 2.31  unique 24/24  150 s
+  it  40  reward +10.850 (max +11.205)  entropy 1.88  unique 23/24  203 s
+  it  50  reward +11.054 (max +11.809)  entropy 1.77  unique 23/24  250 s
+  it  59  reward +10.830 (max +11.476)  entropy 1.64  unique 24/24  280 s
+    recommendation: true U +3.704 (best sampled +3.704), test accuracy 0.938, 20 answers
+
+=== [8/24] engineer_disagreement_20_seed0
+  it   0  reward -0.482 (max +9.430)  entropy 3.60  unique 24/24  4 s
+  it  10  reward +0.555 (max +7.561)  entropy 3.40  unique 24/24  35 s
+  it  20  reward +8.581 (max +10.677)  entropy 2.76  unique 24/24  89 s
+  it  30  reward +10.120 (max +10.841)  entropy 2.13  unique 24/24  132 s
+  it  40  reward +10.623 (max +11.012)  entropy 1.59  unique 23/24  169 s
+  it  50  reward +10.842 (max +11.150)  entropy 1.43  unique 19/24  195 s
+  it  59  reward +10.982 (max +11.150)  entropy 1.13  unique 11/24  210 s
+    recommendation: true U +2.758 (best sampled +3.169), test accuracy 0.894, 20 answers
+
+=== [9/24] equity_random_20_seed0
+  it   0  reward -1.052 (max +7.201)  entropy 3.60  unique 24/24  4 s
+  it  10  reward +3.871 (max +8.078)  entropy 3.24  unique 24/24  54 s
+  it  20  reward +7.219 (max +11.869)  entropy 2.84  unique 24/24  125 s
+  it  30  reward +10.785 (max +12.135)  entropy 2.38  unique 24/24  185 s
+  it  40  reward +11.342 (max +12.118)  entropy 1.83  unique 24/24  231 s
+  it  50  reward +11.749 (max +12.325)  entropy 1.52  unique 22/24  266 s
+  it  59  reward +12.182 (max +12.252)  entropy 1.10  unique 10/24  284 s
+    recommendation: true U +3.473 (best sampled +3.733), test accuracy 0.930, 20 answers
+
+=== [10/24] equity_disagreement_20_seed0
+  it   0  reward -1.052 (max +7.201)  entropy 3.60  unique 24/24  4 s
+  it  10  reward -0.843 (max +3.983)  entropy 3.33  unique 24/24  38 s
+  it  20  reward +6.826 (max +9.784)  entropy 2.97  unique 24/24  93 s
+  it  30  reward +8.727 (max +10.036)  entropy 2.33  unique 24/24  140 s
+  it  40  reward +9.818 (max +10.623)  entropy 2.08  unique 24/24  188 s
+  it  50  reward +10.058 (max +10.500)  entropy 1.79  unique 24/24  233 s
+  it  59  reward +10.342 (max +10.591)  entropy 1.53  unique 21/24  265 s
+    recommendation: true U +2.420 (best sampled +3.773), test accuracy 0.792, 20 answers
+
+=== [11/24] association_random_20_seed0
+  it   0  reward -0.482 (max +9.430)  entropy 3.60  unique 24/24  4 s
+  it  10  reward +7.576 (max +12.188)  entropy 3.31  unique 24/24  23 s
+  it  20  reward +8.221 (max +12.666)  entropy 2.88  unique 24/24  77 s
+  it  30  reward +11.489 (max +13.068)  entropy 2.68  unique 24/24  121 s
+  it  40  reward +12.349 (max +12.890)  entropy 2.19  unique 24/24  164 s
+  it  50  reward +12.786 (max +13.252)  entropy 2.01  unique 24/24  208 s
+  it  59  reward +12.870 (max +13.334)  entropy 1.72  unique 22/24  242 s
+    recommendation: true U +2.548 (best sampled +2.749), test accuracy 0.874, 20 answers
+
+=== [12/24] association_disagreement_20_seed0
+  it   0  reward -0.482 (max +9.430)  entropy 3.60  unique 24/24  4 s
+  it  10  reward +8.685 (max +12.472)  entropy 3.26  unique 24/24  38 s
+  it  20  reward +10.267 (max +12.145)  entropy 2.29  unique 24/24  92 s
+  it  30  reward +12.246 (max +12.997)  entropy 1.50  unique 20/24  127 s
+  it  40  reward +12.929 (max +12.997)  entropy 0.81  unique 6/24  144 s
+  it  50  reward +12.907 (max +12.999)  entropy 0.77  unique 7/24  152 s
+  it  59  reward +12.986 (max +12.997)  entropy 0.91  unique 3/24  159 s
+    recommendation: true U +2.346 (best sampled +2.346), test accuracy 0.830, 20 answers
+
+=== [13/24] engineer_random_60_seed1
+  it   0  reward -1.030 (max +9.475)  entropy 3.61  unique 24/24  5 s
+  it  10  reward +4.840 (max +11.546)  entropy 3.34  unique 24/24  56 s
+  it  20  reward +7.802 (max +12.588)  entropy 2.87  unique 24/24  112 s
+  it  30  reward +11.083 (max +16.000)  entropy 2.65  unique 24/24  157 s
+  it  40  reward +12.846 (max +15.710)  entropy 2.18  unique 24/24  202 s
+  it  50  reward +14.742 (max +16.014)  entropy 1.83  unique 18/24  233 s
+  it  59  reward +15.920 (max +16.459)  entropy 1.75  unique 19/24  256 s
+    recommendation: true U +3.241 (best sampled +3.397), test accuracy 0.874, 60 answers
+
+=== [14/24] engineer_disagreement_60_seed1
+  it   0  reward -1.030 (max +9.475)  entropy 3.61  unique 24/24  4 s
+  it  10  reward +5.152 (max +10.510)  entropy 3.30  unique 24/24  36 s
+  it  20  reward +8.976 (max +10.755)  entropy 2.20  unique 23/24  89 s
+  it  30  reward +9.055 (max +10.808)  entropy 2.33  unique 24/24  131 s
+  it  40  reward +9.130 (max +11.101)  entropy 2.05  unique 24/24  167 s
+  it  50  reward +10.526 (max +11.112)  entropy 1.67  unique 14/24  189 s
+  it  59  reward +10.882 (max +11.062)  entropy 1.54  unique 5/24  200 s
+    recommendation: true U +3.019 (best sampled +3.019), test accuracy 0.874, 60 answers
+
+=== [15/24] equity_random_60_seed1
+  it   0  reward -2.149 (max +7.790)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +12.257 (max +16.203)  entropy 3.29  unique 24/24  57 s
+  it  20  reward +8.776 (max +16.987)  entropy 2.87  unique 24/24  115 s
+  it  30  reward +15.062 (max +19.178)  entropy 2.50  unique 21/24  160 s
+  it  40  reward +18.315 (max +19.807)  entropy 2.36  unique 8/24  183 s
+  it  50  reward +18.631 (max +19.807)  entropy 2.22  unique 6/24  198 s
+  it  59  reward +18.220 (max +19.759)  entropy 1.99  unique 5/24  213 s
+    recommendation: true U +1.700 (best sampled +2.280), test accuracy 0.854, 60 answers
+
+=== [16/24] equity_disagreement_60_seed1
+  it   0  reward -2.149 (max +7.790)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +8.628 (max +16.800)  entropy 3.26  unique 24/24  37 s
+  it  20  reward +12.600 (max +16.026)  entropy 2.69  unique 24/24  94 s
+  it  30  reward +16.311 (max +18.044)  entropy 2.21  unique 24/24  140 s
+  it  40  reward +17.555 (max +18.891)  entropy 1.93  unique 24/24  185 s
+  it  50  reward +18.678 (max +19.069)  entropy 1.74  unique 18/24  219 s
+  it  59  reward +18.732 (max +18.999)  entropy 1.55  unique 8/24  238 s
+    recommendation: true U +3.302 (best sampled +3.340), test accuracy 0.924, 60 answers
+
+=== [17/24] association_random_60_seed1
+  it   0  reward -0.342 (max +11.668)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +8.182 (max +12.181)  entropy 3.29  unique 24/24  54 s
+  it  20  reward +10.558 (max +15.022)  entropy 2.84  unique 24/24  110 s
+  it  30  reward +12.234 (max +15.455)  entropy 2.47  unique 24/24  157 s
+  it  40  reward +13.712 (max +15.087)  entropy 2.21  unique 24/24  203 s
+  it  50  reward +14.472 (max +15.417)  entropy 2.01  unique 20/24  239 s
+  it  59  reward +14.520 (max +15.073)  entropy 1.93  unique 17/24  264 s
+    recommendation: true U +2.597 (best sampled +2.611), test accuracy 0.834, 60 answers
+
+=== [18/24] association_disagreement_60_seed1
+  it   0  reward -0.342 (max +11.668)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +13.862 (max +17.491)  entropy 3.05  unique 24/24  32 s
+  it  20  reward +12.469 (max +19.551)  entropy 2.90  unique 24/24  87 s
+  it  30  reward +18.532 (max +20.129)  entropy 2.59  unique 24/24  134 s
+  it  40  reward +19.719 (max +20.242)  entropy 2.24  unique 24/24  180 s
+  it  50  reward +20.086 (max +20.242)  entropy 2.03  unique 24/24  221 s
+  it  59  reward +20.104 (max +20.281)  entropy 1.87  unique 23/24  251 s
+    recommendation: true U +2.725 (best sampled +2.846), test accuracy 0.884, 60 answers
+
+=== [19/24] engineer_random_20_seed1
+  it   0  reward -1.250 (max +7.628)  entropy 3.62  unique 24/24  4 s
+  it  10  reward -0.664 (max +11.197)  entropy 3.25  unique 24/24  51 s
+  it  20  reward +9.552 (max +11.324)  entropy 2.32  unique 24/24  102 s
+  it  30  reward +9.253 (max +11.381)  entropy 2.09  unique 24/24  141 s
+  it  40  reward +11.416 (max +11.857)  entropy 1.80  unique 24/24  180 s
+  it  50  reward +11.664 (max +12.144)  entropy 1.76  unique 21/24  211 s
+  it  59  reward +11.785 (max +12.288)  entropy 1.74  unique 21/24  237 s
+    recommendation: true U +3.589 (best sampled +3.589), test accuracy 0.894, 20 answers
+
+=== [20/24] engineer_disagreement_20_seed1
+  it   0  reward -1.250 (max +7.628)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +6.881 (max +9.856)  entropy 2.66  unique 24/24  37 s
+  it  20  reward +8.495 (max +9.638)  entropy 1.84  unique 22/24  83 s
+  it  30  reward +9.362 (max +9.813)  entropy 1.37  unique 16/24  106 s
+  it  40  reward +9.547 (max +9.857)  entropy 1.02  unique 12/24  120 s
+  it  50  reward +9.608 (max +9.854)  entropy 0.82  unique 9/24  129 s
+  it  59  reward +9.654 (max +9.854)  entropy 0.81  unique 6/24  135 s
+    recommendation: true U +2.816 (best sampled +2.816), test accuracy 0.930, 20 answers
+
+=== [21/24] equity_random_20_seed1
+  it   0  reward +0.174 (max +10.099)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +1.496 (max +5.226)  entropy 3.06  unique 24/24  53 s
+  it  20  reward +8.857 (max +13.194)  entropy 2.75  unique 24/24  109 s
+  it  30  reward +12.961 (max +13.950)  entropy 2.52  unique 24/24  153 s
+  it  40  reward +13.290 (max +13.879)  entropy 2.29  unique 24/24  198 s
+  it  50  reward +13.609 (max +13.953)  entropy 1.81  unique 22/24  237 s
+  it  59  reward +13.841 (max +13.991)  entropy 1.70  unique 18/24  260 s
+    recommendation: true U +2.737 (best sampled +3.348), test accuracy 0.876, 20 answers
+
+=== [22/24] equity_disagreement_20_seed1
+  it   0  reward +0.174 (max +10.099)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +7.187 (max +10.412)  entropy 3.00  unique 24/24  36 s
+  it  20  reward +9.058 (max +11.851)  entropy 2.86  unique 24/24  90 s
+  it  30  reward +11.901 (max +12.494)  entropy 2.31  unique 24/24  134 s
+  it  40  reward +12.376 (max +12.593)  entropy 1.97  unique 24/24  174 s
+  it  50  reward +12.484 (max +12.630)  entropy 1.62  unique 19/24  207 s
+  it  59  reward +12.527 (max +12.599)  entropy 1.40  unique 10/24  222 s
+    recommendation: true U +3.195 (best sampled +3.668), test accuracy 0.884, 20 answers
+
+=== [23/24] association_random_20_seed1
+  it   0  reward -1.250 (max +7.628)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +10.272 (max +11.795)  entropy 2.77  unique 24/24  37 s
+  it  20  reward +5.757 (max +9.846)  entropy 2.80  unique 24/24  89 s
+  it  30  reward +7.852 (max +9.973)  entropy 2.21  unique 24/24  131 s
+  it  40  reward +9.577 (max +10.792)  entropy 1.67  unique 23/24  172 s
+  it  50  reward +10.483 (max +10.989)  entropy 1.41  unique 16/24  197 s
+  it  59  reward +10.595 (max +11.070)  entropy 1.27  unique 17/24  211 s
+    recommendation: true U +2.535 (best sampled +2.619), test accuracy 0.770, 20 answers
+
+=== [24/24] association_disagreement_20_seed1
+  it   0  reward -1.250 (max +7.628)  entropy 3.62  unique 24/24  4 s
+  it  10  reward +10.862 (max +13.220)  entropy 2.97  unique 24/24  34 s
+  it  20  reward +11.115 (max +11.713)  entropy 2.89  unique 24/24  88 s
+  it  30  reward +11.496 (max +11.876)  entropy 2.72  unique 24/24  133 s
+  it  40  reward +11.681 (max +11.891)  entropy 2.10  unique 24/24  179 s
+  it  50  reward +11.776 (max +11.907)  entropy 1.95  unique 22/24  212 s
+  it  59  reward +11.827 (max +11.925)  entropy 1.76  unique 16/24  239 s
+    recommendation: true U +2.435 (best sampled +2.601), test accuracy 0.854, 20 answers
+
+summary (true utility of the recommendation; PPO on the true utility in brackets)
+  Traffic-safety engineer   random        20 answers: +3.65  [+3.72]
+  Traffic-safety engineer   random        60 answers: +2.74  [+3.72]
+  Traffic-safety engineer   disagreement  20 answers: +2.79  [+3.72]
+  Traffic-safety engineer   disagreement  60 answers: +2.77  [+3.72]
+  Equity advocate           random        20 answers: +3.11  [+4.63]
+  Equity advocate           random        60 answers: +2.60  [+4.63]
+  Equity advocate           disagreement  20 answers: +2.81  [+4.63]
+  Equity advocate           disagreement  60 answers: +3.55  [+4.63]
+  Cycling association       random        20 answers: +2.54  [+3.14]
+  Cycling association       random        60 answers: +2.70  [+3.14]
+  Cycling association       disagreement  20 answers: +2.39  [+3.14]
+  Cycling association       disagreement  60 answers: +2.63  [+3.14]
+done in 93.5 min
+=== step 3 done in 5615 s
+\n=== step 4: consensus, satisfaction, robustness, explanations  (expected ~20 min)
+
+=== consensus PPO (egalitarian) on the three learned reward models
+  it   0  reward -0.595 (max +1.371)  entropy 3.60  unique 24/24  1 s
+  it  10  reward +0.841 (max +1.735)  entropy 3.21  unique 24/24  53 s
+  it  20  reward +1.664 (max +1.905)  entropy 2.63  unique 24/24  98 s
+  it  30  reward +1.732 (max +1.914)  entropy 2.34  unique 24/24  144 s
+  it  40  reward +1.897 (max +1.968)  entropy 2.00  unique 16/24  172 s
+  it  50  reward +1.901 (max +1.924)  entropy 1.90  unique 12/24  190 s
+  it  59  reward +1.917 (max +1.942)  entropy 1.70  unique 5/24  205 s
+
+=== consensus PPO (utilitarian) on the three learned reward models
+  it   0  reward +0.174 (max +2.016)  entropy 3.60  unique 24/24  1 s
+  it  10  reward +1.364 (max +2.404)  entropy 3.33  unique 24/24  41 s
+  it  20  reward +2.340 (max +2.596)  entropy 2.73  unique 24/24  87 s
+  it  30  reward +2.452 (max +2.606)  entropy 2.42  unique 21/24  131 s
+  it  40  reward +2.532 (max +2.606)  entropy 2.29  unique 22/24  160 s
+  it  50  reward +2.565 (max +2.574)  entropy 1.93  unique 8/24  179 s
+  it  59  reward +2.571 (max +2.605)  entropy 1.81  unique 9/24  194 s
+
+=== robustness: 13 perturbed twins x 7 designs
+
+satisfaction (% of the best known design for each stakeholder)
+  RLHF: Traffic-safety engineer         64.9    52.2    87.8
+  RLHF: Equity advocate                 68.3    80.2    88.2
+  RLHF: Cycling association             57.0    30.3    80.8
+  Consensus (egalitarian)               55.2    50.2    80.7
+  Consensus (utilitarian)               60.6    50.2    84.7
+  CDC utilitarian priority              57.6    68.1    55.5
+  CDC sufficientarian priority          49.9    80.9    64.3
+done in 7.6 min
+=== step 4 done in 461 s
+\n=== step nb: notebooks 01-04 executed, figures  (expected ~2 min)
+C:\Users\Administrator\anaconda3\envs\cycling-ecc\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+wrote 01_digital_twin_and_design_space.ipynb
+wrote 02_rl_with_known_objectives.ipynb
+wrote 03_rlhf_learning_from_preferences.ipynb
+wrote 04_multi_stakeholder_recommendation.ipynb
+executed 01_digital_twin_and_design_space.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+executed 02_rl_with_known_objectives.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+executed 03_rlhf_learning_from_preferences.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+executed 04_multi_stakeholder_recommendation.ipynb
+=== step nb done in 70 s
+\n=== step tests: unit tests  (expected ~1 min)
+  fast assignment 401 ms vs CDC 578 ms
+ok test_fast_assignment_equals_cdc
+ok test_outcome_today_is_zero
+ok test_env_respects_budget
+ok test_projects_are_disjoint
+ok test_reward_model_recovers_linear_preference
+ok test_stakeholder_answers_follow_utility
+=== step tests done in 15 s
+\nall steps done in 102.7 min
